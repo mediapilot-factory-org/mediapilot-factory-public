@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "template-version.v1",
+  "templateVersionId": "s9-007-template",
+  "workspaceId": "s9-007-workspace",
+  "channelProfileId": "s9-007-channel",
+  "versionNumber": 1,
+  "templateVersion": "1.0.0",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "aspectRatio": "16:9"
+  },
+  "duration": {
+    "formatClass": "STANDARD",
+    "minimumDesiredMs": 510000,
+    "targetMs": 555000,
+    "maximumDesiredMs": 600000,
+    "audioMasterAuthoritative": true
+  },
+  "maximumConcurrentAssets": 3,
+  "zones": [
+    {
+      "name": "INTRO",
+      "layoutId": "layout-intro",
+      "typographyId": "type-intro",
+      "minimumDurationMs": 170000,
+      "maximumDurationMs": 200000
+    },
+    {
+      "name": "BODY",
+      "layoutId": "layout-body",
+      "typographyId": "type-body",
+      "minimumDurationMs": 170000,
+      "maximumDurationMs": 200000
+    },
+    {
+      "name": "OUTRO",
+      "layoutId": "layout-outro",
+      "typographyId": "type-outro",
+      "minimumDurationMs": 170000,
+      "maximumDurationMs": 200000
+    }
+  ],
+  "status": "PUBLISHED",
+  "contentHash": "968fcff5d2e4ecc5654e69d615748523d6644e2ce335ad486dc9e636ac7f0ae7",
+  "createdAt": "2026-08-09T10:10:00.000Z",
+  "publishedBy": "s9-007-evidence-reviewer",
+  "publishedAt": "2026-08-09T10:10:01.000Z"
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "s10-008-controlled-override-corpus.v1",
+  "permissionContract": {
+    "permission": "QUALITY_CONTROL_OVERRIDE_CREATE",
+    "policyId": "mediapilot.quality-control-override-authorization",
+    "policyVersion": "1.0.0",
+    "policyHash": "425842b032119fb373f479709fd2c8254e6e6f757d164af90874bc8b3e1622b7",
+    "implicitRoleGrant": "FORBIDDEN",
+    "wildcardGrant": "FORBIDDEN"
+  },
+  "scope": {
+    "productionRun": {
+      "productionRunId": "production-run-s10-007",
+      "workspaceId": "workspace-thumbnail",
+      "channelProfileId": "channel-thumbnail",
+      "storyId": "story-runtime-001",
+      "formatType": "YOUTUBE_LONG",
+      "strategyVersionId": "strategy-version-s10-007",
+      "templateVersionId": "template-version-s10-007"
+    },
+    "qcReportId": "quality-control-report.v1:8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+    "qcReportHash": "8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+    "originalQcVerdict": "FAIL",
+    "reusableAcrossRunsOrReports": false
+  },
+  "validOverride": {
+    "file": "override-audit-valid.v1.json",
+    "overrideId": "quality-control-override.v1:46997fda3735f8c57281a7967499677c812a24ad5ee47cb546adb24f24e4f7fa",
+    "overrideHash": "46997fda3735f8c57281a7967499677c812a24ad5ee47cb546adb24f24e4f7fa",
+    "operatorId": "operator-s10-008",
+    "authorizationReportHash": "b3a72a61bbf58e4d76eb35816125de3a9ec610c0c055458c64efba856a9baaef",
+    "justification": "The technical master exception was reviewed against the retained QC findings and explicitly accepted for this one production run.",
+    "decision": "AUTHORIZE_EXCEPTION"
+  },
+  "cases": [
+    {
+      "id": "VALID_OVERRIDE",
+      "expected": "PASS",
+      "actual": "PASS"
+    },
+    {
+      "id": "WITHOUT_JUSTIFICATION",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_OVERRIDE_INVALID"
+    },
+    {
+      "id": "UNAUTHORIZED_OPERATOR",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_OVERRIDE_INVALID"
+    },
+    {
+      "id": "QC_PASS",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_OVERRIDE_INVALID"
+    },
+    {
+      "id": "QC_WARNING",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_OVERRIDE_INVALID"
+    },
+    {
+      "id": "DIFFERENT_PRODUCTION_RUN",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_REPORT_INVALID"
+    },
+    {
+      "id": "FORGED_QC_HASH",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_REPORT_INVALID"
+    },
+    {
+      "id": "TAMPERED_OVERRIDE",
+      "expected": "REFUSED",
+      "actual": "QUALITY_CONTROL_OVERRIDE_INVALID"
+    }
+  ],
+  "planningContract": {
+    "qcPass": "PLANIFIABLE",
+    "qcWarning": "NOT_PLANIFIABLE",
+    "qcFailWithoutOverride": "NOT_PLANIFIABLE",
+    "qcFailWithValidOverride": "PLANIFIABLE"
+  },
+  "audit": {
+    "qcReportFile": "docs/evidence/s10-007/qc-report-fail.v1.json",
+    "originalFindingCodes": [
+      "TECHNICAL_AUDIO_SILENT"
+    ],
+    "originalPolicyHistory": [
+      {
+        "policyId": "mediapilot.rights-automation-eligibility",
+        "policyVersion": "1.0.0",
+        "policyHash": "e40efb912443b0be971623fe1a6148f3a6bde939ef15fc937589ce500614020d",
+        "sourceReportHash": "c46da41bdfc462211a2ae23ff2aecb1c0313a3c869d7e50b4b61fc7737cb605f"
+      },
+      {
+        "policyId": "mediapilot.editorial-quality-gate",
+        "policyVersion": "1.0.0",
+        "policyHash": "e353ec07c9ac5ea40da1d298889bda2dc30dcd6e6905a7d372aab0661bcaf579",
+        "sourceReportHash": "1b683b1322bf024d2b4a699d490278dc4ace39400828116914900892c66475c3"
+      },
+      {
+        "policyId": "mediapilot.technical-master-gates",
+        "policyVersion": "1.0.0",
+        "policyHash": "23f37aed5b2f01f9f97d79c7cd5bfa597649faaae5fc8af250987867101ed280",
+        "sourceReportHash": "0bdb96b9073eb9f7a0c867e411cfee594cadde8c6a087e34f5ada2053b21a969"
+      },
+      {
+        "policyId": "mediapilot.thumbnail-selection",
+        "policyVersion": "1.0.0",
+        "policyHash": "82eb0da8b2f408ad8e5bbd0b08f095d38129724f0c80a39393cc3f7f6fb2c638",
+        "sourceReportHash": "3d4c0930d8962201a067a6cedcc65edbb84def66f40d85508cef72fd26cc7de2"
+      }
+    ],
+    "originalQcPreserved": true,
+    "overrideRehydrated": true
+  }
+}

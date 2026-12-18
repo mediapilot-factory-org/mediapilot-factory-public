@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "s9-006-media-reference.v1",
+  "media": "media.mp4",
+  "bytes": 24151,
+  "sha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+  "sourceManifest": "subtitle-burn.manifest.json",
+  "sourceManifestContentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+  "sourceIdentity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+}

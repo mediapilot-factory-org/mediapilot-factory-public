@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "s9-exit-baseline.v1",
+  "baselineCommit": "278f1894c7f015bdebc7ee27c10ff0539acd88f2",
+  "branch": "codex/s9-exit-three-renderplans",
+  "ticket": 116,
+  "epic": 97,
+  "globalRenderConcurrency": 1,
+  "evidenceOnly": true
+}

@@ -1,0 +1,34 @@
+{
+  "name": "mediapilot-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MediaPilot Factory monorepo",
+  "type": "module",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "packageManager": "pnpm@11.13.0",
+  "scripts": {
+    "start:core-api": "pnpm --filter @mediapilot/core-api start",
+    "check": "pnpm --filter @mediapilot/core-api check",
+    "verify:paths": "node --test scripts/check-path-collisions.test.mjs && node scripts/check-path-collisions.mjs",
+    "verify:g03": "node --test scripts/g03-*.test.mjs",
+    "g03:retention:dry-run": "node ops/g03/retention/retention-dry-run.mjs",
+    "verify:domain": "pnpm --filter @mediapilot/domain check && pnpm --filter @mediapilot/domain test && pnpm --filter @mediapilot/domain build",
+    "verify:application": "pnpm --filter @mediapilot/application check && pnpm --filter @mediapilot/application test && pnpm --filter @mediapilot/application build",
+    "verify:object-storage-s3": "pnpm --filter @mediapilot/object-storage-s3 check && pnpm --filter @mediapilot/object-storage-s3 test && pnpm --filter @mediapilot/object-storage-s3 build",
+    "verify:audio-ffmpeg": "pnpm --filter @mediapilot/audio-ffmpeg check && pnpm --filter @mediapilot/audio-ffmpeg test && pnpm --filter @mediapilot/audio-ffmpeg build",
+    "verify:video-ffmpeg": "pnpm --filter @mediapilot/video-ffmpeg check && pnpm --filter @mediapilot/video-ffmpeg test && pnpm --filter @mediapilot/video-ffmpeg build",
+    "verify:voice-google": "pnpm --filter @mediapilot/voice-google check && pnpm --filter @mediapilot/voice-google test && pnpm --filter @mediapilot/voice-google build",
+    "verify:llm-zai": "pnpm --filter @mediapilot/llm-zai check && pnpm --filter @mediapilot/llm-zai test && pnpm --filter @mediapilot/llm-zai build",
+    "verify:llm-openai": "pnpm --filter @mediapilot/llm-openai check && pnpm --filter @mediapilot/llm-openai test && pnpm --filter @mediapilot/llm-openai build",
+    "verify:golden-evaluator:package": "pnpm --filter @mediapilot/golden-evaluator check && pnpm --filter @mediapilot/golden-evaluator test && pnpm --filter @mediapilot/golden-evaluator build",
+    "verify:golden-evaluator": "pnpm --filter @mediapilot/golden-evaluator build && pnpm --filter @mediapilot/golden-evaluator check && pnpm --filter @mediapilot/golden-evaluator test",
+    "verify:contracts": "pnpm --filter @mediapilot/contracts check && pnpm --filter @mediapilot/contracts test && pnpm --filter @mediapilot/contracts build",
+    "verify:db": "pnpm --filter @mediapilot/db check && pnpm --filter @mediapilot/db build",
+    "verify:scheduler": "pnpm --filter @mediapilot/scheduler check && pnpm --filter @mediapilot/scheduler build",
+    "verify:core-api": "pnpm --filter @mediapilot/core-api check && pnpm --filter @mediapilot/core-api test && pnpm --filter @mediapilot/core-api build",
+    "verify": "pnpm run verify:paths && pnpm run verify:g03 && pnpm run verify:domain && pnpm run verify:application && pnpm run verify:object-storage-s3 && pnpm run verify:audio-ffmpeg && pnpm run verify:video-ffmpeg && pnpm run verify:voice-google && pnpm run verify:llm-zai && pnpm run verify:llm-openai && pnpm run verify:contracts && pnpm run verify:db && pnpm run verify:golden-evaluator:package && pnpm run verify:scheduler && pnpm run verify:core-api",
+    "verify:integration": "node scripts/verify-integration.mjs"
+  }
+}

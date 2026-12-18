@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "render-plan-validation-report.v1",
+  "validatorId": "mediapilot.render-plan-validation",
+  "validatorVersion": "1",
+  "validatorHash": "1fde413a98b8528270d38883598937c860829d18597b642b6aeafa8e6dbab130",
+  "workspaceId": "validation-multi-workspace",
+  "channelProfileId": "validation-multi-channel",
+  "storyId": "validation-multi-story",
+  "renderPlanId": "validation-multi-plan",
+  "productionRunId": "validation-multi-run",
+  "renderPlanVersionNumber": 1,
+  "freezeIdentity": "3f0531b6d9258dca42544c2f5878d961498718f6bcb3b642f06349f22fe8928a",
+  "freezeContentHash": "0ff5f5a7e1a3e2880b9fdb0747f17f3aa59b0c21285cd894c041861870b6b1db",
+  "sourceRenderPlanContentHash": "12e1302badfdca0951eaa79d57ebcc43c5ac951cf8d9a71e490360ae04ad4fde",
+  "frozenRenderPlanContentHash": "9d2dbc15910bac6d7ece45eb8aabbdd268a0caafe02045090ebd23d27a9a6c00",
+  "varietyReportContentHash": "cb7e8ef90917c0b223fcd98cfd358d361ad12bdd7c6885fdba37a41ec11ba04b",
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "code": "ASSET_DERIVATIVE_INVALID",
+      "severity": "ERROR",
+      "path": "freeze.assets[1].derivative",
+      "message": "AssetDerivative evidence is incomplete or incoherent.",
+      "identity": "validation-derivative-proof"
+    },
+    {
+      "code": "FREEZE_EVIDENCE_INVALID",
+      "severity": "ERROR",
+      "path": "freeze",
+      "message": "Freeze evidence failed immutable S8-006 revalidation.",
+      "identity": null
+    },
+    {
+      "code": "NARRATIVE_TIMING_GAP",
+      "severity": "ERROR",
+      "path": "freeze.sourceRenderPlan.narrativeTiming.units[1]",
+      "message": "Narrative Timing contains a gap.",
+      "identity": "validation-multi-unit-2"
+    },
+    {
+      "code": "RIGHTS_DECISION_NOT_ALLOWED",
+      "severity": "ERROR",
+      "path": "freeze.assets[1].rightsDecision",
+      "message": "Only an ALLOW RightsDecision authorizes a frozen RenderPlan.",
+      "identity": "validation-derivative-rights"
+    },
+    {
+      "code": "SCENE_COVERAGE_INVALID",
+      "severity": "ERROR",
+      "path": "freeze.sourceRenderPlan.scenes",
+      "message": "Scenes must exactly cover the Audio Master duration.",
+      "identity": null
+    },
+    {
+      "code": "SCENE_COVERAGE_INVALID",
+      "severity": "ERROR",
+      "path": "freeze.sourceRenderPlan.scenes[1]",
+      "message": "Scene position or duration is invalid.",
+      "identity": "validation-multi-scene-2"
+    },
+    {
+      "code": "SELECTION_FALLBACK_INVALID",
+      "severity": "ERROR",
+      "path": "freeze.sceneSelections[1]",
+      "message": "ASSET/TEMPLATE_ONLY selection or fallback is contradictory.",
+      "identity": "validation-multi-scene-2"
+    },
+    {
+      "code": "VARIETY_BLOCK",
+      "severity": "ERROR",
+      "path": "freeze.varietyReport",
+      "message": "Variety policy blocks the RenderPlan.",
+      "identity": "cb7e8ef90917c0b223fcd98cfd358d361ad12bdd7c6885fdba37a41ec11ba04b"
+    }
+  ],
+  "summary": {
+    "warnings": 0,
+    "errors": 8
+  },
+  "contentHash": "9951e2a9c72e398e0894ce44cac65cd90dc499fa5040edace25ca0b952ce79e1"
+}

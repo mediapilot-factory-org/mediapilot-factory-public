@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Temporary files
+tmp/
+temp/
+.cache/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Media and generated files
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+
+# Local production files
+storage/
+outputs/
+renders/
+
+# Golden evaluator live artifacts
+apps/golden-evaluator/reports/golden-corpus-live.v1.json
+apps/golden-evaluator/reports/golden-corpus-live.v1.md
+apps/golden-evaluator/reports/golden-live-evidence.v1.json
+apps/golden-evaluator/reports/golden-live-evidence.v1.md

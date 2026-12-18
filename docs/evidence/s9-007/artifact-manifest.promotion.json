@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "s9-007-artifact-manifest-promotion.v1",
+  "firstOutcome": "CREATED",
+  "retryOutcome": "REUSED",
+  "objectKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/977324d74685e8513adc2ff775feae4b127eb858bb583b8dca34468ebcc9b0cc/artifact-manifest.json",
+  "storedSha256": "f88ec1ccd224c022aaffe519aecccc6d15eb45e07fcf74865bfb6ebbe61bf5f4",
+  "uncertainWriteThenExactHeadGet": {
+    "outcome": "REUSED",
+    "storedObjectCount": 1
+  },
+  "uncertainWriteThenAbsent": {
+    "code": "ARTIFACT_MANIFEST_RECONCILIATION_REQUIRED",
+    "classification": "RECONCILIATION_REQUIRED"
+  },
+  "stages": {
+    "videoMaster": {
+      "firstOutcome": "CREATED",
+      "retryOutcome": "REUSED",
+      "processCalls": 1,
+      "mediaObjectKey": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/video-masters/v1/388420d2edc2e938bac060b4078f705b4b690f0815c315fd0608236fe1f0f6ed/master.mp4",
+      "manifestObjectKey": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/video-masters/v1/388420d2edc2e938bac060b4078f705b4b690f0815c315fd0608236fe1f0f6ed/master-manifest.json"
+    },
+    "audioMix": {
+      "firstOutcome": "CREATED",
+      "retryOutcome": "REUSED",
+      "processCalls": 1,
+      "mediaObjectKey": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/audio-mixes/v1/634776a6c6e202c8157afe50d571cbf34a157a6a7507cfdb0557cd0a35471cf2/mix.wav",
+      "manifestObjectKey": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/audio-mixes/v1/634776a6c6e202c8157afe50d571cbf34a157a6a7507cfdb0557cd0a35471cf2/mix-manifest.json"
+    },
+    "subtitleBurn": {
+      "firstOutcome": "CREATED",
+      "retryOutcome": "REUSED",
+      "processCalls": 1,
+      "mediaObjectKey": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/subtitle-burns/v1/e440d36e16ad2eca43f1e1e1bf33b7d7c1d9acfde2e709c24132ea46b8feaab2/master.mp4",
+      "manifestObjectKey": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/subtitle-burns/v1/e440d36e16ad2eca43f1e1e1bf33b7d7c1d9acfde2e709c24132ea46b8feaab2/subtitle-burn-manifest.json"
+    }
+  }
+}

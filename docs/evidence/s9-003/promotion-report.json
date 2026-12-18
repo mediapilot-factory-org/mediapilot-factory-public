@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "video-master-promotion-report.v1",
+  "firstOutcome": "CREATED",
+  "retryOutcome": "REUSED",
+  "concatCalls": 1,
+  "storedObjectCount": 2,
+  "mediaObjectKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+  "manifestObjectKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master-manifest.json",
+  "masterOutputSha256": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+  "masterManifestContentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0"
+}

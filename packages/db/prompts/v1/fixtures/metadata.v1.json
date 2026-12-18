@@ -1,0 +1,27 @@
+{
+  "name": "metadata-minimal-structure",
+  "input": {
+    "approvedScript": {
+      "titleCandidate": "Titre fidèle",
+      "promise": "Donner le contexte utile.",
+      "sections": [
+        {
+          "heading": "Contexte",
+          "narration": "Le fait de test est confirmé."
+        }
+      ]
+    },
+    "authorizedFacts": [
+      {
+        "id": "fact-1",
+        "statement": "Le fait de test est confirmé."
+      }
+    ]
+  },
+  "expectedRequiredProperties": [
+    "titles",
+    "description",
+    "tags",
+    "chapters"
+  ]
+}

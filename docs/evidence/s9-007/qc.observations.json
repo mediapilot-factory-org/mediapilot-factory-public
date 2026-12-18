@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "ffprobe-media-observations.v1",
+  "container": "mp4",
+  "durationMs": 3000,
+  "videoStreamCount": 1,
+  "audioStreamCount": 0,
+  "subtitleStreamCount": 0,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000"
+  }
+}

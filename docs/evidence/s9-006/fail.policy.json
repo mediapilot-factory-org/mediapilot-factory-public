@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ffprobe-quality-policy.v1",
+  "policyId": "mediapilot.s9-006-real-media-requires-audio.v1",
+  "policyVersion": "1",
+  "allowedContainers": [
+    "mp4"
+  ],
+  "videoStreamCount": {
+    "minimum": 1,
+    "maximum": 1
+  },
+  "video": {
+    "codecs": [
+      "h264"
+    ],
+    "profiles": [
+      "High"
+    ],
+    "pixelFormats": [
+      "yuv420p"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000"
+  },
+  "audioStreamCount": {
+    "minimum": 1,
+    "maximum": 1
+  },
+  "subtitleStreamCount": {
+    "minimum": 0,
+    "maximum": 0
+  },
+  "duration": {
+    "expectedMs": 3000,
+    "toleranceMs": 0
+  },
+  "contentHash": "cbd4945d2dcde1e2ea2bd177e70a9a71740d87fefd37717ebaf96050387a13b0"
+}

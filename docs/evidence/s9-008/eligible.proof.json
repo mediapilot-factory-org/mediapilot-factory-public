@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "render-scratch-eligible-proof.v1",
+  "boundary": "INCLUSIVE",
+  "terminalAt": "2026-08-07T12:00:00.000Z",
+  "evaluatedAt": "2026-08-09T12:00:00.000Z",
+  "ageMs": 172800000,
+  "inspectionBefore": {
+    "status": "MATCH"
+  },
+  "candidate": {
+    "schemaVersion": "render-scratch-gc-candidate.v1",
+    "snapshot": {
+      "schemaVersion": "render-scratch-item-snapshot.v1",
+      "itemId": "eligible-at-48h",
+      "workspaceId": "workspace-s9-008",
+      "rootId": "render-scratch-primary",
+      "relativePath": "workspace-s9-008/run-terminal/attempt.tmp",
+      "category": "ATTEMPT_OUTPUT_TEMP",
+      "sha256": "3b4f53abcd450940905feb1a9c71276576bee20c8732bcb4bc686a88a2b5aafa",
+      "sizeBytes": 34,
+      "mtimeMs": 1786100400000,
+      "terminalAt": "2026-08-07T12:00:00.000Z",
+      "authorityComplete": true,
+      "workspaceMatches": true,
+      "runKnown": true,
+      "jobKnown": true,
+      "stepKnown": true,
+      "terminalStateConfirmed": true,
+      "activeLeaseUntil": null,
+      "redisSignal": "INACTIVE",
+      "processActive": "NO",
+      "writeActive": "NO",
+      "uploadActive": "NO",
+      "finalizationActive": "NO",
+      "promotionStatus": "COMPLETE",
+      "manifestStatus": "CONSISTENT",
+      "retryRequired": false,
+      "reconciliationRequired": false,
+      "activeReferences": 0,
+      "activeHold": false,
+      "pathSafety": "SAFE"
+    },
+    "snapshotHash": "d3bf9e5c8824048d79894aa8cd372f307b1b3be1d48175cfd4c43d75036c8b17",
+    "decision": "DELETE",
+    "reasonCode": "DELETE_ELIGIBLE",
+    "earliestDeleteAt": "2026-08-09T12:00:00.000Z",
+    "evaluatedAt": "2026-08-09T12:00:00.000Z",
+    "candidateIdentity": "render-scratch-candidate.v1:f681df5c06cfb6f5d805991dd0d88ab51dd1e61934710b8e7bdcc4ca6535e0ed",
+    "contentHash": "f681df5c06cfb6f5d805991dd0d88ab51dd1e61934710b8e7bdcc4ca6535e0ed"
+  }
+}

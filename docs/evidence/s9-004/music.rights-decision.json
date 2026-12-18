@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "rights-decision.v1",
+  "decisionId": "music-rights",
+  "assetId": "music",
+  "assetVersionId": "music-v1",
+  "assetSha256": "46e885dea6dbe97d9560e7d8b8decb317f806a8a0b50f5d9bafd003e50242420",
+  "workspaceId": "mix-workspace",
+  "channelProfileId": "mix-channel",
+  "usePurpose": "PUBLICATION",
+  "useContext": {
+    "platform": "YOUTUBE",
+    "territory": "WORLDWIDE",
+    "transformations": [
+      "AUDIO_MIX",
+      "DUCKING",
+      "GAIN",
+      "LOOP",
+      "NORMALIZE",
+      "TRIM"
+    ],
+    "attributionApplied": false
+  },
+  "decision": "ALLOW",
+  "reasons": [
+    {
+      "code": "RIGHTS_ALLOWED",
+      "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+    },
+    {
+      "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+      "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+    }
+  ],
+  "policyId": "rights-policy",
+  "policyVersion": "1.0.0",
+  "policyHash": "c2c6d11dac26eef73d002a9a4575d049d3485d9585eb090fa753fcda4bb8b9bb",
+  "provenanceSnapshot": {
+    "source": "KNOWN",
+    "sourceUrl": "NOT_APPLICABLE",
+    "sourceIdentifier": "KNOWN",
+    "occurredAt": "KNOWN",
+    "author": "KNOWN"
+  },
+  "sourceProfileRefs": [
+    {
+      "profileId": "music-profile",
+      "profileVersion": "1.0.0",
+      "profileHash": "d696af5cff413868ca3b8a5d51df4b4399a568f6de16782f4fea95e666a9bfcf",
+      "scope": "WORKSPACE"
+    }
+  ],
+  "evidenceIds": [
+    "license"
+  ],
+  "evidenceRefs": [
+    {
+      "evidenceId": "license",
+      "evidenceKind": "LICENSE_MANIFEST",
+      "contentHash": "cc1d3b0234846714b0aeda6cc34b057b4305bb83dd447fb88f816efeb59a4e96",
+      "status": "VERIFIED",
+      "verifiedAt": "2026-08-03T00:00:00.000Z",
+      "validFrom": "2026-08-03T00:00:01.000Z",
+      "validUntil": "2026-09-01T00:00:00.000Z"
+    }
+  ],
+  "parentDecisionIds": [],
+  "parentDecisionRefs": [],
+  "restrictions": [],
+  "decidedByType": "POLICY",
+  "decidedById": "rights-policy",
+  "humanDecisionRef": null,
+  "evaluatedAt": "2026-08-06T10:00:00.000Z",
+  "validFrom": "2026-08-06T10:00:00.000Z",
+  "validUntil": "2026-09-01T00:00:00.000Z",
+  "decisionHash": "9aa2b0ff6f22409ee24698c5bc1217eadb460af9cdfef2e9a6cc37b303337808"
+}

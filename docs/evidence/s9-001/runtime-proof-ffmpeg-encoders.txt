@@ -1,0 +1,216 @@
+Encoders:
+ V..... = Video
+ A..... = Audio
+ S..... = Subtitle
+ .F.... = Frame-level multithreading
+ ..S... = Slice-level multithreading
+ ...X.. = Codec is experimental
+ ....B. = Supports draw_horiz_band
+ .....D = Supports direct rendering method 1
+ ------
+ V....D a64multi              (codec a64_multi)
+ V....D a64multi5             (codec a64_multi5)
+ V....D alias_pix
+ V....D amv
+ V....D apng
+ V....D asv1
+ V....D asv2
+ V....D libaom-av1            (codec av1)
+ V..... libsvtav1             (codec av1)
+ V....D av1_vaapi             (codec av1)
+ V....D avrp
+ V..X.D avui
+ VF...D bitpacked
+ V....D bmp
+ VF...D cfhd
+ V....D cinepak
+ V....D cljr
+ V.S..D vc2                   (codec dirac)
+ VFS..D dnxhd
+ V....D dpx
+ VFS..D dvvideo
+ VFS..D dxv
+ VF...D exr
+ V.S..D ffv1
+ VF...D ffvhuff
+ V....D fits
+ V....D flashsv
+ V....D flashsv2
+ V....D flv                   (codec flv1)
+ V....D gif
+ V....D h261
+ V....D h263
+ V..... h263_v4l2m2m          (codec h263)
+ V.S..D h263p
+ V....D libx264               (codec h264)
+ V....D libx264rgb            (codec h264)
+ V..... h264_v4l2m2m          (codec h264)
+ V....D h264_vaapi            (codec h264)
+ VF...D hdr
+ V....D libx265               (codec hevc)
+ V..... hevc_v4l2m2m          (codec hevc)
+ V....D hevc_vaapi            (codec hevc)
+ V....D libkvazaar            (codec hevc)
+ VF...D huffyuv
+ VF...D jpeg2000
+ VF.... libopenjpeg           (codec jpeg2000)
+ VF...D jpegls
+ VF...D ljpeg
+ VFS..D magicyuv
+ VFS..D mjpeg
+ V....D mjpeg_vaapi           (codec mjpeg)
+ V.S..D mpeg1video
+ V.S..D mpeg2video
+ V....D mpeg2_vaapi           (codec mpeg2video)
+ V.S..D mpeg4
+ V....D libxvid               (codec mpeg4)
+ V..... mpeg4_v4l2m2m         (codec mpeg4)
+ V....D msmpeg4v2
+ V....D msmpeg4               (codec msmpeg4v3)
+ V....D msrle
+ V..... msvideo1
+ V....D pam
+ V....D pbm
+ V....D pcx
+ V....D pfm
+ V....D pgm
+ V....D pgmyuv
+ V....D phm
+ VF...D png
+ V....D ppm
+ VF...D prores
+ VF...D prores_aw             (codec prores)
+ VFS... prores_ks             (codec prores)
+ VF...D qoi
+ V....D qtrle
+ V....D r10k
+ V....D r210
+ VF...D rawvideo
+ V....D roqvideo              (codec roq)
+ V....D rpza
+ V....D rv10
+ V....D rv20
+ V....D sgi
+ V....D smc
+ V....D snow
+ V....D speedhq
+ V....D sunrast
+ V....D svq1
+ V....D targa
+ V....D libtheora             (codec theora)
+ VF...D tiff
+ VF...D utvideo
+ VF...D v210
+ V....D v308
+ V....D v408
+ V....D v410
+ V.S..D vbn
+ V..... vnull
+ V....D libvpx                (codec vp8)
+ V..... vp8_v4l2m2m           (codec vp8)
+ V....D vp8_vaapi             (codec vp8)
+ V....D libvpx-vp9            (codec vp9)
+ V....D vp9_vaapi             (codec vp9)
+ VF...D wbmp
+ V....D libwebp_anim          (codec webp)
+ V....D libwebp               (codec webp)
+ V....D wmv1
+ V....D wmv2
+ V..... wrapped_avframe
+ V....D xbm
+ V....D xface
+ V....D xwd
+ V....D y41p
+ V....D yuv4
+ VF...D zlib
+ V....D zmbv
+ A....D aac
+ A....D libfdk_aac            (codec aac)
+ A....D ac3
+ A....D ac3_fixed             (codec ac3)
+ A....D adpcm_adx
+ A....D adpcm_argo
+ A....D g722                  (codec adpcm_g722)
+ A....D g726                  (codec adpcm_g726)
+ A....D g726le                (codec adpcm_g726le)
+ A....D adpcm_ima_alp
+ A....D adpcm_ima_amv
+ A....D adpcm_ima_apm
+ A....D adpcm_ima_qt
+ A....D adpcm_ima_ssi
+ A....D adpcm_ima_wav
+ A....D adpcm_ima_ws
+ A....D adpcm_ms
+ A....D adpcm_swf
+ A....D adpcm_yamaha
+ A....D alac
+ A....D libopencore_amrnb     (codec amr_nb)
+ A..... anull
+ A....D aptx
+ A....D aptx_hd
+ A....D comfortnoise
+ A....D dfpwm
+ A..X.D dca                   (codec dts)
+ A....D eac3
+ A....D flac
+ A....D g723_1
+ A..X.D mlp
+ A....D mp2
+ A....D mp2fixed              (codec mp2)
+ A....D libmp3lame            (codec mp3)
+ A....D nellymoser
+ A..X.D opus
+ A....D libopus               (codec opus)
+ A....D pcm_alaw
+ A....D pcm_bluray
+ A....D pcm_dvd
+ A....D pcm_f32be
+ A....D pcm_f32le
+ A....D pcm_f64be
+ A....D pcm_f64le
+ A....D pcm_mulaw
+ A....D pcm_s16be
+ A....D pcm_s16be_planar
+ A....D pcm_s16le
+ A....D pcm_s16le_planar
+ A....D pcm_s24be
+ A....D pcm_s24daud
+ A....D pcm_s24le
+ A....D pcm_s24le_planar
+ A....D pcm_s32be
+ A....D pcm_s32le
+ A....D pcm_s32le_planar
+ A....D pcm_s64be
+ A....D pcm_s64le
+ A....D pcm_s8
+ A....D pcm_s8_planar
+ A....D pcm_u16be
+ A....D pcm_u16le
+ A....D pcm_u24be
+ A....D pcm_u24le
+ A....D pcm_u32be
+ A....D pcm_u32le
+ A....D pcm_u8
+ A....D pcm_vidc
+ A....D real_144              (codec ra_144)
+ A....D roq_dpcm
+ A..X.D s302m
+ A....D sbc
+ A..X.D truehd
+ A....D tta
+ A..X.D vorbis
+ A....D libvorbis             (codec vorbis)
+ A....D wavpack
+ A....D wmav1
+ A....D wmav2
+ S..... ssa                   (codec ass)
+ S..... ass
+ S..... dvbsub                (codec dvb_subtitle)
+ S..... dvdsub                (codec dvd_subtitle)
+ S..... mov_text
+ S..... srt                   (codec subrip)
+ S..... subrip
+ S..... text
+ S..... ttml
+ S..... webvtt
+ S..... xsub

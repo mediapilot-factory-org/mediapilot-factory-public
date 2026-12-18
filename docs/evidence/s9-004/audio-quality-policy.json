@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "audio-quality-policy.v1",
+  "policyId": "audio-quality-narration",
+  "policyVersion": "1.0.0",
+  "status": "PUBLISHED",
+  "expectedFormat": {
+    "encoding": "WAV_PCM_S16LE",
+    "sampleRateHertz": 24000,
+    "channels": 1,
+    "bitsPerSample": 16
+  },
+  "loudness": {
+    "measurementStandard": "ITU-R_BS_1770_4_EBU_R128",
+    "integratedTargetLufs": -23,
+    "integratedToleranceLu": 1,
+    "maximumTruePeakDbtp": -1,
+    "loudnessRangeTargetLu": 7
+  },
+  "silence": {
+    "thresholdDbfs": -50,
+    "minimumWindowMs": 100,
+    "leadingWarningAboveMs": 500,
+    "leadingFailAboveMs": 1000,
+    "trailingWarningAboveMs": 500,
+    "trailingFailAboveMs": 1000,
+    "internalWarningAboveMs": 1000,
+    "internalFailAboveMs": 1500,
+    "maximumPersistedInternalSilences": 16
+  },
+  "duration": {
+    "formatClass": "STANDARD",
+    "minimumDesiredMs": 510000,
+    "targetMs": 555000,
+    "maximumDesiredMs": 600000,
+    "maximumNormalizationDeltaMs": 1,
+    "maximumNormalizationFrameDelta": 24
+  },
+  "clipping": {
+    "maximumFullScaleSampleCount": 0
+  },
+  "limits": {
+    "maximumRuleResults": 32
+  },
+  "provenance": {
+    "sourceTicket": "S6-006",
+    "sourceIssueNumber": 59,
+    "adr": "ADR-026",
+    "addendum": "VOLUME-2-ADDENDUM-002-S6-006-AUDIO-QUALITY",
+    "ssmlMaximumBreakMs": 1000
+  },
+  "publishedAt": "2026-07-30T12:00:00.000Z",
+  "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53"
+}

@@ -1,0 +1,87 @@
+name: Implementation ticket
+description: Define a bounded, testable MediaPilot Factory change.
+title: "[TICKET] "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain the current situation and why this ticket exists.
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: State the single outcome expected from this ticket.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Authorized scope
+      description: List the components and behaviors that may change.
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: List adjacent work that must not be implemented here.
+    validations:
+      required: true
+  - type: textarea
+    id: required_documents
+    attributes:
+      label: Required documents
+      description: Name the Volumes, ADRs, reports and existing code that must be read first.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Use a verifiable checklist.
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: expected_tests
+    attributes:
+      label: Expected tests
+      description: Include unit, integration, failure, migration or security cases as applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: validation_commands
+    attributes:
+      label: Validation commands
+      description: List the exact commands required before review.
+      value: |
+        pnpm install --frozen-lockfile
+        pnpm verify
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables
+      description: List the code, contracts, migrations, documentation and evidence expected.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Known risks
+      description: Describe data, concurrency, idempotency, rights, cost, security or operational risks.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: The scope is precise enough to implement without guessing.
+          required: true
+        - label: Required documents and acceptance evidence are identified.
+          required: true

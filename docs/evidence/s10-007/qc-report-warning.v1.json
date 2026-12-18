@@ -1,0 +1,777 @@
+{
+  "schemaVersion": "quality-control-report.v1",
+  "reportVersion": "1.0.0",
+  "productionRun": {
+    "productionRunId": "production-run-s10-007",
+    "workspaceId": "workspace-thumbnail",
+    "channelProfileId": "channel-thumbnail",
+    "storyId": "story-runtime-001",
+    "formatType": "YOUTUBE_LONG",
+    "strategyVersionId": "strategy-version-s10-007",
+    "templateVersionId": "template-version-s10-007"
+  },
+  "gates": {
+    "rights": {
+      "gate": "RIGHTS",
+      "evidenceStatus": "VALID",
+      "verdict": "PASS",
+      "policyReports": [
+        {
+          "schemaVersion": "policy-evaluation-report.v1",
+          "policyId": "mediapilot.rights-automation-eligibility",
+          "policyVersion": "1.0.0",
+          "policyContentHash": "e40efb912443b0be971623fe1a6148f3a6bde939ef15fc937589ce500614020d",
+          "verdict": "PASS",
+          "ruleResults": [
+            {
+              "ruleId": "rights.automation-eligibility",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "RIGHTS_AUTOMATION_ELIGIBLE",
+              "explanation": "A currently valid ALLOW RightsDecision covers the exact requested asset use.",
+              "correctiveAction": null,
+              "evidence": {
+                "reasonCodes": [
+                  "RIGHTS_ALLOWED",
+                  "RIGHTS_WORKSPACE_RULE_APPLIED"
+                ],
+                "requestedUse": {
+                  "assetVersionId": "asset-version-thumbnail",
+                  "at": "2026-08-03T10:00:00.000Z",
+                  "channelProfileId": "channel-thumbnail",
+                  "useContext": {
+                    "attributionApplied": true,
+                    "platform": "YOUTUBE",
+                    "territory": "EU",
+                    "transformations": [
+                      "CROP"
+                    ]
+                  },
+                  "usePurpose": "THUMBNAIL_COMPOSITION",
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "rightsDecision": {
+                  "assetVersionId": "asset-version-thumbnail",
+                  "channelProfileId": "channel-thumbnail",
+                  "decision": "ALLOW",
+                  "decisionHash": "1600662601735e47f42318da3424c30d382b360250625f5a564484883c00fe6c",
+                  "decisionId": "rights-thumbnail-allow-asset-thumbnail",
+                  "useContext": {
+                    "attributionApplied": true,
+                    "platform": "YOUTUBE",
+                    "territory": "EU",
+                    "transformations": [
+                      "CROP"
+                    ]
+                  },
+                  "usePurpose": "THUMBNAIL_COMPOSITION",
+                  "validFrom": "2026-08-03T10:00:00.000Z",
+                  "validUntil": null,
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "rightsPolicy": {
+                  "policyHash": "0aa52a03e96489b8adea8b1aecaf8003fb8ca23be14240b203aeb8efbe8704c9",
+                  "policyId": "rights-policy-thumbnail-allow",
+                  "policyVersion": "1.0.0"
+                }
+              }
+            }
+          ],
+          "reportHash": "c46da41bdfc462211a2ae23ff2aecb1c0313a3c869d7e50b4b61fc7737cb605f"
+        }
+      ]
+    },
+    "editorial": {
+      "gate": "EDITORIAL",
+      "evidenceStatus": "VALID",
+      "verdict": "WARNING",
+      "policyReports": [
+        {
+          "schemaVersion": "policy-evaluation-report.v1",
+          "policyId": "mediapilot.editorial-quality-gate",
+          "policyVersion": "1.0.0",
+          "policyContentHash": "e353ec07c9ac5ea40da1d298889bda2dc30dcd6e6905a7d372aab0661bcaf579",
+          "verdict": "WARNING",
+          "ruleResults": [
+            {
+              "ruleId": "editorial.minimum-quality",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "EDITORIAL_MINIMUM_QUALITY_MET",
+              "explanation": "The authoritative Golden measurement meets the blocking editorial quality threshold.",
+              "correctiveAction": null,
+              "evidence": {
+                "authority": {
+                  "evaluatorId": "mediapilot.golden-evaluator",
+                  "evaluatorVersion": 1,
+                  "policyId": "mediapilot-editorial-score-v1",
+                  "policySchemaVersion": 1
+                },
+                "dimensions": [
+                  {
+                    "key": "FACT_TRACEABILITY",
+                    "notes": [
+                      "FACT_TRACEABILITY was measured by Golden."
+                    ],
+                    "score": 25
+                  },
+                  {
+                    "key": "NARRATIVE_STRUCTURE",
+                    "notes": [
+                      "NARRATIVE_STRUCTURE was measured by Golden."
+                    ],
+                    "score": 10
+                  },
+                  {
+                    "key": "EDITORIAL_ORIGINALITY",
+                    "notes": [
+                      "EDITORIAL_ORIGINALITY was measured by Golden."
+                    ],
+                    "score": 5
+                  },
+                  {
+                    "key": "EXPECTED_OUTCOME",
+                    "notes": [
+                      "EXPECTED_OUTCOME was measured by Golden."
+                    ],
+                    "score": 0
+                  }
+                ],
+                "hardFailures": [],
+                "maximumScore": 100,
+                "measurementHash": "22288712b782231b92c87bcca25883cacb2af914fcb1b1b9c3d0a0ab9c85db5d",
+                "qualityMeasurement": {
+                  "authority": {
+                    "evaluatorId": "mediapilot.golden-evaluator",
+                    "evaluatorVersion": 1,
+                    "policyId": "mediapilot-editorial-score-v1",
+                    "policySchemaVersion": 1
+                  },
+                  "measurementHash": "22288712b782231b92c87bcca25883cacb2af914fcb1b1b9c3d0a0ab9c85db5d",
+                  "scriptVersionId": "script-version-s10-007"
+                },
+                "reviewReasons": [],
+                "score": 80,
+                "scriptVersionId": "script-version-s10-007",
+                "sourceReadiness": {
+                  "authority": {
+                    "evaluatorId": "mediapilot.golden-evaluator",
+                    "evaluatorVersion": 1,
+                    "preflightSchemaVersion": 1
+                  },
+                  "execution": "GENERATE",
+                  "reasonCode": null,
+                  "schemaVersion": "editorial-source-readiness.v1",
+                  "sourceReadinessHash": "07b6b35a752053615bcbf297e0cff567ef0045a60adf31428bb5e99f29c1a01f",
+                  "storyId": "story-runtime-001",
+                  "verifiedFactIds": [
+                    "fact-001",
+                    "fact-002"
+                  ]
+                },
+                "thresholds": {
+                  "pass": 85,
+                  "review": 70
+                }
+              }
+            },
+            {
+              "ruleId": "editorial.review-required",
+              "ruleVersion": "1.0.0",
+              "impact": "WARNING",
+              "outcome": "FAIL",
+              "explanationCode": "EDITORIAL_REVIEW_SCORE_RANGE",
+              "explanation": "The authoritative Golden score requires editorial review before proceeding.",
+              "correctiveAction": "Complete editorial review or improve the script to the pass threshold and obtain a new Golden measurement.",
+              "evidence": {
+                "authority": {
+                  "evaluatorId": "mediapilot.golden-evaluator",
+                  "evaluatorVersion": 1,
+                  "policyId": "mediapilot-editorial-score-v1",
+                  "policySchemaVersion": 1
+                },
+                "dimensions": [
+                  {
+                    "key": "FACT_TRACEABILITY",
+                    "notes": [
+                      "FACT_TRACEABILITY was measured by Golden."
+                    ],
+                    "score": 25
+                  },
+                  {
+                    "key": "NARRATIVE_STRUCTURE",
+                    "notes": [
+                      "NARRATIVE_STRUCTURE was measured by Golden."
+                    ],
+                    "score": 10
+                  },
+                  {
+                    "key": "EDITORIAL_ORIGINALITY",
+                    "notes": [
+                      "EDITORIAL_ORIGINALITY was measured by Golden."
+                    ],
+                    "score": 5
+                  },
+                  {
+                    "key": "EXPECTED_OUTCOME",
+                    "notes": [
+                      "EXPECTED_OUTCOME was measured by Golden."
+                    ],
+                    "score": 0
+                  }
+                ],
+                "hardFailures": [],
+                "maximumScore": 100,
+                "measurementHash": "22288712b782231b92c87bcca25883cacb2af914fcb1b1b9c3d0a0ab9c85db5d",
+                "qualityMeasurement": {
+                  "authority": {
+                    "evaluatorId": "mediapilot.golden-evaluator",
+                    "evaluatorVersion": 1,
+                    "policyId": "mediapilot-editorial-score-v1",
+                    "policySchemaVersion": 1
+                  },
+                  "measurementHash": "22288712b782231b92c87bcca25883cacb2af914fcb1b1b9c3d0a0ab9c85db5d",
+                  "scriptVersionId": "script-version-s10-007"
+                },
+                "reviewReasons": [],
+                "score": 80,
+                "scriptVersionId": "script-version-s10-007",
+                "sourceReadiness": {
+                  "authority": {
+                    "evaluatorId": "mediapilot.golden-evaluator",
+                    "evaluatorVersion": 1,
+                    "preflightSchemaVersion": 1
+                  },
+                  "execution": "GENERATE",
+                  "reasonCode": null,
+                  "schemaVersion": "editorial-source-readiness.v1",
+                  "sourceReadinessHash": "07b6b35a752053615bcbf297e0cff567ef0045a60adf31428bb5e99f29c1a01f",
+                  "storyId": "story-runtime-001",
+                  "verifiedFactIds": [
+                    "fact-001",
+                    "fact-002"
+                  ]
+                },
+                "thresholds": {
+                  "pass": 85,
+                  "review": 70
+                }
+              }
+            }
+          ],
+          "reportHash": "a40513c2fac3c92498aecd922ebb24fe406c8f2a8911f5606f002f601b9a4c84"
+        }
+      ]
+    },
+    "technical": {
+      "gate": "TECHNICAL",
+      "evidenceStatus": "VALID",
+      "verdict": "PASS",
+      "policyReports": [
+        {
+          "schemaVersion": "policy-evaluation-report.v1",
+          "policyId": "mediapilot.technical-master-gates",
+          "policyVersion": "1.0.0",
+          "policyContentHash": "23f37aed5b2f01f9f97d79c7cd5bfa597649faaae5fc8af250987867101ed280",
+          "verdict": "PASS",
+          "ruleResults": [
+            {
+              "ruleId": "technical.audio-evidence",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "TECHNICAL_AUDIO_EVIDENCE_PASS",
+              "explanation": "Audio Quality evidence is valid and non-silent.",
+              "correctiveAction": null,
+              "evidence": {
+                "gateKey": "AUDIO_EVIDENCE",
+                "observations": {
+                  "audio": {
+                    "assessmentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "decision": "PASS",
+                    "entirelySilent": false,
+                    "evidenceStatus": "VALID"
+                  },
+                  "contentHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                  "duration": {
+                    "durationMs": 555000,
+                    "evidenceStatus": "VALID"
+                  },
+                  "file": {
+                    "declaredBytes": 100,
+                    "declaredSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                    "evidenceStatus": "VALID",
+                    "observedBytes": 100,
+                    "observedSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  "schemaVersion": "technical-gate-observations.v1",
+                  "video": {
+                    "evidenceStatus": "VALID",
+                    "qualityReportHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "verdict": "PASS"
+                  },
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "observationsHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                "policy": {
+                  "audioQualityPolicy": {
+                    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+                    "policyId": "audio-quality-narration",
+                    "policyVersion": "1.0.0"
+                  },
+                  "duration": {
+                    "maximumMs": 600000,
+                    "minimumMs": 510000
+                  },
+                  "ffprobeReportSchemaVersion": "ffprobe-quality-report.v1",
+                  "observationsSchemaVersion": "technical-gate-observations.v1",
+                  "subtitlePolicy": {
+                    "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+                    "maximumOutputBytes": 536870912
+                  }
+                }
+              }
+            },
+            {
+              "ruleId": "technical.audio-quality",
+              "ruleVersion": "1.0.0",
+              "impact": "WARNING",
+              "outcome": "PASS",
+              "explanationCode": "TECHNICAL_AUDIO_REVIEW_NOT_REQUIRED",
+              "explanation": "Audio Quality does not require review.",
+              "correctiveAction": null,
+              "evidence": {
+                "gateKey": "AUDIO_QUALITY",
+                "observations": {
+                  "audio": {
+                    "assessmentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "decision": "PASS",
+                    "entirelySilent": false,
+                    "evidenceStatus": "VALID"
+                  },
+                  "contentHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                  "duration": {
+                    "durationMs": 555000,
+                    "evidenceStatus": "VALID"
+                  },
+                  "file": {
+                    "declaredBytes": 100,
+                    "declaredSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                    "evidenceStatus": "VALID",
+                    "observedBytes": 100,
+                    "observedSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  "schemaVersion": "technical-gate-observations.v1",
+                  "video": {
+                    "evidenceStatus": "VALID",
+                    "qualityReportHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "verdict": "PASS"
+                  },
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "observationsHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                "policy": {
+                  "audioQualityPolicy": {
+                    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+                    "policyId": "audio-quality-narration",
+                    "policyVersion": "1.0.0"
+                  },
+                  "duration": {
+                    "maximumMs": 600000,
+                    "minimumMs": 510000
+                  },
+                  "ffprobeReportSchemaVersion": "ffprobe-quality-report.v1",
+                  "observationsSchemaVersion": "technical-gate-observations.v1",
+                  "subtitlePolicy": {
+                    "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+                    "maximumOutputBytes": 536870912
+                  }
+                }
+              }
+            },
+            {
+              "ruleId": "technical.video",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "TECHNICAL_VIDEO_PASS",
+              "explanation": "ffprobe QC evidence is PASS.",
+              "correctiveAction": null,
+              "evidence": {
+                "gateKey": "VIDEO",
+                "observations": {
+                  "audio": {
+                    "assessmentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "decision": "PASS",
+                    "entirelySilent": false,
+                    "evidenceStatus": "VALID"
+                  },
+                  "contentHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                  "duration": {
+                    "durationMs": 555000,
+                    "evidenceStatus": "VALID"
+                  },
+                  "file": {
+                    "declaredBytes": 100,
+                    "declaredSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                    "evidenceStatus": "VALID",
+                    "observedBytes": 100,
+                    "observedSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  "schemaVersion": "technical-gate-observations.v1",
+                  "video": {
+                    "evidenceStatus": "VALID",
+                    "qualityReportHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "verdict": "PASS"
+                  },
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "observationsHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                "policy": {
+                  "audioQualityPolicy": {
+                    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+                    "policyId": "audio-quality-narration",
+                    "policyVersion": "1.0.0"
+                  },
+                  "duration": {
+                    "maximumMs": 600000,
+                    "minimumMs": 510000
+                  },
+                  "ffprobeReportSchemaVersion": "ffprobe-quality-report.v1",
+                  "observationsSchemaVersion": "technical-gate-observations.v1",
+                  "subtitlePolicy": {
+                    "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+                    "maximumOutputBytes": 536870912
+                  }
+                }
+              }
+            },
+            {
+              "ruleId": "technical.duration-evidence",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "TECHNICAL_DURATION_EVIDENCE_PASS",
+              "explanation": "Duration evidence is present.",
+              "correctiveAction": null,
+              "evidence": {
+                "gateKey": "DURATION_EVIDENCE",
+                "observations": {
+                  "audio": {
+                    "assessmentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "decision": "PASS",
+                    "entirelySilent": false,
+                    "evidenceStatus": "VALID"
+                  },
+                  "contentHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                  "duration": {
+                    "durationMs": 555000,
+                    "evidenceStatus": "VALID"
+                  },
+                  "file": {
+                    "declaredBytes": 100,
+                    "declaredSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                    "evidenceStatus": "VALID",
+                    "observedBytes": 100,
+                    "observedSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  "schemaVersion": "technical-gate-observations.v1",
+                  "video": {
+                    "evidenceStatus": "VALID",
+                    "qualityReportHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "verdict": "PASS"
+                  },
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "observationsHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                "policy": {
+                  "audioQualityPolicy": {
+                    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+                    "policyId": "audio-quality-narration",
+                    "policyVersion": "1.0.0"
+                  },
+                  "duration": {
+                    "maximumMs": 600000,
+                    "minimumMs": 510000
+                  },
+                  "ffprobeReportSchemaVersion": "ffprobe-quality-report.v1",
+                  "observationsSchemaVersion": "technical-gate-observations.v1",
+                  "subtitlePolicy": {
+                    "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+                    "maximumOutputBytes": 536870912
+                  }
+                }
+              }
+            },
+            {
+              "ruleId": "technical.duration-range",
+              "ruleVersion": "1.0.0",
+              "impact": "WARNING",
+              "outcome": "PASS",
+              "explanationCode": "TECHNICAL_DURATION_REVIEW_NOT_REQUIRED",
+              "explanation": "Master duration does not require S6 duration review.",
+              "correctiveAction": null,
+              "evidence": {
+                "gateKey": "DURATION_RANGE",
+                "observations": {
+                  "audio": {
+                    "assessmentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "decision": "PASS",
+                    "entirelySilent": false,
+                    "evidenceStatus": "VALID"
+                  },
+                  "contentHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                  "duration": {
+                    "durationMs": 555000,
+                    "evidenceStatus": "VALID"
+                  },
+                  "file": {
+                    "declaredBytes": 100,
+                    "declaredSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                    "evidenceStatus": "VALID",
+                    "observedBytes": 100,
+                    "observedSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  "schemaVersion": "technical-gate-observations.v1",
+                  "video": {
+                    "evidenceStatus": "VALID",
+                    "qualityReportHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "verdict": "PASS"
+                  },
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "observationsHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                "policy": {
+                  "audioQualityPolicy": {
+                    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+                    "policyId": "audio-quality-narration",
+                    "policyVersion": "1.0.0"
+                  },
+                  "duration": {
+                    "maximumMs": 600000,
+                    "minimumMs": 510000
+                  },
+                  "ffprobeReportSchemaVersion": "ffprobe-quality-report.v1",
+                  "observationsSchemaVersion": "technical-gate-observations.v1",
+                  "subtitlePolicy": {
+                    "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+                    "maximumOutputBytes": 536870912
+                  }
+                }
+              }
+            },
+            {
+              "ruleId": "technical.file",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "TECHNICAL_FILE_PASS",
+              "explanation": "Master bytes match their declared immutable evidence.",
+              "correctiveAction": null,
+              "evidence": {
+                "gateKey": "FILE",
+                "observations": {
+                  "audio": {
+                    "assessmentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "decision": "PASS",
+                    "entirelySilent": false,
+                    "evidenceStatus": "VALID"
+                  },
+                  "contentHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                  "duration": {
+                    "durationMs": 555000,
+                    "evidenceStatus": "VALID"
+                  },
+                  "file": {
+                    "declaredBytes": 100,
+                    "declaredSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                    "evidenceStatus": "VALID",
+                    "observedBytes": 100,
+                    "observedSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  },
+                  "schemaVersion": "technical-gate-observations.v1",
+                  "video": {
+                    "evidenceStatus": "VALID",
+                    "qualityReportHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                    "verdict": "PASS"
+                  },
+                  "workspaceId": "workspace-thumbnail"
+                },
+                "observationsHash": "a17c8ba6bd631e414eb3bd8fdd12fe3f115d039ab150d90d32e197ce8d667a43",
+                "policy": {
+                  "audioQualityPolicy": {
+                    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+                    "policyId": "audio-quality-narration",
+                    "policyVersion": "1.0.0"
+                  },
+                  "duration": {
+                    "maximumMs": 600000,
+                    "minimumMs": 510000
+                  },
+                  "ffprobeReportSchemaVersion": "ffprobe-quality-report.v1",
+                  "observationsSchemaVersion": "technical-gate-observations.v1",
+                  "subtitlePolicy": {
+                    "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+                    "maximumOutputBytes": 536870912
+                  }
+                }
+              }
+            }
+          ],
+          "reportHash": "eb996234425797b474d1b82c5b2b837e7cb2f2732f3e2bd865230cd9b6e26ce6"
+        }
+      ]
+    },
+    "thumbnail": {
+      "gate": "THUMBNAIL",
+      "evidenceStatus": "VALID",
+      "verdict": "PASS",
+      "selection": {
+        "schemaVersion": "thumbnail-selection.v1",
+        "workspaceId": "workspace-thumbnail",
+        "channelProfileId": "channel-thumbnail",
+        "candidates": [
+          {
+            "variantId": "thumbnail-a",
+            "variantIdentity": "thumbnail.v1:b8c52e209af4c3c858239a076d164402c19832ec85553b89d05c133412fac07c",
+            "svgSha256": "30a653e325be7f7eceefcd8a0c357ee3d1c588d6963632a0f3c7ee9d765b7288",
+            "svgBytes": 798,
+            "contentHash": "f59b75586744cf948891a060573f6a1ba4c530b6bfb6e7cd4fb4e750056a36c6",
+            "provenance": {
+              "assetBytesSha256": "1b5e1354a8668282f00b2d37533d1d2263994ebecf96fe0405afa60d952d7123",
+              "assetId": "asset-thumbnail",
+              "assetSha256": "1b5e1354a8668282f00b2d37533d1d2263994ebecf96fe0405afa60d952d7123",
+              "assetVersionId": "asset-version-thumbnail",
+              "mimeType": "image/png",
+              "objectKey": "workspaces/workspace-thumbnail/assets/asset-thumbnail/versions/asset-version-thumbnail",
+              "rightsDecisionHash": "1600662601735e47f42318da3424c30d382b360250625f5a564484883c00fe6c",
+              "rightsDecisionId": "rights-thumbnail-allow-asset-thumbnail",
+              "useContext": {
+                "attributionApplied": true,
+                "platform": "YOUTUBE",
+                "territory": "EU",
+                "transformations": [
+                  "CROP"
+                ]
+              },
+              "usePurpose": "THUMBNAIL_COMPOSITION"
+            }
+          },
+          {
+            "variantId": "thumbnail-b",
+            "variantIdentity": "thumbnail.v1:3aafaf5ec7cecc8056b9cd76b772951362b59846f7517e68d68454b646756ae4",
+            "svgSha256": "28d83d2b436d621f2f890c715793390fff637d1fa77df1fcb5698f41300af498",
+            "svgBytes": 800,
+            "contentHash": "38a5a0f6ad7c7ad16abc5b93e8ec2c8f7c66edf36f4825e56e119a56abd1a638",
+            "provenance": {
+              "assetBytesSha256": "1b5e1354a8668282f00b2d37533d1d2263994ebecf96fe0405afa60d952d7123",
+              "assetId": "asset-thumbnail",
+              "assetSha256": "1b5e1354a8668282f00b2d37533d1d2263994ebecf96fe0405afa60d952d7123",
+              "assetVersionId": "asset-version-thumbnail",
+              "mimeType": "image/png",
+              "objectKey": "workspaces/workspace-thumbnail/assets/asset-thumbnail/versions/asset-version-thumbnail",
+              "rightsDecisionHash": "1600662601735e47f42318da3424c30d382b360250625f5a564484883c00fe6c",
+              "rightsDecisionId": "rights-thumbnail-allow-asset-thumbnail",
+              "useContext": {
+                "attributionApplied": true,
+                "platform": "YOUTUBE",
+                "territory": "EU",
+                "transformations": [
+                  "CROP"
+                ]
+              },
+              "usePurpose": "THUMBNAIL_COMPOSITION"
+            }
+          },
+          {
+            "variantId": "thumbnail-c",
+            "variantIdentity": "thumbnail.v1:ccf3799bed22f9b82ac0af0d13062210cffd60b133ff7d3e3f017a3aff383684",
+            "svgSha256": "b210fc6bc6e9a7d171154724be18104dde090bc281289ac5b6228c1bf3489799",
+            "svgBytes": 798,
+            "contentHash": "62c5804f984825ff87fad6ffcb014ab38a16c42131918af226fef388e156250f",
+            "provenance": {
+              "assetBytesSha256": "1b5e1354a8668282f00b2d37533d1d2263994ebecf96fe0405afa60d952d7123",
+              "assetId": "asset-thumbnail",
+              "assetSha256": "1b5e1354a8668282f00b2d37533d1d2263994ebecf96fe0405afa60d952d7123",
+              "assetVersionId": "asset-version-thumbnail",
+              "mimeType": "image/png",
+              "objectKey": "workspaces/workspace-thumbnail/assets/asset-thumbnail/versions/asset-version-thumbnail",
+              "rightsDecisionHash": "1600662601735e47f42318da3424c30d382b360250625f5a564484883c00fe6c",
+              "rightsDecisionId": "rights-thumbnail-allow-asset-thumbnail",
+              "useContext": {
+                "attributionApplied": true,
+                "platform": "YOUTUBE",
+                "territory": "EU",
+                "transformations": [
+                  "CROP"
+                ]
+              },
+              "usePurpose": "THUMBNAIL_COMPOSITION"
+            }
+          }
+        ],
+        "candidateSetHash": "7ab1c3a3c0a8dde2af96bf22c08d6a27342aa0a8be851f8c832583702cd99460",
+        "policyId": "mediapilot.thumbnail-selection",
+        "policyVersion": "1.0.0",
+        "policyHash": "82eb0da8b2f408ad8e5bbd0b08f095d38129724f0c80a39393cc3f7f6fb2c638",
+        "policyReport": {
+          "schemaVersion": "policy-evaluation-report.v1",
+          "policyId": "mediapilot.thumbnail-selection",
+          "policyVersion": "1.0.0",
+          "policyContentHash": "82eb0da8b2f408ad8e5bbd0b08f095d38129724f0c80a39393cc3f7f6fb2c638",
+          "verdict": "PASS",
+          "ruleResults": [
+            {
+              "ruleId": "thumbnail.explicit-selection",
+              "ruleVersion": "1.0.0",
+              "impact": "BLOCKING",
+              "outcome": "PASS",
+              "explanationCode": "THUMBNAIL_EXPLICIT_SELECTION_VALID",
+              "explanation": "The explicitly supplied variant and bounded human validation reason are authorized by the published selection policy.",
+              "correctiveAction": null,
+              "evidence": {
+                "candidateSetHash": "7ab1c3a3c0a8dde2af96bf22c08d6a27342aa0a8be851f8c832583702cd99460",
+                "explanation": "Validated by the editor against the published thumbnail brief.",
+                "reasonCode": "HUMAN_VALIDATED",
+                "selectedVariantId": "thumbnail-b",
+                "selectedVariantIdentity": "thumbnail.v1:3aafaf5ec7cecc8056b9cd76b772951362b59846f7517e68d68454b646756ae4"
+              }
+            }
+          ],
+          "reportHash": "3d4c0930d8962201a067a6cedcc65edbb84def66f40d85508cef72fd26cc7de2"
+        },
+        "selectedVariantId": "thumbnail-b",
+        "selectedVariantIdentity": "thumbnail.v1:3aafaf5ec7cecc8056b9cd76b772951362b59846f7517e68d68454b646756ae4",
+        "selectedSvgSha256": "28d83d2b436d621f2f890c715793390fff637d1fa77df1fcb5698f41300af498",
+        "reasonCode": "HUMAN_VALIDATED",
+        "explanation": "Validated by the editor against the published thumbnail brief.",
+        "authorizedBy": {
+          "ruleId": "thumbnail.explicit-selection",
+          "ruleVersion": "1.0.0"
+        },
+        "selectionHash": "63f1c1c2552b93fa39599200be87fd6ef283c1b50999694e38e7897935072f86"
+      }
+    }
+  },
+  "findings": [
+    {
+      "gate": "EDITORIAL",
+      "impact": "WARNING",
+      "result": "FAIL",
+      "ruleId": "editorial.review-required",
+      "ruleVersion": "1.0.0",
+      "policyId": "mediapilot.editorial-quality-gate",
+      "policyVersion": "1.0.0",
+      "policyHash": "e353ec07c9ac5ea40da1d298889bda2dc30dcd6e6905a7d372aab0661bcaf579",
+      "sourceReportHash": "a40513c2fac3c92498aecd922ebb24fe406c8f2a8911f5606f002f601b9a4c84",
+      "causeCode": "EDITORIAL_REVIEW_SCORE_RANGE",
+      "cause": "The authoritative Golden score requires editorial review before proceeding.",
+      "correctiveAction": "Complete editorial review or improve the script to the pass threshold and obtain a new Golden measurement."
+    }
+  ],
+  "verdict": "WARNING",
+  "reportId": "quality-control-report.v1:f6697b7c6bdba587561ecff3c02a8afe4e4a678a8ff9defab03f336d23923d5a",
+  "reportHash": "f6697b7c6bdba587561ecff3c02a8afe4e4a678a8ff9defab03f336d23923d5a"
+}

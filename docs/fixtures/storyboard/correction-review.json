@@ -1,0 +1,56 @@
+{
+  "storyboardSha256": "2e22a7cd30ae328659607d497f314ecaf875dbb64703920d7ab29bf0b2ed9295",
+  "publication": [
+    {
+      "assetSha256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "3068764e3b66cecd31403824f2da016e26c1e11d5977b5c667f2e8dd6371ce85",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    },
+    {
+      "assetSha256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+      "territory": "WORLD",
+      "usage": "VIDEO_ILLUSTRATION"
+    }
+  ],
+  "projectionIsNewQcEvidence": false,
+  "newOwnerApprovalRecorded": false,
+  "thumbnail": {
+    "variant": "B",
+    "templateVersion": "1.0.1"
+  }
+}

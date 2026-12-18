@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "render-scratch-retention-policy.v1",
+  "policyId": "render-scratch-mvp",
+  "policyVersion": "1.0.1",
+  "status": "PUBLISHED",
+  "retentionMs": 172800000,
+  "boundary": "TERMINAL_AT_PLUS_RETENTION_INCLUSIVE",
+  "recentLeaseGraceMs": 3600000,
+  "reportValidityMs": 300000,
+  "maxEntriesPerRun": 100,
+  "maxBytesPerRun": 1073741824,
+  "maxRunDurationMs": 30000,
+  "maxRunDurationBoundary": "NO_DESTRUCTIVE_EFFECT_AT_OR_AFTER_DEADLINE",
+  "entryLimitBehavior": "CURSOR_PAGINATED",
+  "maxConcurrentRunsGlobally": 1,
+  "dryRunDefault": true,
+  "applyEnabledByDefault": false,
+  "diskPressureRelaxesEligibility": false,
+  "diskPressureBehavior": "NO_ELIGIBILITY_RELAXATION",
+  "uncertainBehavior": "KEEP",
+  "retryAndReconciliationBehavior": "KEEP_UNTIL_AUTHORITATIVELY_CLEARED",
+  "allowedRootIds": [
+    "render-scratch-primary"
+  ],
+  "deletableCategories": [
+    "ATTEMPT_INPUT_COPY",
+    "ATTEMPT_OUTPUT_TEMP",
+    "PROCESS_LOG",
+    "UPLOAD_STAGING"
+  ],
+  "protectedCategories": [
+    "SEGMENT_CACHE",
+    "SEGMENT_READY",
+    "VIDEO_MASTER",
+    "AUDIO_MASTER",
+    "AUDIO_MIX",
+    "SUBTITLE_BURN",
+    "ARTIFACT_MANIFEST",
+    "DURABLE_MANIFEST",
+    "AUDIT_EVIDENCE",
+    "RIGHTS_EVIDENCE"
+  ],
+  "publishedAt": "2026-08-09T00:00:00.000Z",
+  "publishedBy": "public-project-maintainer",
+  "contentHash": "374c37f96d2693f5701553840aac8de1d8ee6dd6f3bb6b2a02d0d440ee5b9342"
+}

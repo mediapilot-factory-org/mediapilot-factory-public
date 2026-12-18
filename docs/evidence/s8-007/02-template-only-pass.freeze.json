@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "render-plan-freeze.v1",
+  "workspaceId": "validation-workspace",
+  "channelProfileId": "validation-channel",
+  "storyId": "validation-story",
+  "renderPlanId": "validation-plan",
+  "productionRunId": "validation-run",
+  "renderPlanVersionNumber": 1,
+  "sourceRenderPlanContentHash": "c7a8cb225984c6ff6afc6107c708260953dc3cee079435d83d73c0a4a9124060",
+  "frozenRenderPlanContentHash": "c570d4cddeaff92e23df6c5b8d5bbe88c8b1e4518788213e078fa4996cc61454",
+  "varietyReportContentHash": "65ef556aa8cab2c039c79741fb94f81d68ea7a51fa4b88c989a7a9bbe96ceb34",
+  "freezeIdentity": "bc8fcddaca762630fdf932a91eeb850f187a036ce5a1afc8db862225abc183f4",
+  "frozenAt": "2026-08-04T10:00:02.000Z",
+  "sourceRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "validation-plan",
+    "workspaceId": "validation-workspace",
+    "channelProfileId": "validation-channel",
+    "productionRunId": "validation-run",
+    "versionNumber": 1,
+    "scriptVersionId": "validation-script",
+    "scriptContentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "audioMaster": {
+      "generationId": "validation-generation",
+      "artifactId": "validation-artifact",
+      "artifactSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "durationMs": 1000
+    },
+    "narrativeTiming": {
+      "timingId": "validation-timing",
+      "timingHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "scriptVersionId": "validation-script",
+      "generationId": "validation-generation",
+      "artifactId": "validation-artifact",
+      "durationMs": 1000,
+      "units": [
+        {
+          "scriptUnitId": "validation-unit",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "validation-template",
+      "templateVersion": "1.0.0",
+      "contentHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "validation-scene",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "validation-unit"
+        ],
+        "layoutId": null,
+        "assets": []
+      }
+    ],
+    "status": "VALIDATED",
+    "contentHash": "c7a8cb225984c6ff6afc6107c708260953dc3cee079435d83d73c0a4a9124060",
+    "createdAt": "2026-08-04T10:00:00.000Z",
+    "validatedAt": "2026-08-04T10:00:01.000Z",
+    "frozenAt": null,
+    "supersededAt": null
+  },
+  "frozenRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "validation-plan",
+    "workspaceId": "validation-workspace",
+    "channelProfileId": "validation-channel",
+    "productionRunId": "validation-run",
+    "versionNumber": 1,
+    "scriptVersionId": "validation-script",
+    "scriptContentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "audioMaster": {
+      "generationId": "validation-generation",
+      "artifactId": "validation-artifact",
+      "artifactSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "durationMs": 1000
+    },
+    "narrativeTiming": {
+      "timingId": "validation-timing",
+      "timingHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "scriptVersionId": "validation-script",
+      "generationId": "validation-generation",
+      "artifactId": "validation-artifact",
+      "durationMs": 1000,
+      "units": [
+        {
+          "scriptUnitId": "validation-unit",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "validation-template",
+      "templateVersion": "1.0.0",
+      "contentHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "validation-scene",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "validation-unit"
+        ],
+        "layoutId": null,
+        "assets": []
+      }
+    ],
+    "status": "FROZEN",
+    "contentHash": "c570d4cddeaff92e23df6c5b8d5bbe88c8b1e4518788213e078fa4996cc61454",
+    "createdAt": "2026-08-04T10:00:00.000Z",
+    "validatedAt": "2026-08-04T10:00:01.000Z",
+    "frozenAt": "2026-08-04T10:00:02.000Z",
+    "supersededAt": null
+  },
+  "varietyReport": {
+    "schemaVersion": "variety-report.v1",
+    "policy": {
+      "policySchemaVersion": "variety-policy.v1",
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "renderPlan": {
+      "renderPlanId": "validation-plan",
+      "contentHash": "c7a8cb225984c6ff6afc6107c708260953dc3cee079435d83d73c0a4a9124060",
+      "workspaceId": "validation-workspace",
+      "channelProfileId": "validation-channel",
+      "productionRunId": "validation-run"
+    },
+    "historicalCorpus": [],
+    "applicability": "NOT_APPLICABLE",
+    "decision": "PASS",
+    "evaluatedScenes": [
+      {
+        "sceneId": "validation-scene",
+        "scenePosition": 1,
+        "outcome": "TEMPLATE_ONLY",
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null
+      }
+    ],
+    "findings": [
+      {
+        "severity": "NOT_APPLICABLE",
+        "reasonCode": "TEMPLATE_ONLY_NOT_APPLICABLE",
+        "sceneId": "validation-scene",
+        "scenePosition": 1,
+        "relatedSceneId": null,
+        "relatedScenePosition": null,
+        "distanceScenes": null,
+        "occurrenceCount": null,
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null,
+        "historicalRenderPlanIds": []
+      }
+    ],
+    "contentHash": "65ef556aa8cab2c039c79741fb94f81d68ea7a51fa4b88c989a7a9bbe96ceb34"
+  },
+  "sceneSelections": [
+    {
+      "sceneId": "validation-scene",
+      "outcome": "TEMPLATE_ONLY",
+      "reasonCode": "NO_ELIGIBLE_ASSET",
+      "asset": null
+    }
+  ],
+  "historicalCorpus": [],
+  "assets": [],
+  "expectedUsageLedgerEntries": [],
+  "freezeContentHash": "1d74294d93bdc534af68c7ca43e9cc2d23212254b14f5659b524758563522ff1"
+}

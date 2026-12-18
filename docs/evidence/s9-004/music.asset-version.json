@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "audio-mix-music-asset-version.v1",
+  "assetVersionId": "music-v1",
+  "asset": {
+    "id": "music",
+    "workspaceId": "mix-workspace",
+    "assetType": "MUSIC",
+    "title": "Licensed music",
+    "metadata": {
+      "objectKey": "workspaces/mix-workspace/assets/music.wav",
+      "mimeType": "audio/wav",
+      "sizeBytes": 48044,
+      "sha256": "46e885dea6dbe97d9560e7d8b8decb317f806a8a0b50f5d9bafd003e50242420",
+      "dimensions": null,
+      "durationMs": 1000
+    },
+    "provenance": {
+      "source": {
+        "status": "KNOWN",
+        "value": "licensed-library"
+      },
+      "sourceUrl": {
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "sourceIdentifier": {
+        "status": "KNOWN",
+        "value": "music-1"
+      },
+      "occurredAt": {
+        "status": "KNOWN",
+        "value": "2026-08-01T00:00:00.000Z"
+      },
+      "author": {
+        "status": "KNOWN",
+        "value": "Composer"
+      }
+    },
+    "createdAt": "2026-08-02T00:00:00.000Z"
+  },
+  "contentHash": "f1f90da578af66f94a877f67ea75278c10851a32a909063b5109a793991c9db1"
+}

@@ -1,0 +1,5 @@
+# CPython 3.11 on Linux x86_64. The core wheel installs the CPU runtime.
+sherpa-onnx==2.0.3 \
+    --hash=sha256:7e2a534057b52ba9a3c7f6c533375b58965e9e4c59c028573190e73d3df2952b
+sherpa-onnx-core==2.0.3 \
+    --hash=sha256:3c4e54ed9ac03ef8cc9b7340dc18a1203017bdd0e4ecc9923562560006d881e0

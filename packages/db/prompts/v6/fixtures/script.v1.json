@@ -1,0 +1,25 @@
+{
+  "name": "script-editorial-coherence-fact-contiguity",
+  "input": {
+    "angle": "Expliquer un événement vérifié.",
+    "promise": "Donner le contexte utile.",
+    "whyNow": "L’événement vient d’être confirmé.",
+    "viewerValue": "Comprendre les faits sans spéculation.",
+    "approvedFacts": [
+      {
+        "id": "fact-1",
+        "statement": "Le fait de test est confirmé."
+      }
+    ],
+    "audience": "Audience francophone",
+    "targetDurationMinutes": 6
+  },
+  "expectedRequiredProperties": [
+    "titleCandidate",
+    "hook",
+    "sections",
+    "conclusion",
+    "metadata",
+    "warnings"
+  ]
+}

@@ -1,0 +1,3 @@
+# S10-005 thumbnail corpus
+
+This replayable corpus retains the three deterministic SVG reference thumbnails, their identities, SVG SHA-256/UTF-8 byte counts and their exact AssetVersion/Rights provenance. It contains a complete rehydratable ALLOW `RightsDecisionV1`, explicit input overrides for every FAIL case, and is replayed by `packages/domain/tests/s10-005-thumbnail-corpus.test.ts`. The embedded verified raster data URI makes SVG self-contained: no render-time network fetch or mutable external URL is permitted. SVG is the local deterministic `ThumbnailRenderer` interchange; it has no SaaS or general-purpose image generation dependency.

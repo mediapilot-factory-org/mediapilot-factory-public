@@ -1,0 +1,16 @@
+{
+  "id": "mix-audio-generation",
+  "workspaceId": "mix-workspace",
+  "artifactId": "mix-audio-artifact",
+  "generationKey": "audio-generation-key",
+  "stepRunId": "step",
+  "correlationId": "correlation",
+  "attemptNumber": 1,
+  "status": "READY",
+  "leaseOwner": null,
+  "leaseExpiresAt": null,
+  "version": 1,
+  "invalidCode": null,
+  "manifestSha256": "a4215aacd31ec30243353097b56875251bcc39ab3025ae20d02936418642fa44",
+  "readyAt": "2026-08-06T10:00:01.000Z"
+}

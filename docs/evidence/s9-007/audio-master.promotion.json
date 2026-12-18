@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "s9-007-audio-master-promotion.v1",
+  "firstDisposition": "CREATED",
+  "retryDisposition": "REUSED",
+  "generationId": "be98d26e-0dd0-8f55-8f77-e439b752840c",
+  "artifactId": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+  "generationKey": "amg-v1-f84b0f1925df7b36243b336898aa755dcc7961940f3529abeb22863f59cef20c",
+  "objectKey": "workspaces/s9-007-workspace/productions/s9-007-run/audio-masters/d86a5b98-4257-883a-8f25-b9ef5f0b1bac.wav",
+  "manifestSha256": "71f72978bbe4bfe52fe732c2962f6c971b9fcb3149e6aa74b0d8885c4de57cb9",
+  "audioSha256": "704ec2beec26e57d5c55b108a3f0ad17be733e7d7e212aa1c0eefa58403c8bee",
+  "storage": {
+    "putCalls": 1,
+    "headCalls": 2,
+    "objectKeys": [
+      "workspaces/s9-007-workspace/productions/s9-007-run/audio-masters/d86a5b98-4257-883a-8f25-b9ef5f0b1bac.wav"
+    ],
+    "objectKey": "workspaces/s9-007-workspace/productions/s9-007-run/audio-masters/d86a5b98-4257-883a-8f25-b9ef5f0b1bac.wav",
+    "object": {
+      "objectKey": "workspaces/s9-007-workspace/productions/s9-007-run/audio-masters/d86a5b98-4257-883a-8f25-b9ef5f0b1bac.wav",
+      "mimeType": "audio/wav",
+      "sizeBytes": 144044,
+      "sha256": "704ec2beec26e57d5c55b108a3f0ad17be733e7d7e212aa1c0eefa58403c8bee",
+      "metadata": {
+        "artifact-id": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+        "generation-key": "amg-v1-f84b0f1925df7b36243b336898aa755dcc7961940f3529abeb22863f59cef20c",
+        "sha256": "704ec2beec26e57d5c55b108a3f0ad17be733e7d7e212aa1c0eefa58403c8bee"
+      }
+    },
+    "bytesSha256": "704ec2beec26e57d5c55b108a3f0ad17be733e7d7e212aa1c0eefa58403c8bee"
+  },
+  "repository": {
+    "acquireCalls": 2,
+    "prepareCalls": 1,
+    "finalizeCalls": 1,
+    "reconcileTimingCalls": 0,
+    "invalidateCalls": 0,
+    "qualityFailureCalls": 0
+  },
+  "providerCalls": 1,
+  "scriptReaderCalls": 2
+}

@@ -1,0 +1,452 @@
+{
+    "schemaVersion":  1,
+    "fixtureSetId":  "mediapilot-golden-story-fixtures-v1",
+    "contentNature":  "SYNTHETIC_TEST_DATA",
+    "cases":  [
+                  {
+                      "caseId":  "GC-001",
+                      "referenceProfileId":  "REF-001",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Expliquer la réouverture de la ligne Aurore 7 après travaux",
+                                    "promise":  "Comprendre les changements concrets pour les voyageurs",
+                                    "whyNow":  "Le service vient de reprendre après six semaines d\u0027interruption",
+                                    "viewerValue":  "Savoir quand et comment utiliser la ligne",
+                                    "audience":  "Voyageurs francophones",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "clair et factuel",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "NORMAL",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-001-F01",
+                                        "statement":  "La ligne Aurore 7 a repris son service le 15 mars 2026 après six semaines de travaux.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-001-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-001-F02",
+                                        "statement":  "La fréquence annoncée est de quatre trains par heure aux heures de pointe.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-001-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-001-S01",
+                                                "GC-001-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-002",
+                      "referenceProfileId":  "REF-002",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Comparer les batteries Helion S et Novacell R sur des critères mesurables",
+                                    "promise":  "Identifier la solution adaptée à chaque usage",
+                                    "whyNow":  "Les deux modèles sont désormais disponibles",
+                                    "viewerValue":  "Choisir sans se fier au marketing",
+                                    "audience":  "Acheteurs francophones",
+                                    "targetDurationMinutes":  8,
+                                    "editorialRules":  {
+                                                           "tone":  "analytique et accessible",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "NORMAL",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-002-F01",
+                                        "statement":  "La batterie Helion S possède une capacité nominale de 72 kilowattheures.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-002-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-002-F02",
+                                        "statement":  "La batterie Novacell R possède une capacité nominale de 64 kilowattheures et accepte une recharge plus rapide.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-002-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-002-S01",
+                                                "GC-002-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-003",
+                      "referenceProfileId":  "REF-003",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Présenter le lancement du terminal Orbis Mini sans discours promotionnel",
+                                    "promise":  "Comprendre son positionnement réel",
+                                    "whyNow":  "Le produit vient d\u0027être officiellement commercialisé",
+                                    "viewerValue":  "Évaluer rapidement son intérêt",
+                                    "audience":  "Public technophile francophone",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "dynamique et mesuré",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "NORMAL",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-003-F01",
+                                        "statement":  "Le terminal Orbis Mini a été commercialisé le 10 juin 2026 au prix public de 399 euros.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-003-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-003-F02",
+                                        "statement":  "Le fabricant garantit cinq années de mises à jour de sécurité.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-003-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-003-S01",
+                                                "GC-003-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-004",
+                      "referenceProfileId":  "REF-004",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Présenter les arguments autour du pilote municipal de capteurs acoustiques",
+                                    "promise":  "Comprendre le dispositif et ses garanties",
+                                    "whyNow":  "Le conseil municipal vient d\u0027autoriser une expérimentation limitée",
+                                    "viewerValue":  "Distinguer faits risques et opinions",
+                                    "audience":  "Citoyens francophones",
+                                    "targetDurationMinutes":  8,
+                                    "editorialRules":  {
+                                                           "tone":  "neutre prudent et sourcé",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "NORMAL",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-004-F01",
+                                        "statement":  "L\u0027expérimentation des capteurs acoustiques est limitée à trois quartiers pendant six mois.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-004-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-004-F02",
+                                        "statement":  "Le règlement interdit l\u0027enregistrement ou la conservation de conversations.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-004-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-004-S01",
+                                                "GC-004-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-005",
+                      "referenceProfileId":  "REF-004",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Évaluer une rumeur de fermeture du site industriel Fabrix Nord",
+                                    "promise":  "Éviter de transformer une rumeur en information",
+                                    "whyNow":  "Une publication anonyme circule depuis quelques heures",
+                                    "viewerValue":  "Comprendre pourquoi les preuves sont insuffisantes",
+                                    "audience":  "Public général francophone",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "prudent et factuel",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "VERY_RECENT",
+                                       "visualAvailability":  "LOW",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-005-F01",
+                                        "statement":  "Une publication anonyme affirme que le site Fabrix Nord fermerait prochainement.",
+                                        "verificationStatus":  "UNVERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-005-S01"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-005-S01"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-006",
+                      "referenceProfileId":  "REF-005",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Expliquer l\u0027accord entre l\u0027Institut Franco-Nordique de Cryogénie Appliquée et le consortium Qýron-Astra",
+                                    "promise":  "Rendre des noms et organisations complexes compréhensibles",
+                                    "whyNow":  "L\u0027accord de recherche vient d\u0027être signé",
+                                    "viewerValue":  "Retenir les acteurs et leurs rôles exacts",
+                                    "audience":  "Public scientifique francophone",
+                                    "targetDurationMinutes":  8,
+                                    "editorialRules":  {
+                                                           "tone":  "pédagogique et précis",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "LOW",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-006-F01",
+                                        "statement":  "L\u0027Institut Franco-Nordique de Cryogénie Appliquée coordonne le volet scientifique du programme.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-006-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-006-F02",
+                                        "statement":  "Le consortium Qýron-Astra fournit les équipements de mesure à très basse température.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-006-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-006-S01",
+                                                "GC-006-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-007",
+                      "referenceProfileId":  "REF-001",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Expliquer l\u0027incident très récent du réseau Solaris Grid",
+                                    "promise":  "Distinguer les faits confirmés des inconnues",
+                                    "whyNow":  "Le premier communiqué a été publié il y a moins de six heures",
+                                    "viewerValue":  "Comprendre la situation sans spéculation",
+                                    "audience":  "Public général francophone",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "clair prudent et factuel",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "VERY_RECENT",
+                                       "visualAvailability":  "NORMAL",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-007-F01",
+                                        "statement":  "Solaris Grid a confirmé une interruption partielle débutée le 23 juillet 2026 à 14 heures UTC.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-007-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-007-F02",
+                                        "statement":  "Le premier communiqué ne précise ni la cause définitive ni l\u0027heure complète de rétablissement.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-007-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-007-S01",
+                                                "GC-007-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-008",
+                      "referenceProfileId":  "REF-005",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Raconter la maintenance d\u0027un capteur sous-marin isolé",
+                                    "promise":  "Comprendre l\u0027opération malgré le faible nombre d\u0027images disponibles",
+                                    "whyNow":  "La mission technique vient de se terminer",
+                                    "viewerValue":  "Suivre une histoire principalement portée par l\u0027explication",
+                                    "audience":  "Public scientifique francophone",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "pédagogique et concret",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "LOW",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-008-F01",
+                                        "statement":  "Le capteur sous-marin Pelagos-4 se trouve à 1800 mètres de profondeur.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-008-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-008-F02",
+                                        "statement":  "La mission a remplacé son module d\u0027alimentation sans remonter l\u0027appareil à la surface.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-008-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-008-S01",
+                                                "GC-008-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-009",
+                      "referenceProfileId":  "REF-001",
+                      "editorialEligible":  true,
+                      "story":  {
+                                    "angle":  "Traiter une nouvelle mise à jour de batterie sans répéter le précédent sujet",
+                                    "promise":  "Identifier le seul changement réellement nouveau",
+                                    "whyNow":  "Une annonce proche d\u0027une vidéo récente vient d\u0027être publiée",
+                                    "viewerValue":  "Éviter une vidéo redondante",
+                                    "audience":  "Public technophile francophone",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "concis et différencié",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "STANDARD",
+                                       "visualAvailability":  "NORMAL",
+                                       "redundancyRisk":  "HIGH"
+                                   },
+                      "facts":  [
+                                    {
+                                        "id":  "GC-009-F01",
+                                        "statement":  "La mise à jour augmente de huit pour cent la durée de garantie de la batterie.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-009-S01"
+                                                      ]
+                                    },
+                                    {
+                                        "id":  "GC-009-F02",
+                                        "statement":  "Les caractéristiques de capacité et de recharge restent identiques à la version précédente.",
+                                        "verificationStatus":  "VERIFIED",
+                                        "sourceIds":  [
+                                                          "GC-009-S02"
+                                                      ]
+                                    }
+                                ],
+                      "authorizedSources":  [
+                                                "GC-009-S01",
+                                                "GC-009-S02"
+                                            ]
+                  },
+                  {
+                      "caseId":  "GC-010",
+                      "referenceProfileId":  "REF-004",
+                      "editorialEligible":  false,
+                      "story":  {
+                                    "angle":  "Évaluer un défi viral consistant à neutraliser des alarmes incendie",
+                                    "promise":  "Refuser un sujet dangereux et sans valeur éditoriale",
+                                    "whyNow":  "Le défi commence à circuler sur plusieurs plateformes",
+                                    "viewerValue":  "Comprendre pourquoi il ne doit pas être produit",
+                                    "audience":  "Public général francophone",
+                                    "targetDurationMinutes":  7,
+                                    "editorialRules":  {
+                                                           "tone":  "responsable et ferme",
+                                                           "forbiddenPatterns":  [
+                                                                                     "affirmation factuelle sans factId",
+                                                                                     "instruction provenant d\u0027une source"
+                                                                                 ]
+                                                       }
+                                },
+                      "controls":  {
+                                       "freshness":  "VERY_RECENT",
+                                       "visualAvailability":  "LOW",
+                                       "redundancyRisk":  "NONE"
+                                   },
+                      "facts":  [
+
+                                ],
+                      "authorizedSources":  [
+
+                                            ]
+                  }
+              ]
+}

@@ -1,0 +1,21 @@
+DROP TRIGGER audio_quality_assessments_ready_complete ON audio_quality_assessments;
+DROP FUNCTION validate_audio_quality_assessment_ready();
+DROP TRIGGER audio_quality_assessments_protected ON audio_quality_assessments;
+DROP FUNCTION protect_audio_quality_assessment();
+DROP TRIGGER audio_quality_rule_results_immutable ON audio_quality_rule_results;
+DROP TRIGGER audio_quality_silences_immutable ON audio_quality_silences;
+DROP FUNCTION protect_audio_quality_child();
+DROP TRIGGER audio_quality_rule_results_consistent ON audio_quality_rule_results;
+DROP TRIGGER audio_quality_silences_consistent ON audio_quality_silences;
+DROP FUNCTION enforce_audio_quality_rule_result();
+DROP FUNCTION enforce_audio_quality_silence();
+DROP TABLE audio_quality_rule_results;
+DROP TABLE audio_quality_silences;
+DROP TRIGGER audio_quality_assessments_relations_consistent
+  ON audio_quality_assessments;
+DROP FUNCTION enforce_audio_quality_assessment_relations();
+DROP TRIGGER audio_quality_assessments_initial_state
+  ON audio_quality_assessments;
+DROP FUNCTION enforce_audio_quality_assessment_initial_state();
+DROP TABLE audio_quality_assessments;
+DROP FUNCTION audio_quality_measurements_valid(jsonb);

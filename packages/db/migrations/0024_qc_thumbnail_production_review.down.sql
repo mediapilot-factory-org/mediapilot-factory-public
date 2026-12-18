@@ -1,0 +1,16 @@
+DROP TRIGGER production_review_decisions_immutable ON production_review_decisions;
+DROP TRIGGER thumbnail_candidate_sets_immutable ON thumbnail_candidate_sets;
+DROP TRIGGER pre_thumbnail_quality_evidence_immutable ON pre_thumbnail_quality_evidence;
+DROP FUNCTION protect_qc_thumbnail_review_evidence();
+DROP FUNCTION protect_production_review_decision();
+DROP TRIGGER production_review_decisions_scope ON production_review_decisions;
+DROP TRIGGER thumbnail_candidate_sets_scope ON thumbnail_candidate_sets;
+DROP TRIGGER pre_thumbnail_quality_evidence_scope ON pre_thumbnail_quality_evidence;
+DROP FUNCTION enforce_qc_thumbnail_review_scope();
+DROP TABLE production_review_decisions;
+DROP TABLE thumbnail_candidate_sets;
+DROP TABLE pre_thumbnail_quality_evidence;
+DROP TRIGGER thumbnail_presentation_profiles_immutable ON thumbnail_presentation_profiles;
+DROP FUNCTION protect_thumbnail_presentation_profile();
+DROP INDEX thumbnail_presentation_profiles_one_published_scope;
+DROP TABLE thumbnail_presentation_profiles;

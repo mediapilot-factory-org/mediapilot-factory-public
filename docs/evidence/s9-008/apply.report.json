@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "render-scratch-gc-apply.v1",
+  "runId": "render-scratch-gc-run.v1:b5b19ffd944bc054a8ef9b036b1635b6f74687d759d401606e7758fd48549a2f",
+  "dryRunReportHash": "b5b19ffd944bc054a8ef9b036b1635b6f74687d759d401606e7758fd48549a2f",
+  "workspaceId": "workspace-s9-008",
+  "rootId": "render-scratch-primary",
+  "mode": "APPLY",
+  "startedAt": "2026-08-09T12:00:00.000Z",
+  "completedAt": "2026-08-09T12:00:00.000Z",
+  "outcome": "COMPLETED",
+  "results": [
+    {
+      "candidateIdentity": "render-scratch-candidate.v1:f681df5c06cfb6f5d805991dd0d88ab51dd1e61934710b8e7bdcc4ca6535e0ed",
+      "itemId": "eligible-at-48h",
+      "status": "DELETED",
+      "sizeBytesFreed": 34,
+      "detail": "The exact revalidated file was unlinked."
+    }
+  ],
+  "metrics": {
+    "inspected": 1,
+    "deleted": 1,
+    "reconciledAbsent": 0,
+    "kept": 0,
+    "errors": 0,
+    "uncertain": 0,
+    "unsafe": 0,
+    "freedBytes": 34,
+    "durationMs": 0
+  },
+  "reportHash": "dbd9af80b28b18c54d31e2695a7cee781ae24c03e9117e0fe9cdab07dad7772c"
+}

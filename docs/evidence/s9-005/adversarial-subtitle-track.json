@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "subtitle-track.v1",
+  "workspaceId": "s9-005-workspace",
+  "channelProfileId": "s9-005-channel",
+  "storyId": "s9-005-story",
+  "scriptVersionId": "s9-005-script",
+  "scriptVersionHash": "249c5f73486108f132f0b1d12cbf65e038382d03bbca9373fad2b3e40b3775f2",
+  "narrativeTimingId": "s9-005-timing",
+  "narrativeTimingHash": "07bdf96e86d061784eada9c4e01d07e5566c7348a975f4dfdf38bf9fb3dc0b4c",
+  "templateVersionId": "s9-005-template",
+  "templateVersion": "1.0.0",
+  "templateVersionHash": "1642b1b30d6025e633fb205457dafd353b111d71fbaae66933bc90d2beb3e47a",
+  "safeZones": [
+    {
+      "name": "INTRO",
+      "x": 180,
+      "y": 100,
+      "width": 1560,
+      "height": 200
+    },
+    {
+      "name": "BODY",
+      "x": 120,
+      "y": 700,
+      "width": 1680,
+      "height": 260
+    },
+    {
+      "name": "OUTRO",
+      "x": 180,
+      "y": 800,
+      "width": 1560,
+      "height": 200
+    }
+  ],
+  "cues": [
+    {
+      "cueId": "subtitle-cue.v1:1:5767b64a844914d2217cd91d",
+      "position": 1,
+      "sourceScriptUnitIds": [
+        "unit-1"
+      ],
+      "startMs": 0,
+      "endMs": 1000,
+      "lines": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "zone": "INTRO"
+    },
+    {
+      "cueId": "subtitle-cue.v1:2:0bcacdcd2e7e2490d8ff5f15",
+      "position": 2,
+      "sourceScriptUnitIds": [
+        "unit-2"
+      ],
+      "startMs": 1000,
+      "endMs": 2000,
+      "lines": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "zone": "BODY"
+    },
+    {
+      "cueId": "subtitle-cue.v1:3:91be0a95095fc30bac85c24e",
+      "position": 3,
+      "sourceScriptUnitIds": [
+        "unit-3"
+      ],
+      "startMs": 2000,
+      "endMs": 3000,
+      "lines": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "zone": "OUTRO"
+    }
+  ],
+  "policyContentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+  "contentHash": "25e2db4699074f5413a45fc9550dbb2f9a7238012b3688d5e31a972e7fbd369b"
+}

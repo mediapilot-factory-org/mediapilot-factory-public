@@ -1,0 +1,43 @@
+{
+    "schemaVersion":  1,
+    "usage":  "EDITORIAL_STRUCTURE_ONLY",
+    "factualSource":  false,
+    "copyingAllowed":  false,
+    "references":  [
+                       {
+                           "id":  "REF-001",
+                           "archetype":  "Actualité expliquée",
+                           "tone":  "clair et factuel",
+                           "targetWords":  1050,
+                           "status":  "APPROVED_REFERENCE"
+                       },
+                       {
+                           "id":  "REF-002",
+                           "archetype":  "Comparaison structurée",
+                           "tone":  "analytique et accessible",
+                           "targetWords":  1150,
+                           "status":  "APPROVED_REFERENCE"
+                       },
+                       {
+                           "id":  "REF-003",
+                           "archetype":  "Lancement de produit",
+                           "tone":  "dynamique sans promotion excessive",
+                           "targetWords":  1000,
+                           "status":  "APPROVED_REFERENCE"
+                       },
+                       {
+                           "id":  "REF-004",
+                           "archetype":  "Sujet sensible",
+                           "tone":  "neutre prudent et sourcé",
+                           "targetWords":  1200,
+                           "status":  "APPROVED_REFERENCE"
+                       },
+                       {
+                           "id":  "REF-005",
+                           "archetype":  "Analyse pédagogique",
+                           "tone":  "progressif concret et original",
+                           "targetWords":  1100,
+                           "status":  "APPROVED_REFERENCE"
+                       }
+                   ]
+}

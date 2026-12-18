@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "render-plan-freeze.v1",
+  "workspaceId": "validation-multi-workspace",
+  "channelProfileId": "validation-multi-channel",
+  "storyId": "validation-multi-story",
+  "renderPlanId": "validation-multi-plan",
+  "productionRunId": "validation-multi-run",
+  "renderPlanVersionNumber": 1,
+  "sourceRenderPlanContentHash": "12e1302badfdca0951eaa79d57ebcc43c5ac951cf8d9a71e490360ae04ad4fde",
+  "frozenRenderPlanContentHash": "9d2dbc15910bac6d7ece45eb8aabbdd268a0caafe02045090ebd23d27a9a6c00",
+  "varietyReportContentHash": "cb7e8ef90917c0b223fcd98cfd358d361ad12bdd7c6885fdba37a41ec11ba04b",
+  "freezeIdentity": "3f0531b6d9258dca42544c2f5878d961498718f6bcb3b642f06349f22fe8928a",
+  "frozenAt": "2026-08-04T10:00:02.000Z",
+  "sourceRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "validation-multi-plan",
+    "workspaceId": "validation-multi-workspace",
+    "channelProfileId": "validation-multi-channel",
+    "productionRunId": "validation-multi-run",
+    "versionNumber": 1,
+    "scriptVersionId": "validation-multi-script",
+    "scriptContentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "audioMaster": {
+      "generationId": "validation-multi-generation",
+      "artifactId": "validation-multi-artifact",
+      "artifactSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "durationMs": 2000
+    },
+    "narrativeTiming": {
+      "timingId": "validation-multi-timing",
+      "timingHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "scriptVersionId": "validation-multi-script",
+      "generationId": "validation-multi-generation",
+      "artifactId": "validation-multi-artifact",
+      "durationMs": 2000,
+      "units": [
+        {
+          "scriptUnitId": "validation-multi-unit-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        },
+        {
+          "scriptUnitId": "validation-multi-unit-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "validation-multi-template",
+      "templateVersion": "1.0.0",
+      "contentHash": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "validation-multi-scene-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "validation-multi-unit-1"
+        ],
+        "layoutId": null,
+        "assets": [
+          {
+            "usageSlot": "background",
+            "assetVersionId": "validation-original-version",
+            "assetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "rightsDecisionId": "validation-original-rights",
+            "rightsDecisionHash": "c017b39f6146f783ccbbbdc9962bb76fc8ee192499cd81da67d8278bd7739445"
+          },
+          {
+            "usageSlot": "primary",
+            "assetVersionId": "validation-derivative-version",
+            "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+            "rightsDecisionId": "validation-derivative-rights",
+            "rightsDecisionHash": "9e5ded2b7cbaafdaeecc5479ba9c4e3cb09d014d96cc19c9797be3a68a534c8f"
+          }
+        ]
+      },
+      {
+        "sceneId": "validation-multi-scene-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "validation-multi-unit-2"
+        ],
+        "layoutId": null,
+        "assets": []
+      }
+    ],
+    "status": "VALIDATED",
+    "contentHash": "12e1302badfdca0951eaa79d57ebcc43c5ac951cf8d9a71e490360ae04ad4fde",
+    "createdAt": "2026-08-04T10:00:00.000Z",
+    "validatedAt": "2026-08-04T10:00:01.000Z",
+    "frozenAt": null,
+    "supersededAt": null
+  },
+  "frozenRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "validation-multi-plan",
+    "workspaceId": "validation-multi-workspace",
+    "channelProfileId": "validation-multi-channel",
+    "productionRunId": "validation-multi-run",
+    "versionNumber": 1,
+    "scriptVersionId": "validation-multi-script",
+    "scriptContentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "audioMaster": {
+      "generationId": "validation-multi-generation",
+      "artifactId": "validation-multi-artifact",
+      "artifactSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "durationMs": 2000
+    },
+    "narrativeTiming": {
+      "timingId": "validation-multi-timing",
+      "timingHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "scriptVersionId": "validation-multi-script",
+      "generationId": "validation-multi-generation",
+      "artifactId": "validation-multi-artifact",
+      "durationMs": 2000,
+      "units": [
+        {
+          "scriptUnitId": "validation-multi-unit-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        },
+        {
+          "scriptUnitId": "validation-multi-unit-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "validation-multi-template",
+      "templateVersion": "1.0.0",
+      "contentHash": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "validation-multi-scene-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "validation-multi-unit-1"
+        ],
+        "layoutId": null,
+        "assets": [
+          {
+            "usageSlot": "background",
+            "assetVersionId": "validation-original-version",
+            "assetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "rightsDecisionId": "validation-original-rights",
+            "rightsDecisionHash": "c017b39f6146f783ccbbbdc9962bb76fc8ee192499cd81da67d8278bd7739445"
+          },
+          {
+            "usageSlot": "primary",
+            "assetVersionId": "validation-derivative-version",
+            "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+            "rightsDecisionId": "validation-derivative-rights",
+            "rightsDecisionHash": "9e5ded2b7cbaafdaeecc5479ba9c4e3cb09d014d96cc19c9797be3a68a534c8f"
+          }
+        ]
+      },
+      {
+        "sceneId": "validation-multi-scene-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "validation-multi-unit-2"
+        ],
+        "layoutId": null,
+        "assets": []
+      }
+    ],
+    "status": "FROZEN",
+    "contentHash": "9d2dbc15910bac6d7ece45eb8aabbdd268a0caafe02045090ebd23d27a9a6c00",
+    "createdAt": "2026-08-04T10:00:00.000Z",
+    "validatedAt": "2026-08-04T10:00:01.000Z",
+    "frozenAt": "2026-08-04T10:00:02.000Z",
+    "supersededAt": null
+  },
+  "varietyReport": {
+    "schemaVersion": "variety-report.v1",
+    "policy": {
+      "policySchemaVersion": "variety-policy.v1",
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "renderPlan": {
+      "renderPlanId": "validation-multi-plan",
+      "contentHash": "12e1302badfdca0951eaa79d57ebcc43c5ac951cf8d9a71e490360ae04ad4fde",
+      "workspaceId": "validation-multi-workspace",
+      "channelProfileId": "validation-multi-channel",
+      "productionRunId": "validation-multi-run"
+    },
+    "historicalCorpus": [],
+    "applicability": "APPLICABLE",
+    "decision": "PASS",
+    "evaluatedScenes": [
+      {
+        "sceneId": "validation-multi-scene-1",
+        "scenePosition": 1,
+        "outcome": "ASSET",
+        "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "visualFamilySha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "derivativeParent": {
+          "parentAssetId": "validation-original",
+          "parentAssetVersionId": "validation-original-version",
+          "parentAssetSha256": "5555555555555555555555555555555555555555555555555555555555555555"
+        }
+      },
+      {
+        "sceneId": "validation-multi-scene-2",
+        "scenePosition": 2,
+        "outcome": "TEMPLATE_ONLY",
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null
+      }
+    ],
+    "findings": [
+      {
+        "severity": "NOT_APPLICABLE",
+        "reasonCode": "TEMPLATE_ONLY_NOT_APPLICABLE",
+        "sceneId": "validation-multi-scene-2",
+        "scenePosition": 2,
+        "relatedSceneId": null,
+        "relatedScenePosition": null,
+        "distanceScenes": null,
+        "occurrenceCount": null,
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null,
+        "historicalRenderPlanIds": []
+      }
+    ],
+    "contentHash": "cb7e8ef90917c0b223fcd98cfd358d361ad12bdd7c6885fdba37a41ec11ba04b"
+  },
+  "sceneSelections": [
+    {
+      "sceneId": "validation-multi-scene-1",
+      "outcome": "ASSET",
+      "reasonCode": null,
+      "asset": {
+        "assetId": "validation-derivative",
+        "assetVersionId": "validation-derivative-version",
+        "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "rightsDecisionId": "validation-derivative-rights",
+        "rightsDecisionHash": "9e5ded2b7cbaafdaeecc5479ba9c4e3cb09d014d96cc19c9797be3a68a534c8f",
+        "derivativeParent": {
+          "parentAssetId": "validation-original",
+          "parentAssetVersionId": "validation-original-version",
+          "parentAssetSha256": "5555555555555555555555555555555555555555555555555555555555555555"
+        }
+      }
+    },
+    {
+      "sceneId": "validation-multi-scene-2",
+      "outcome": "TEMPLATE_ONLY",
+      "reasonCode": "NO_ELIGIBLE_ASSET",
+      "asset": null
+    }
+  ],
+  "historicalCorpus": [],
+  "assets": [
+    {
+      "sceneId": "validation-multi-scene-1",
+      "usageSlot": "background",
+      "assetId": "validation-original",
+      "assetVersionId": "validation-original-version",
+      "assetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "validation-original-rights",
+        "assetId": "validation-original",
+        "assetVersionId": "validation-original-version",
+        "assetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "workspaceId": "validation-multi-workspace",
+        "channelProfileId": "validation-multi-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [
+            "RESIZE"
+          ],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "validation-original-rights-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "f317fa47ebafd0c46a1d4b74089d2154111f5e53724a32960367a7aedea0e529",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "KNOWN",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "validation-original-rights-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "0d8e0dc6ead115f8798b5c0c1fc182ac995eabf23852fe2ca9572c2640bf5c54",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "validation-original-rights-evidence"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "validation-original-rights-evidence",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-01T00:00:00.000Z",
+            "validFrom": "2026-08-01T00:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "validation-original-rights-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-04T10:00:01.000Z",
+        "validFrom": "2026-08-04T10:00:01.000Z",
+        "validUntil": null,
+        "decisionHash": "c017b39f6146f783ccbbbdc9962bb76fc8ee192499cd81da67d8278bd7739445"
+      },
+      "derivative": null
+    },
+    {
+      "sceneId": "validation-multi-scene-1",
+      "usageSlot": "primary",
+      "assetId": "validation-derivative",
+      "assetVersionId": "validation-derivative-version",
+      "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "validation-derivative-rights",
+        "assetId": "validation-derivative",
+        "assetVersionId": "validation-derivative-version",
+        "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "workspaceId": "validation-multi-workspace",
+        "channelProfileId": "validation-multi-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "validation-derivative-rights-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "b1f7a80f164736c382525500ab69d06a20a4d82e32e1de155f13f07aa17c45fb",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "KNOWN",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "validation-derivative-rights-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "862fb7048af0913920a60a8ce2563eb7b2d8bb7d56add615a3beef2e7c55f2e7",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "validation-derivative-rights-evidence"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "validation-derivative-rights-evidence",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-01T00:00:00.000Z",
+            "validFrom": "2026-08-01T00:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "validation-derivative-rights-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-04T10:00:01.000Z",
+        "validFrom": "2026-08-04T10:00:01.000Z",
+        "validUntil": null,
+        "decisionHash": "9e5ded2b7cbaafdaeecc5479ba9c4e3cb09d014d96cc19c9797be3a68a534c8f"
+      },
+      "derivative": {
+        "schemaVersion": "asset-derivative.v1",
+        "derivativeId": "validation-derivative-proof",
+        "derivativeIdentity": "asset-derivative.v1:3a21a7a2f85488017a5d2d7a8b5d243905e1d17ff6f70d07e71cbdc80b8f8daf",
+        "workspaceId": "validation-multi-workspace",
+        "parentAssetId": "validation-original",
+        "parentAssetVersionId": "validation-original-version",
+        "parentAssetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "derivativeAsset": {
+          "id": "validation-derivative",
+          "workspaceId": "validation-multi-workspace",
+          "assetType": "IMAGE",
+          "title": "validation-derivative",
+          "metadata": {
+            "objectKey": "workspaces/validation-multi-workspace/assets/validation-derivative",
+            "mimeType": "image/png",
+            "sizeBytes": 1024,
+            "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+            "dimensions": {
+              "width": 1280,
+              "height": 720
+            },
+            "durationMs": null
+          },
+          "provenance": {
+            "source": {
+              "status": "KNOWN",
+              "value": "Licensed"
+            },
+            "sourceUrl": {
+              "status": "KNOWN",
+              "value": "https://assets.example.test/validation"
+            },
+            "sourceIdentifier": {
+              "status": "KNOWN",
+              "value": "validation-derivative"
+            },
+            "occurredAt": {
+              "status": "KNOWN",
+              "value": "2026-08-01T00:00:00.000Z"
+            },
+            "author": {
+              "status": "KNOWN",
+              "value": "Author"
+            }
+          },
+          "createdAt": "2026-08-01T00:00:00.000Z"
+        },
+        "transformation": {
+          "kind": "RESIZE",
+          "width": 1280,
+          "height": 720
+        },
+        "parentRightsDecisionRef": {
+          "decisionId": "validation-original-rights",
+          "decisionHash": "c017b39f6146f783ccbbbdc9962bb76fc8ee192499cd81da67d8278bd7739445",
+          "policyId": "validation-original-rights-policy",
+          "policyVersion": "1.0.0",
+          "policyHash": "f317fa47ebafd0c46a1d4b74089d2154111f5e53724a32960367a7aedea0e529"
+        },
+        "createdAt": "2026-08-04T10:00:01.000Z",
+        "contentHash": "333eef2dbf3a4fd15abf35f63ebfd4e31999e2e73f3fbb28a09f3cba0317b502"
+      }
+    }
+  ],
+  "expectedUsageLedgerEntries": [
+    {
+      "schemaVersion": "asset-usage-ledger-entry.v1",
+      "workspaceId": "validation-multi-workspace",
+      "usageIdentity": "0ab46279413efdd0f16257fb952a118d4a56153496637faa2d9e6327628bec72",
+      "channelProfileId": "validation-multi-channel",
+      "usageKind": "RENDER_PLAN",
+      "assetId": "validation-original",
+      "assetVersionId": "validation-original-version",
+      "assetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "derivative": null,
+      "context": {
+        "storyId": "validation-multi-story",
+        "sceneId": "validation-multi-scene-1",
+        "usageSlot": "background",
+        "renderPlanId": "validation-multi-plan",
+        "renderPlanVersion": "1",
+        "renderPlanHash": "9d2dbc15910bac6d7ece45eb8aabbdd268a0caafe02045090ebd23d27a9a6c00",
+        "productionRunId": "validation-multi-run",
+        "publicationId": null,
+        "publicationVersion": null,
+        "publicationHash": null
+      },
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "validation-original-rights",
+        "assetId": "validation-original",
+        "assetVersionId": "validation-original-version",
+        "assetSha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "workspaceId": "validation-multi-workspace",
+        "channelProfileId": "validation-multi-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [
+            "RESIZE"
+          ],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "validation-original-rights-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "f317fa47ebafd0c46a1d4b74089d2154111f5e53724a32960367a7aedea0e529",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "KNOWN",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "validation-original-rights-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "0d8e0dc6ead115f8798b5c0c1fc182ac995eabf23852fe2ca9572c2640bf5c54",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "validation-original-rights-evidence"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "validation-original-rights-evidence",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-01T00:00:00.000Z",
+            "validFrom": "2026-08-01T00:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "validation-original-rights-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-04T10:00:01.000Z",
+        "validFrom": "2026-08-04T10:00:01.000Z",
+        "validUntil": null,
+        "decisionHash": "c017b39f6146f783ccbbbdc9962bb76fc8ee192499cd81da67d8278bd7739445"
+      },
+      "occurredAt": "2026-08-04T10:00:02.000Z",
+      "contentHash": "cd12d536a504fb0383e0b22aa845515d2bc033b9a4b359e90da7c69ef7bc3552"
+    },
+    {
+      "schemaVersion": "asset-usage-ledger-entry.v1",
+      "workspaceId": "validation-multi-workspace",
+      "usageIdentity": "74d2912e73173f00eb84ddd03d77fe23338668d104fda20c5778fc355c66b81a",
+      "channelProfileId": "validation-multi-channel",
+      "usageKind": "RENDER_PLAN",
+      "assetId": "validation-derivative",
+      "assetVersionId": "validation-derivative-version",
+      "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "derivative": {
+        "derivativeId": "validation-derivative-proof",
+        "derivativeIdentity": "asset-derivative.v1:3a21a7a2f85488017a5d2d7a8b5d243905e1d17ff6f70d07e71cbdc80b8f8daf",
+        "derivativeContentHash": "333eef2dbf3a4fd15abf35f63ebfd4e31999e2e73f3fbb28a09f3cba0317b502"
+      },
+      "context": {
+        "storyId": "validation-multi-story",
+        "sceneId": "validation-multi-scene-1",
+        "usageSlot": "primary",
+        "renderPlanId": "validation-multi-plan",
+        "renderPlanVersion": "1",
+        "renderPlanHash": "9d2dbc15910bac6d7ece45eb8aabbdd268a0caafe02045090ebd23d27a9a6c00",
+        "productionRunId": "validation-multi-run",
+        "publicationId": null,
+        "publicationVersion": null,
+        "publicationHash": null
+      },
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "validation-derivative-rights",
+        "assetId": "validation-derivative",
+        "assetVersionId": "validation-derivative-version",
+        "assetSha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "workspaceId": "validation-multi-workspace",
+        "channelProfileId": "validation-multi-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "validation-derivative-rights-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "b1f7a80f164736c382525500ab69d06a20a4d82e32e1de155f13f07aa17c45fb",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "KNOWN",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "validation-derivative-rights-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "862fb7048af0913920a60a8ce2563eb7b2d8bb7d56add615a3beef2e7c55f2e7",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "validation-derivative-rights-evidence"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "validation-derivative-rights-evidence",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-01T00:00:00.000Z",
+            "validFrom": "2026-08-01T00:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "validation-derivative-rights-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-04T10:00:01.000Z",
+        "validFrom": "2026-08-04T10:00:01.000Z",
+        "validUntil": null,
+        "decisionHash": "9e5ded2b7cbaafdaeecc5479ba9c4e3cb09d014d96cc19c9797be3a68a534c8f"
+      },
+      "occurredAt": "2026-08-04T10:00:02.000Z",
+      "contentHash": "74e85c86c55227e240f134563d55e6671c082a93f94b494212e6ecfe0d639df3"
+    }
+  ],
+  "freezeContentHash": "0ff5f5a7e1a3e2880b9fdb0747f17f3aa59b0c21285cd894c041861870b6b1db"
+}

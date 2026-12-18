@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "s10-006-thumbnail-selection-corpus.v1",
+  "policy": {
+    "policyId": "mediapilot.thumbnail-selection",
+    "policyVersion": "1.0.0",
+    "policyHash": "82eb0da8b2f408ad8e5bbd0b08f095d38129724f0c80a39393cc3f7f6fb2c638"
+  },
+  "candidates": [
+    { "variantId": "thumbnail-a", "variantIdentity": "thumbnail.v1:b8c52e209af4c3c858239a076d164402c19832ec85553b89d05c133412fac07c", "svgSha256": "30a653e325be7f7eceefcd8a0c357ee3d1c588d6963632a0f3c7ee9d765b7288", "svgBytes": 798, "contentHash": "f59b75586744cf948891a060573f6a1ba4c530b6bfb6e7cd4fb4e750056a36c6" },
+    { "variantId": "thumbnail-b", "variantIdentity": "thumbnail.v1:3aafaf5ec7cecc8056b9cd76b772951362b59846f7517e68d68454b646756ae4", "svgSha256": "28d83d2b436d621f2f890c715793390fff637d1fa77df1fcb5698f41300af498", "svgBytes": 800, "contentHash": "38a5a0f6ad7c7ad16abc5b93e8ec2c8f7c66edf36f4825e56e119a56abd1a638" },
+    { "variantId": "thumbnail-c", "variantIdentity": "thumbnail.v1:ccf3799bed22f9b82ac0af0d13062210cffd60b133ff7d3e3f017a3aff383684", "svgSha256": "b210fc6bc6e9a7d171154724be18104dde090bc281289ac5b6228c1bf3489799", "svgBytes": 798, "contentHash": "62c5804f984825ff87fad6ffcb014ab38a16c42131918af226fef388e156250f" }
+  ],
+  "nominal": {
+    "selectedVariantId": "thumbnail-b",
+    "reasonCode": "HUMAN_VALIDATED",
+    "explanation": "Validated by the editor against the published thumbnail brief.",
+    "candidateSetHash": "7ab1c3a3c0a8dde2af96bf22c08d6a27342aa0a8be851f8c832583702cd99460",
+    "selectionHash": "63f1c1c2552b93fa39599200be87fd6ef283c1b50999694e38e7897935072f86"
+  },
+  "cases": [
+    { "id": "NOMINAL", "expected": "PASS" },
+    { "id": "REORDERED_CANDIDATES", "expected": "PASS" },
+    { "id": "MISSING_VARIANT", "expected": "FAIL", "expectedErrorCode": "THUMBNAIL_SELECTION_INVALID" },
+    { "id": "DUPLICATE_VARIANT", "expected": "FAIL", "expectedErrorCode": "THUMBNAIL_SELECTION_INVALID" },
+    { "id": "FORGED_VARIANT_HASH", "expected": "FAIL", "expectedErrorCode": "THUMBNAIL_TEMPLATE_INVALID" },
+    { "id": "UNKNOWN_SELECTED_VARIANT", "expected": "FAIL", "expectedErrorCode": "THUMBNAIL_SELECTION_INVALID" },
+    { "id": "POLICY_TAMPER", "expected": "FAIL", "expectedErrorCode": "POLICY_ENGINE_POLICY_INVALID" }
+  ]
+}

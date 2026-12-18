@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "s9-corrupt-segment-proof.v1",
+  "scenarioId": "S9-009-006",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "fb88c2fcb7e8ed19aecd78fb47bcaa9f6704578ebcecd58a720f589cb4bd90fd",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "segment-corrupt",
+        "sourceHarness": "packages/application/tests/segment-cache.test.ts",
+        "fragmentContentHash": "dafbc860a2168515612b1a75456ca0c26a1ba62c134b314f2c62df6eb5199913"
+      },
+      {
+        "sourceId": "ffprobe-corrupt-media",
+        "sourceHarness": "packages/video-ffmpeg/ffprobe-quality-inspector.smoke.test.ts",
+        "fragmentContentHash": "c73ce0d3b89398343b131e0f5fd3c5b74e9e0849f63a021a7cd62789aab658d6"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "SEGMENT_CACHE",
+    "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+    "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+    "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+    "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+    "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+  },
+  "authorityBefore": {
+    "family": "SEGMENT_CACHE",
+    "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+    "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+    "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+    "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+    "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+  },
+  "authorityAfter": {
+    "family": "SEGMENT_CACHE",
+    "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+    "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+    "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+    "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+    "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+  },
+  "fault": {
+    "type": "CORRUPT_SEGMENT",
+    "observed": "CHECKSUM_AND_MANIFEST_REHYDRATION_REJECTED"
+  },
+  "processOrStorageResult": {
+    "kind": "STORAGE",
+    "observed": "CORRUPT_CACHE_NOT_ACCEPTED_AS_HIT",
+    "classification": "PERMANENT"
+  },
+  "reconciliationOperations": [
+    "HEAD",
+    "GET",
+    "SHA256",
+    "MANIFEST_REHYDRATION"
+  ],
+  "counters": {
+    "putAttempts": 2,
+    "committedWrites": 2,
+    "reuseOrReconciliationCount": 0,
+    "overwriteCount": 0,
+    "durableCardinality": 1
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "DIVERGENT_DURABLE_BYTES",
+    "afterReconciliation": "PERMANENT_DIVERGENCE_PROVED",
+    "afterRetry": "RETRY_FORBIDDEN"
+  },
+  "observations": {
+    "corruptionDetectedBy": [
+      "SHA256",
+      "MANIFEST",
+      "FFPROBE"
+    ],
+    "acceptedAsHit": false,
+    "promoted": false,
+    "recoveryClean": true,
+    "fragmentObservations": [
+      {
+        "sourceId": "segment-corrupt",
+        "observations": {
+          "corruptionDetectedBy": [
+            "SHA256",
+            "MANIFEST"
+          ],
+          "acceptedAsHit": false,
+          "promoted": false,
+          "recoveryClean": true
+        }
+      },
+      {
+        "sourceId": "ffprobe-corrupt-media",
+        "observations": {
+          "corruptionDetectedBy": [
+            "FFPROBE"
+          ],
+          "originalChecksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+          "corruptChecksum": "b1f35d95ada905908c8804be64a6a83b7194986748325b07f5eecd289324c274",
+          "acceptedAsHit": false,
+          "promoted": false,
+          "observedCode": "FFPROBE_QUALITY_PROCESS_FAILED"
+        }
+      }
+    ]
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0,
+  "acceptedAsHit": false,
+  "promoted": false,
+  "corruptionDetectedBy": [
+    "SHA256",
+    "MANIFEST",
+    "FFPROBE"
+  ]
+}

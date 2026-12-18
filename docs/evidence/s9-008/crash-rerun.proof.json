@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "render-scratch-crash-rerun-proof.v2",
+  "injectedCrashAfterDeletionEffect": "INJECTED_CRASH_AFTER_FIRST_EXACT_DELETION",
+  "deletionEffectsAfterCrash": 1,
+  "afterCrash": {
+    "first": {
+      "status": "NOT_FOUND"
+    },
+    "second": {
+      "status": "MATCH"
+    }
+  },
+  "sameDryRunReportHash": "014f4091731b48fb8de0ebee956d5706201bfa5affef08fe8fc11618cb627018",
+  "rerun": {
+    "schemaVersion": "render-scratch-gc-apply.v1",
+    "runId": "render-scratch-gc-run.v1:014f4091731b48fb8de0ebee956d5706201bfa5affef08fe8fc11618cb627018",
+    "dryRunReportHash": "014f4091731b48fb8de0ebee956d5706201bfa5affef08fe8fc11618cb627018",
+    "workspaceId": "workspace-s9-008",
+    "rootId": "render-scratch-primary",
+    "mode": "APPLY",
+    "startedAt": "2026-08-09T12:00:00.000Z",
+    "completedAt": "2026-08-09T12:00:00.000Z",
+    "outcome": "COMPLETED",
+    "results": [
+      {
+        "candidateIdentity": "render-scratch-candidate.v1:86c3e12c51ed1dad6621c81bc573152ebcc3fa71d5abcd20abfb98ef785a1306",
+        "itemId": "crash-first",
+        "status": "RECONCILED_ABSENT",
+        "sizeBytesFreed": 0,
+        "detail": "The exact file was already absent."
+      },
+      {
+        "candidateIdentity": "render-scratch-candidate.v1:81c06f7ca9b3d0e4a36f968423af3f67c9b638d51728d767cff413d67d758e6d",
+        "itemId": "crash-second",
+        "status": "DELETED",
+        "sizeBytesFreed": 28,
+        "detail": "The exact revalidated file was unlinked."
+      }
+    ],
+    "metrics": {
+      "inspected": 2,
+      "deleted": 1,
+      "reconciledAbsent": 1,
+      "kept": 0,
+      "errors": 0,
+      "uncertain": 0,
+      "unsafe": 0,
+      "freedBytes": 28,
+      "durationMs": 0
+    },
+    "reportHash": "2d7570d134096b6ac7ffe3fbb02a25d4c1d463c0ebde6746a88515b76953863e"
+  },
+  "totalUniqueDeletionEffects": 2,
+  "afterRerun": {
+    "first": {
+      "status": "NOT_FOUND"
+    },
+    "second": {
+      "status": "NOT_FOUND"
+    }
+  }
+}

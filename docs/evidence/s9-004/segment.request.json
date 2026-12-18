@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "segment-render-request.v1",
+  "workspaceId": "mix-workspace",
+  "channelProfileId": "mix-channel",
+  "storyId": "mix-story",
+  "renderPlanId": "mix-plan",
+  "productionRunId": "mix-run",
+  "freezeIdentity": "332933cb5faaebc73069dbc0fc1eab17b236653ca776c1b2a0a85b24f9e7182f",
+  "freezeContentHash": "0aa6b5b5fd7f52085249ef6427d9fc0990d5c83d55c89c45df5cc645aaf84230",
+  "validationReportContentHash": "5980a9eb862c6ff46450b16df5ad04e903614171838a1bea647de001fb09ba6c",
+  "sourceRenderPlanContentHash": "6a5e5b3f838b2aa954a24505be68281403793ac7ec2c9e5dde40798ffb9e9d4d",
+  "frozenRenderPlanContentHash": "fb8742384fe003630a56441480ac6798c850ba6f302f69a8d9d2165a81437d7e",
+  "scene": {
+    "sceneId": "mix-scene",
+    "position": 1,
+    "startMs": 0,
+    "endMs": 3000,
+    "durationMs": 3000,
+    "frameCount": 90,
+    "layoutId": null
+  },
+  "source": {
+    "kind": "TEMPLATE_ONLY",
+    "reasonCode": "NO_ELIGIBLE_ASSET"
+  },
+  "movement": "STATIC",
+  "templateVersionId": "mix-template",
+  "templateVersion": "1",
+  "templateContentHash": "5cde0f1298f41f7d1c8b907a36992a7a513225a2615bd6e307bf1a9149b06b40",
+  "varietyPolicyVersion": "1.0.0",
+  "varietyPolicyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+  "varietyReportContentHash": "a63cda6153d66577e437b8c0e74240f08429ba11aaea00793ce75991bb403c80",
+  "renderProfileVersion": "mediapilot.youtube-1080p-silent.v1",
+  "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+  "segmentPolicyVersion": "mediapilot.segment-render.v1",
+  "segmentPolicyContentHash": "1522af47072a1fd75bb3191dc1d3989e45d5c6c529d638045dd9f2cbe25edf7f",
+  "runtime": {
+    "schemaVersion": "video-ffmpeg-runtime-proof.v1",
+    "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+    "ffmpegVersion": "8.1",
+    "ffprobeVersion": "8.1",
+    "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "imageDigest": "57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "platform": "linux",
+    "architecture": "amd64",
+    "capabilities": [
+      "encoder:libx264",
+      "filter:crop",
+      "filter:format",
+      "filter:scale",
+      "filter:zoompan",
+      "format:lavfi",
+      "protocol:file"
+    ],
+    "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+    "reportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "renderIdentity": "segment-render.v1:28abf83d3dedabf7d74433af6fce75af2590bd01f8c2c989d163ffd4d58f99b2"
+}

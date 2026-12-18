@@ -1,0 +1,388 @@
+{
+  "schemaVersion": "s9-fault-injection-matrix.v1",
+  "matrixVersion": "1.0.0",
+  "scenarios": [
+    {
+      "scenarioId": "S9-009-001",
+      "boundary": "SegmentRenderer/FFmpeg",
+      "faultType": "PROCESS_KILL",
+      "injectionMoment": "while FFmpeg is actively rendering a segment",
+      "stateBefore": "attempt RUNNING; no READY cache entry",
+      "potentialEffect": "partial scratch output",
+      "observedAfterFault": "PROCESS_FAILED; no READY segment or cache pair",
+      "reconciliationStrategy": "inspect immutable cache before retry",
+      "expectedRetry": "rerender with the same request identity",
+      "expectedTerminalResult": "one verified READY segment pair",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "TRANSIENT",
+      "proofFile": "segment-kill.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-002",
+      "boundary": "media promotion/business acknowledgement",
+      "faultType": "CRASH_AFTER_PROMOTION",
+      "injectionMoment": "after durable promotion before business acknowledgement",
+      "stateBefore": "exact media and identity known",
+      "potentialEffect": "durable exists while caller observes failure",
+      "observedAfterFault": "business state non-terminal; durable HEAD exact",
+      "reconciliationStrategy": "HEAD then GET/checksum before write",
+      "expectedRetry": "reuse exact durable and finalize once",
+      "expectedTerminalResult": "one terminal authority and one durable",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "RECONCILIATION_REQUIRED",
+      "proofFile": "promotion-crash.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-003",
+      "boundary": "ObjectStorage.putIfAbsent acknowledgement",
+      "faultType": "UNKNOWN_ACK_OBJECT_PRESENT",
+      "injectionMoment": "after object creation before acknowledgement",
+      "stateBefore": "expected key absent",
+      "potentialEffect": "exact object written once",
+      "observedAfterFault": "caller UNKNOWN; HEAD/GET exact",
+      "reconciliationStrategy": "verify metadata, size, checksum, generation and bytes",
+      "expectedRetry": "reuse without another put",
+      "expectedTerminalResult": "writes == 1 and durable count == 1",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "RECONCILIATION_REQUIRED",
+      "proofFile": "uncertain-storage-exact.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-004",
+      "boundary": "ObjectStorage.putIfAbsent acknowledgement",
+      "faultType": "UNKNOWN_ACK_OBJECT_ABSENT",
+      "injectionMoment": "before any durable effect",
+      "stateBefore": "expected key absent",
+      "potentialEffect": "none",
+      "observedAfterFault": "caller UNKNOWN; authoritative HEAD absent",
+      "reconciliationStrategy": "remain reconciliation-required until absence is proved",
+      "expectedRetry": "one controlled put with unchanged identity",
+      "expectedTerminalResult": "one exact durable",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "RECONCILIATION_REQUIRED",
+      "proofFile": "uncertain-storage-absent.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-005",
+      "boundary": "immutable Object Storage key",
+      "faultType": "DIVERGENT_EXISTING_OBJECT",
+      "injectionMoment": "during pre-write HEAD/GET reconciliation",
+      "stateBefore": "expected identity and key known",
+      "potentialEffect": "foreign bytes occupy normative key",
+      "observedAfterFault": "checksum, bytes or manifest diverges",
+      "reconciliationStrategy": "fail closed without overwrite or delete",
+      "expectedRetry": "no automatic destructive retry",
+      "expectedTerminalResult": "stable permanent divergence",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "PERMANENT",
+      "proofFile": "divergent-object.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-006",
+      "boundary": "Segment Cache read",
+      "faultType": "CORRUPT_CACHE_BYTES",
+      "injectionMoment": "after HEAD during exact GET verification",
+      "stateBefore": "cache key present",
+      "potentialEffect": "corrupt bytes could masquerade as hit",
+      "observedAfterFault": "checksum/manifest/media verification rejects hit",
+      "reconciliationStrategy": "never promote; rerender only under immutable contract",
+      "expectedRetry": "clean render with same cache identity",
+      "expectedTerminalResult": "one clean verified cache pair",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "CORRUPT",
+      "proofFile": "corrupt-segment.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-007",
+      "boundary": "VideoMaster/FFmpeg concat",
+      "faultType": "PROCESS_KILL",
+      "injectionMoment": "while concat is active",
+      "stateBefore": "verified segments; no master pair",
+      "potentialEffect": "partial master scratch",
+      "observedAfterFault": "no validated VideoMaster",
+      "reconciliationStrategy": "inspect immutable master pair before retry",
+      "expectedRetry": "concat or exact reuse with same identity",
+      "expectedTerminalResult": "one master pair",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0",
+        "duplicateMasters == 0"
+      ],
+      "errorClassification": "TRANSIENT",
+      "proofFile": "video-master-retry.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-008",
+      "boundary": "AudioMix/FFmpeg",
+      "faultType": "PROCESS_INTERRUPTION",
+      "injectionMoment": "during mix or immediately before promotion",
+      "stateBefore": "same audio authorities, policies and runtime",
+      "potentialEffect": "partial WAV or exact uncertain promotion",
+      "observedAfterFault": "no divergent READY AudioMix",
+      "reconciliationStrategy": "HEAD/GET exact pair before retry",
+      "expectedRetry": "mix or reuse with same identity",
+      "expectedTerminalResult": "one AudioMix pair",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "TRANSIENT",
+      "proofFile": "audio-mix-retry.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-009",
+      "boundary": "SubtitleBurn/FFmpeg",
+      "faultType": "PROCESS_INTERRUPTION",
+      "injectionMoment": "during ASS burn or uncertain promotion",
+      "stateBefore": "same master, script, timing, template and font",
+      "potentialEffect": "partial MP4 or exact uncertain pair",
+      "observedAfterFault": "no divergent READY SubtitleBurn",
+      "reconciliationStrategy": "HEAD/GET exact pair before retry",
+      "expectedRetry": "burn or reuse with same identity",
+      "expectedTerminalResult": "one SubtitleBurn pair",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "TRANSIENT",
+      "proofFile": "subtitle-burn-retry.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-010",
+      "boundary": "ffprobe Quality Inspector",
+      "faultType": "TIMEOUT_INVALID_OR_FAILED_OUTPUT",
+      "injectionMoment": "while inspecting immutable media",
+      "stateBefore": "media exact; QC unknown",
+      "potentialEffect": "no media mutation",
+      "observedAfterFault": "no PASS report exists",
+      "reconciliationStrategy": "retry same media, policy and runtime",
+      "expectedRetry": "produce one coherent report",
+      "expectedTerminalResult": "PASS or FAIL only from complete observations",
+      "identityAssertions": [
+        "mediaSha256Before == mediaSha256After",
+        "policyHashBefore == policyHashAfter",
+        "runtimeHashBefore == runtimeHashAfter"
+      ],
+      "duplicationAssertions": [
+        "mediaMutationCount == 0"
+      ],
+      "errorClassification": "TIMEOUT",
+      "proofFile": "ffprobe-timeout.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-011",
+      "boundary": "ArtifactManifest promotion",
+      "faultType": "CRASH_AFTER_PROMOTION",
+      "injectionMoment": "after exact manifest put before acknowledgement",
+      "stateBefore": "complete immutable authority graph",
+      "potentialEffect": "one exact manifest exists",
+      "observedAfterFault": "caller UNKNOWN; exact manifest rehydratable",
+      "reconciliationStrategy": "HEAD/GET/canonical rehydration",
+      "expectedRetry": "reuse without render or mux",
+      "expectedTerminalResult": "one Artifact Manifest",
+      "identityAssertions": [
+        "bundleIdentityBefore == bundleIdentityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "RECONCILIATION_REQUIRED",
+      "proofFile": "artifact-manifest-retry.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-012",
+      "boundary": "scratch write",
+      "faultType": "ENOSPC",
+      "injectionMoment": "at a controlled attempt-output write boundary",
+      "stateBefore": "identity fixed; no READY durable",
+      "potentialEffect": "partial attempt scratch only",
+      "observedAfterFault": "stable failure; no READY result",
+      "reconciliationStrategy": "retain authority-required scratch; prove no durable",
+      "expectedRetry": "same identity after capacity recovery",
+      "expectedTerminalResult": "one exact durable",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "TRANSIENT",
+      "proofFile": "enospc.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-013",
+      "boundary": "same-identity retry synchronization",
+      "faultType": "CONCURRENT_RETRIES",
+      "injectionMoment": "two retries overlap at a deterministic barrier and one acknowledgement is lost",
+      "stateBefore": "same idempotency key; no durable",
+      "potentialEffect": "two producers may compute; one immutable put wins with an acknowledgement possibly UNKNOWN",
+      "observedAfterFault": "at most one explicitly acknowledged CREATED; every uncertain or losing producer is REUSED",
+      "reconciliationStrategy": "single-flight, host lock, putIfAbsent comparison and exact HEAD/GET",
+      "expectedRetry": "uncertain and losing producers REUSED or clean failure",
+      "expectedTerminalResult": "one terminal identity and one durable",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0",
+        "createdClaims <= 1",
+        "duplicateMasters == 0"
+      ],
+      "errorClassification": "NONE",
+      "proofFile": "concurrent-retry.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-014",
+      "boundary": "process scratch lifecycle",
+      "faultType": "PROCESS_INTERRUPTED_SCRATCH_REQUIRED",
+      "injectionMoment": "after scratch becomes recovery-relevant",
+      "stateBefore": "attempt active or reconciliation-required",
+      "potentialEffect": "scratch contains retry evidence",
+      "observedAfterFault": "authority marks retry/reconciliation required",
+      "reconciliationStrategy": "GC KEEP; reuse or replace under same identity",
+      "expectedRetry": "terminal completion then ordinary retention",
+      "expectedTerminalResult": "clean terminal state",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter"
+      ],
+      "duplicationAssertions": [
+        "durableCountForIdentity == 1",
+        "overwriteCount == 0"
+      ],
+      "errorClassification": "CANCELLED",
+      "proofFile": "scratch-recovery.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-015",
+      "boundary": "S9-008 Scratch GC",
+      "faultType": "GC_DURING_RECOVERY",
+      "injectionMoment": "while retry/write/promotion/reconciliation is incomplete",
+      "stateBefore": "scratch non-terminal or protected",
+      "potentialEffect": "unsafe cleanup could destroy evidence",
+      "observedAfterFault": "policy returns KEEP",
+      "reconciliationStrategy": "require complete terminal authority",
+      "expectedRetry": "recovery proceeds with scratch intact",
+      "expectedTerminalResult": "no recovery scratch deleted",
+      "identityAssertions": [
+        "scratchIdentityBefore == scratchIdentityAfter"
+      ],
+      "duplicationAssertions": [
+        "recoveryScratchDeleteCount == 0"
+      ],
+      "errorClassification": "NONE",
+      "proofFile": "gc-recovery.proof.json"
+    },
+    {
+      "scenarioId": "S9-009-016",
+      "boundary": "complete S9 authority graph",
+      "faultType": "FINAL_REPLAY",
+      "injectionMoment": "after all targeted recoveries",
+      "stateBefore": "same frozen plan and upstream authorities",
+      "potentialEffect": "retry contamination or duplicates",
+      "observedAfterFault": "all stages exact or reconciliation-required until proved",
+      "reconciliationStrategy": "replay and compare measured authorities",
+      "expectedRetry": "verified reuse across complete graph",
+      "expectedTerminalResult": "duplicateDurableArtifacts == 0 and duplicateMasters == 0",
+      "identityAssertions": [
+        "idempotencyKeyBefore == idempotencyKeyAfter",
+        "identityBefore == identityAfter",
+        "contentHashBefore == contentHashAfter",
+        "objectStorageKeyBefore == objectStorageKeyAfter",
+        "authorityGraphBefore == authorityGraphAfter"
+      ],
+      "duplicationAssertions": [
+        "duplicateDurableArtifacts == 0",
+        "duplicateMasters == 0"
+      ],
+      "errorClassification": "NONE",
+      "proofFile": "recovery-report.json"
+    }
+  ],
+  "contentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f"
+}

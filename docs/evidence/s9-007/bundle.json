@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "s9-007-retained-bundle.v1",
+  "bundleIdentity": "artifact-manifest.v1:977324d74685e8513adc2ff775feae4b127eb858bb583b8dca34468ebcc9b0cc",
+  "contentHash": "3ec7534d5ba3769953ffc602a09d1e60d3b14288624e86875c483406ad81e2d2",
+  "artifactManifestObjectKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/977324d74685e8513adc2ff775feae4b127eb858bb583b8dca34468ebcc9b0cc/artifact-manifest.json",
+  "authorities": {
+    "renderPlanId": "s9-007-render-plan",
+    "freezeIdentity": "66bdbda320a2dd4dd62053dd521ea6eaa994821e8b69fae559f2109a67d019c4",
+    "validationReportContentHash": "7125e9f31a57b63c9e42e862ea90a85be9019baff0eee87e55d43c5fc05ee240",
+    "scriptVersionId": "s9-007-script",
+    "narrativeTimingId": "1cfb9cce-0c0f-816e-af0e-9ff65def864f",
+    "templateVersionId": "s9-007-template",
+    "videoMasterIdentity": "video-master.v1:388420d2edc2e938bac060b4078f705b4b690f0815c315fd0608236fe1f0f6ed",
+    "audioMixIdentity": "audio-mix.v1:634776a6c6e202c8157afe50d571cbf34a157a6a7507cfdb0557cd0a35471cf2",
+    "subtitleBurnIdentity": "subtitle-burn.v1:e440d36e16ad2eca43f1e1e1bf33b7d7c1d9acfde2e709c24132ea46b8feaab2",
+    "qualityReportContentHash": "7a535376ee279031a17d1e584fe4d7785fb905d64a9994cf84c568bd87964963"
+  },
+  "objectStorageKeys": {
+    "audioMaster": "workspaces/s9-007-workspace/productions/s9-007-run/audio-masters/d86a5b98-4257-883a-8f25-b9ef5f0b1bac.wav",
+    "videoMaster": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/video-masters/v1/388420d2edc2e938bac060b4078f705b4b690f0815c315fd0608236fe1f0f6ed/master.mp4",
+    "videoMasterManifest": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/video-masters/v1/388420d2edc2e938bac060b4078f705b4b690f0815c315fd0608236fe1f0f6ed/master-manifest.json",
+    "audioMix": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/audio-mixes/v1/634776a6c6e202c8157afe50d571cbf34a157a6a7507cfdb0557cd0a35471cf2/mix.wav",
+    "audioMixManifest": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/audio-mixes/v1/634776a6c6e202c8157afe50d571cbf34a157a6a7507cfdb0557cd0a35471cf2/mix-manifest.json",
+    "subtitleBurn": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/subtitle-burns/v1/e440d36e16ad2eca43f1e1e1bf33b7d7c1d9acfde2e709c24132ea46b8feaab2/master.mp4",
+    "subtitleBurnManifest": "workspaces/v1/6dc00c433de828cd4a674679eff49603ded39cf85e71a183dc03a01589f805c2/subtitle-burns/v1/e440d36e16ad2eca43f1e1e1bf33b7d7c1d9acfde2e709c24132ea46b8feaab2/subtitle-burn-manifest.json",
+    "artifactManifest": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/977324d74685e8513adc2ff775feae4b127eb858bb583b8dca34468ebcc9b0cc/artifact-manifest.json"
+  }
+}

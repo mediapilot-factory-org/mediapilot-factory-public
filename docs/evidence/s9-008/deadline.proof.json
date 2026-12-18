@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "render-scratch-deadline-proof.v1",
+  "boundary": "NO_DESTRUCTIVE_EFFECT_AT_OR_AFTER_DEADLINE",
+  "deadlineAt": "2026-08-09T12:00:30.000Z",
+  "report": {
+    "schemaVersion": "render-scratch-gc-apply.v1",
+    "runId": "render-scratch-gc-run.v1:30d0e2e1680f73962c9b23aaf6b11003dc93fb330d42e0503cd5ffb02b6cdd89",
+    "dryRunReportHash": "30d0e2e1680f73962c9b23aaf6b11003dc93fb330d42e0503cd5ffb02b6cdd89",
+    "workspaceId": "workspace-s9-008",
+    "rootId": "render-scratch-primary",
+    "mode": "APPLY",
+    "startedAt": "2026-08-09T12:00:00.000Z",
+    "completedAt": "2026-08-09T12:00:30.000Z",
+    "outcome": "COMPLETED_WITH_KEEPS",
+    "results": [
+      {
+        "candidateIdentity": "render-scratch-candidate.v1:eeea4c74c696720ff51eb3bca7eaa6967d48dfc2caea530fffbd7ba06e4e9ff2",
+        "itemId": "batch-999",
+        "status": "KEPT_TIME_LIMIT",
+        "sizeBytesFreed": 0,
+        "detail": "The bounded cleanup deadline elapsed during filesystem identity inspection."
+      }
+    ],
+    "metrics": {
+      "inspected": 1,
+      "deleted": 0,
+      "reconciledAbsent": 0,
+      "kept": 1,
+      "errors": 0,
+      "uncertain": 0,
+      "unsafe": 0,
+      "freedBytes": 0,
+      "durationMs": 30000
+    },
+    "reportHash": "869d279d40c6bcabe23e2ae5aaec68223519566eb45677c8b50c8541e04125d0"
+  },
+  "deleteCalls": 0
+}

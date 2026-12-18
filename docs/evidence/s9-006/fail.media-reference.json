@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "s9-006-media-reference.v1",
+  "media": "media.mp4",
+  "bytes": 24151,
+  "sha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+  "justification": "The real inspected subtitle-burn output is silent (audioStreamCount=0), while this explicit fail policy requires exactly one audio stream."
+}

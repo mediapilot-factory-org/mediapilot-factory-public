@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "s9-007-security-scan.v1",
+  "verdict": "PASS",
+  "scanner": "assertArtifactManifestSafeJsonV1",
+  "manifestContentHash": "3ec7534d5ba3769953ffc602a09d1e60d3b14288624e86875c483406ad81e2d2"
+}

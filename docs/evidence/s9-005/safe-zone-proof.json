@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "subtitle-safe-zone-proof.v1",
+  "canvas": {
+    "audioStreamCount": 0,
+    "codecName": "h264",
+    "durationMs": 3000,
+    "frameRate": "30/1",
+    "height": 1080,
+    "pixelFormat": "yuv420p",
+    "profile": "High",
+    "timeBase": "1/90000",
+    "width": 1920
+  },
+  "assSha256": "27ad374e976f2482c4a416aed9462399327a3bafb25b50ea61dc5661ddc32232",
+  "policyContentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+  "templateVersionId": "s9-005-template",
+  "templateVersionHash": "1642b1b30d6025e633fb205457dafd353b111d71fbaae66933bc90d2beb3e47a",
+  "fontFilePath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "fontFileSha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+  "outputSha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+  "ffmpegRuntimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+  "geometry": {
+    "assWrapStyle": 2,
+    "maximumGlyphAdvancePx": 64,
+    "maximumLineBoxHeightPx": 72,
+    "maximumRenderedLineWidthPx": 1543,
+    "maximumRenderedCueHeightPx": 151
+  },
+  "acceptedTextBounds": {
+    "maximumCueCount": 2000,
+    "maximumTrackBytes": 262144,
+    "maximumCueTextCodePoints": 48,
+    "maximumLineCodePoints": 24,
+    "maximumLines": 2,
+    "minimumCueDurationMs": 1000,
+    "maximumCueDurationMs": 7000,
+    "wordBoundaryOnly": true,
+    "unicodeNormalization": "NFC",
+    "sourceLanguage": "fr",
+    "glyphRepertoire": "DEJAVU_SANS_FRENCH_MVP_V1"
+  },
+  "everyPublishedZoneExceedsWorstCaseBounds": true,
+  "measurement": "FFmpeg 8.1 bbox after format=gray at min_val=200 on the real burned output",
+  "observations": [
+    {
+      "cueId": "subtitle-cue.v1:1:782a0a5a371b94cc22def2ba",
+      "zone": "INTRO",
+      "timestampMs": 500,
+      "assStyle": "INTRO",
+      "policyZone": {
+        "name": "INTRO",
+        "x": 180,
+        "y": 100,
+        "width": 1560,
+        "height": 200
+      },
+      "observedBrightPixelBounds": {
+        "x": 690,
+        "x2": 1229,
+        "y": 256,
+        "y2": 289,
+        "width": 540,
+        "height": 34
+      },
+      "inside": true,
+      "frame": "safe-zone-01-intro.png"
+    },
+    {
+      "cueId": "subtitle-cue.v1:2:c965a9e03476cacd97451ab4",
+      "zone": "BODY",
+      "timestampMs": 1500,
+      "assStyle": "BODY",
+      "policyZone": {
+        "name": "BODY",
+        "x": 120,
+        "y": 700,
+        "width": 1680,
+        "height": 260
+      },
+      "observedBrightPixelBounds": {
+        "x": 704,
+        "x2": 1213,
+        "y": 914,
+        "y2": 958,
+        "width": 510,
+        "height": 45
+      },
+      "inside": true,
+      "frame": "safe-zone-02-body.png"
+    },
+    {
+      "cueId": "subtitle-cue.v1:3:a9ef2bdc6f54e2e4de7f1fca",
+      "zone": "OUTRO",
+      "timestampMs": 2500,
+      "assStyle": "OUTRO",
+      "policyZone": {
+        "name": "OUTRO",
+        "x": 180,
+        "y": 800,
+        "width": 1560,
+        "height": 200
+      },
+      "observedBrightPixelBounds": {
+        "x": 705,
+        "x2": 1212,
+        "y": 956,
+        "y2": 989,
+        "width": 508,
+        "height": 34
+      },
+      "inside": true,
+      "frame": "safe-zone-03-outro.png"
+    }
+  ]
+}

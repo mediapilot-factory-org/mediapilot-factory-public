@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "s9-subtitle-burn-retry-proof.v1",
+  "scenarioId": "S9-009-009",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "42ef5953545ab78c8646292ba4ab3d5f0a0c5a06522322b0832a4166c3396b17",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "subtitle-real-boundary",
+        "sourceHarness": "packages/video-ffmpeg/ffmpeg-subtitle-burner.smoke.test.ts",
+        "fragmentContentHash": "d4c4117494328dd04308e00743c650434c6f570259de2561cbdbcea15b52867e"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "SUBTITLE_BURN",
+    "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+    "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+    "objectStorageKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/master.mp4",
+    "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+    "idempotencyKey": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+  },
+  "authorityBefore": {
+    "family": "SUBTITLE_BURN",
+    "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+    "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+    "objectStorageKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/master.mp4",
+    "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+    "idempotencyKey": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+  },
+  "authorityAfter": {
+    "family": "SUBTITLE_BURN",
+    "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+    "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+    "objectStorageKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/master.mp4",
+    "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+    "idempotencyKey": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+  },
+  "fault": {
+    "type": "PROCESS_CRASH_AND_UNKNOWN_ACK",
+    "observed": "CRASH_AFTER_EXACT_FFMPEG_BEFORE_PROMOTION_THEN_PUT_ACK_LOST_AFTER_COMMIT"
+  },
+  "processOrStorageResult": {
+    "kind": "PROCESS",
+    "observed": "REAL_BURN_REEXECUTED_EXACT_PAIR_RECONCILED_AS_REUSED",
+    "classification": "RECONCILIATION_REQUIRED"
+  },
+  "reconciliationOperations": [
+    "HEAD_MEDIA_EXACT",
+    "HEAD_MANIFEST_EXACT",
+    "GET_EXACT_PAIR"
+  ],
+  "counters": {
+    "putAttempts": 2,
+    "committedWrites": 2,
+    "reuseOrReconciliationCount": 2,
+    "overwriteCount": 0,
+    "durableCardinality": 1
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "NO_DURABLE_AFTER_PROCESS_CRASH",
+    "afterReconciliation": "UNKNOWN_ACK_EXACT_PAIR_PROVED",
+    "afterRetry": "VERIFIED_PAIR_REUSED"
+  },
+  "observations": {
+    "processCalls": 2,
+    "firstTerminalOutcome": "REUSED",
+    "retryOutcome": "REUSED",
+    "objectCount": 2,
+    "outputBytes": 24151,
+    "manifestObjectKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/subtitle-burn-manifest.json",
+    "fontChecksum": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0
+}

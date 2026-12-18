@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "subtitle-burn-input-reference.v1",
+  "videoMasterPath": "video-master.mp4",
+  "videoMasterSha256": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+  "videoMasterBytes": 11582,
+  "videoMasterManifestPath": "video-master.manifest.json",
+  "videoMasterIdentity": "video-master.v1:a5bce11a3b967a0fb29008ab0fa32a2df0eb932753967784aa6f64e92f8037dd",
+  "videoMasterManifestContentHash": "74f73fea9d024aa75f716f1d26dd17303594f5fc8b1d85dc3d068019fe19ae4b",
+  "videoMasterAudioStreamCount": 0,
+  "renderPlanFreezeIdentity": "1ed4788065b85a4e57c6138cf35ab5026b2720d6636faa9f034a23673b7e5f0f",
+  "renderPlanFreezeHash": "83e2110418e509064b8ff4bf55a615c5afb2d448730696515bb402af67cd2219",
+  "validationReportHash": "102283486cd032d43732dd8fa52493694512c6af505f741e11c75bda6de30d46",
+  "scriptVersionId": "s9-005-script",
+  "scriptVersionHash": "6a31e59b51db9e94f35faa30d956adfb11e0dca83a5cc09679b525a7ea4800bc",
+  "scriptEstimatedDurationMs": 4000,
+  "narrativeTimingId": "s9-005-timing",
+  "narrativeTimingHash": "07bdf96e86d061784eada9c4e01d07e5566c7348a975f4dfdf38bf9fb3dc0b4c",
+  "narrativeTimingAudioDurationMs": 3000,
+  "templateVersionId": "s9-005-template",
+  "templateVersion": "1.0.0",
+  "templateVersionHash": "1642b1b30d6025e633fb205457dafd353b111d71fbaae66933bc90d2beb3e47a",
+  "templateBindings": [
+    {
+      "zone": "INTRO",
+      "layoutId": "layout-intro",
+      "typographyId": "type-intro"
+    },
+    {
+      "zone": "BODY",
+      "layoutId": "layout-body",
+      "typographyId": "type-body"
+    },
+    {
+      "zone": "OUTRO",
+      "layoutId": "layout-outro",
+      "typographyId": "type-outro"
+    }
+  ]
+}

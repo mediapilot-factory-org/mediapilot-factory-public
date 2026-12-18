@@ -1,0 +1,95 @@
+{
+  "id": "s9-007-script",
+  "storyId": "s9-007-story",
+  "versionNumber": 1,
+  "formatKey": "s9-007-evidence",
+  "promptVersionId": "s9-007-prompt-v1",
+  "providerRunId": null,
+  "language": "fr",
+  "storyVersion": 1,
+  "factsVersion": 1,
+  "outputSchemaId": "script-output-v1",
+  "inputHash": "59168ec52bf859b2d4a07ecc34014d3b9c20d9b9a21ba91244c85cda9c65fc7b",
+  "outputHash": "535ae93c1d1a2125d454090cdd0192044e48fb6a80c08a179c2775d7e08eca7d",
+  "structuredOutput": {
+    "titleCandidate": "Preuve S9-007 cohérente",
+    "hook": "Preuve cohérente validée.",
+    "sections": [
+      {
+        "heading": "Graphe déterministe",
+        "narration": "Autorités liées vérifiées.",
+        "factIds": [
+          "s9-007-fact-1"
+        ],
+        "visualIntent": "Montrer les autorités liées."
+      }
+    ],
+    "conclusion": "Manifeste final vérifié.",
+    "metadata": {
+      "wordCount": 9,
+      "estimatedDurationSeconds": 3
+    },
+    "warnings": []
+  },
+  "titleCandidate": "Preuve S9-007 cohérente",
+  "scriptText": "Preuve cohérente validée.\n\nAutorités liées vérifiées.\n\nManifeste final vérifié.",
+  "wordCount": 9,
+  "estimatedDurationMs": 3000,
+  "factMap": {
+    "version": 1,
+    "units": [
+      {
+        "position": 1,
+        "factIds": []
+      },
+      {
+        "position": 2,
+        "factIds": [
+          "s9-007-fact-1"
+        ]
+      },
+      {
+        "position": 3,
+        "factIds": []
+      }
+    ]
+  },
+  "status": "APPROVED",
+  "approvedBy": "s9-007-reviewer",
+  "approvedAt": "2026-08-09T11:59:00.000Z",
+  "createdAt": "2026-08-09T11:58:00.000Z",
+  "units": [
+    {
+      "id": "s9-007-script-unit-1",
+      "scriptVersionId": "s9-007-script",
+      "position": 1,
+      "unitType": "HOOK",
+      "text": "Preuve cohérente validée.",
+      "visualIntent": "Ouverture éditoriale.",
+      "factIds": [],
+      "estimatedDurationMs": 1000
+    },
+    {
+      "id": "s9-007-script-unit-2",
+      "scriptVersionId": "s9-007-script",
+      "position": 2,
+      "unitType": "FACT",
+      "text": "Autorités liées vérifiées.",
+      "visualIntent": "Montrer les autorités liées.",
+      "factIds": [
+        "s9-007-fact-1"
+      ],
+      "estimatedDurationMs": 1000
+    },
+    {
+      "id": "s9-007-script-unit-3",
+      "scriptVersionId": "s9-007-script",
+      "position": 3,
+      "unitType": "OUTRO",
+      "text": "Manifeste final vérifié.",
+      "visualIntent": "Conclusion éditoriale.",
+      "factIds": [],
+      "estimatedDurationMs": 1000
+    }
+  ]
+}

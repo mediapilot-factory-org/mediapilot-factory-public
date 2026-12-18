@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "audio-ducking-report.v1",
+  "mode": "NOT_APPLICABLE",
+  "policyContentHash": "4d681bd350a268163193e9d07654c9ea9ca2fe9d42e76ec4b99779e7566cb555",
+  "measurementMethod": "PCM_S16LE_BASELINE_DUCKED_SAME_WINDOWS",
+  "beforeNarration": null,
+  "narrationRise": null,
+  "duringNarration": null,
+  "narrationEndMs": null,
+  "afterNarration": null,
+  "preNarrationDeltaDb": null,
+  "attenuationDb": null,
+  "observedAttackMs": null,
+  "observedReleaseMs": null,
+  "returnDeltaDb": null,
+  "verdict": "NOT_APPLICABLE",
+  "contentHash": "eb3a18c6e93f7801e54f84d25e480f2804760a99621d17d319f7c63fec61ea68"
+}

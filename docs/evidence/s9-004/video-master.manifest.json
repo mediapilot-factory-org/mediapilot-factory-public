@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "video-master-manifest.v1",
+  "masterIdentity": "video-master.v1:fc5bf18f4ad82c8a21240f31dec850e5c3a774cd52089272a5274495bf727fd9",
+  "identityContent": {
+    "schemaVersion": "video-master-identity.v1",
+    "workspaceId": "mix-workspace",
+    "channelProfileId": "mix-channel",
+    "renderPlanId": "mix-plan",
+    "freezeIdentity": "332933cb5faaebc73069dbc0fc1eab17b236653ca776c1b2a0a85b24f9e7182f",
+    "freezeContentHash": "0aa6b5b5fd7f52085249ef6427d9fc0990d5c83d55c89c45df5cc645aaf84230",
+    "validationReportContentHash": "5980a9eb862c6ff46450b16df5ad04e903614171838a1bea647de001fb09ba6c",
+    "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+    "concatPolicyContentHash": "e556b260edca59bca603f97529b2ade9324eb4ffafcae0b85bf9bcb5979f3386",
+    "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+    "segments": [
+      {
+        "sceneId": "mix-scene",
+        "position": 1,
+        "frameCount": 90,
+        "durationMs": 3000,
+        "renderIdentity": "segment-render.v1:28abf83d3dedabf7d74433af6fce75af2590bd01f8c2c989d163ffd4d58f99b2",
+        "manifestContentHash": "0e60d44478104bb0b501c42fd80bb2672dc50cef3557d988e3a8fefe372957fe",
+        "outputSha256": "4ae89955138d41f0483121d6ca23945551b05c1a252185601fc0c2e4e70b3c8c",
+        "outputBytes": 9686
+      }
+    ],
+    "identity": "video-master.v1:fc5bf18f4ad82c8a21240f31dec850e5c3a774cd52089272a5274495bf727fd9"
+  },
+  "outputSha256": "ca254d66233791d10269aebfbbfad8dee5647cdb765963249ed1f8301978c813",
+  "outputBytes": 9805,
+  "media": {
+    "codecName": "h264",
+    "profile": "High",
+    "level": 40,
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000",
+    "frameCount": 90,
+    "durationMs": 3000,
+    "audioStreamCount": 0,
+    "startTimeMs": 0,
+    "timeline": {
+      "schemaVersion": "video-master-timeline-proof.v1",
+      "timeBase": "1/90000",
+      "packetCount": 90,
+      "firstDtsTicks": -6000,
+      "lastDtsTicks": 261000,
+      "packetDtsMonotonic": true,
+      "frameDurationTicks": 3000,
+      "frameCount": 90,
+      "firstFrame": {
+        "index": 0,
+        "timestampTicks": 0,
+        "durationTicks": 3000
+      },
+      "lastFrame": {
+        "index": 89,
+        "timestampTicks": 267000,
+        "durationTicks": 3000
+      },
+      "presentationContinuous": true,
+      "boundaries": []
+    }
+  },
+  "contentHash": "bd320a1abe4a37c31b65b2714d00c96d38c2defe2210daa16dc457ae369e6da3"
+}

@@ -1,0 +1,59 @@
+{
+  "assBytes": 972,
+  "assSha256": "27ad374e976f2482c4a416aed9462399327a3bafb25b50ea61dc5661ddc32232",
+  "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+  "font": {
+    "fallbackUsed": false,
+    "family": "DejaVu Sans",
+    "filePath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "fileSha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "style": "Book"
+  },
+  "identity": {
+    "channelProfileId": "s9-005-channel",
+    "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+    "policyContentHash": "f7027cc2998b54f51fcd8c2e273b60c3a31f7992a42873b8e66e89aa7413e0fd",
+    "renderPlanFreezeHash": "0be6eb55d00414345cf666cac3eb6b70ba537bf2b08b69f65133aa42e23ac0a3",
+    "renderPlanFreezeIdentity": "2b68c83b6e4bb383d2d1c9f002d562aec8a708071e7783f4375781d32864bf63",
+    "renderPlanId": "s9-005-plan",
+    "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+    "schemaVersion": "subtitle-burn-identity.v1",
+    "storyId": "s9-005-story",
+    "subtitleTrackHash": "59c6c6180b003d3af3a28ea24c92ca6047d0ada9af9e66eb87bb6f6256804280",
+    "validationReportHash": "eee6b139ed1190cf4bc7b6a6f4e41142497c71b74091f6303533304022c8e471",
+    "videoMasterBytes": 11582,
+    "videoMasterDurationMs": 3000,
+    "videoMasterIdentity": "video-master.v1:5f3d1ce9c39b0581826d2911b2ef84e8cdd627f92c3f2c6c43df770e957df89e",
+    "videoMasterManifestHash": "af2262edd8d2532590bce000f69f5366794902cbdaabe0ad83ac353e9bd54f5a",
+    "videoMasterSha256": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+    "workspaceId": "s9-005-workspace"
+  },
+  "media": {
+    "audioStreamCount": 0,
+    "codecName": "h264",
+    "durationMs": 3000,
+    "frameRate": "30/1",
+    "height": 1080,
+    "pixelFormat": "yuv420p",
+    "profile": "High",
+    "timeBase": "1/90000",
+    "width": 1920
+  },
+  "outputBytes": 24151,
+  "outputSha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+  "schemaVersion": "subtitle-burn-manifest.v1",
+  "subtitleTrack": {
+    "channelProfileId": "s9-005-channel",
+    "contentHash": "59c6c6180b003d3af3a28ea24c92ca6047d0ada9af9e66eb87bb6f6256804280",
+    "narrativeTimingHash": "07bdf96e86d061784eada9c4e01d07e5566c7348a975f4dfdf38bf9fb3dc0b4c",
+    "narrativeTimingId": "s9-005-timing",
+    "policyContentHash": "f7027cc2998b54f51fcd8c2e273b60c3a31f7992a42873b8e66e89aa7413e0fd",
+    "scriptVersionHash": "6a31e59b51db9e94f35faa30d956adfb11e0dca83a5cc09679b525a7ea4800bc",
+    "scriptVersionId": "s9-005-script",
+    "storyId": "s9-005-story",
+    "templateVersion": "1.0.0",
+    "templateVersionHash": "f7d0d1d7f22c6b5a144e9f2719711b81b5658cf63193f6b3816373b447153c1e",
+    "templateVersionId": "s9-005-template",
+    "workspaceId": "s9-005-workspace"
+  }
+}

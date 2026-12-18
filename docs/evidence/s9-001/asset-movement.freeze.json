@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "render-plan-freeze.v1",
+  "workspaceId": "s9-001-movement-workspace",
+  "channelProfileId": "s9-001-movement-channel",
+  "storyId": "s9-001-movement-story",
+  "renderPlanId": "s9-001-movement-plan",
+  "productionRunId": "s9-001-movement-run",
+  "renderPlanVersionNumber": 1,
+  "sourceRenderPlanContentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+  "frozenRenderPlanContentHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+  "varietyReportContentHash": "e0154389c7317b9722ecca0e6a27b79949fa66d9958ef5c5790a9199e5dadb8a",
+  "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+  "frozenAt": "2026-08-05T10:00:02.000Z",
+  "sourceRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "s9-001-movement-plan",
+    "workspaceId": "s9-001-movement-workspace",
+    "channelProfileId": "s9-001-movement-channel",
+    "productionRunId": "s9-001-movement-run",
+    "versionNumber": 1,
+    "scriptVersionId": "s9-001-movement-script",
+    "scriptContentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "audioMaster": {
+      "generationId": "s9-001-movement-audio",
+      "artifactId": "s9-001-movement-audio-artifact",
+      "artifactSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "durationMs": 2000
+    },
+    "narrativeTiming": {
+      "timingId": "s9-001-movement-timing",
+      "timingHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "scriptVersionId": "s9-001-movement-script",
+      "generationId": "s9-001-movement-audio",
+      "artifactId": "s9-001-movement-audio-artifact",
+      "durationMs": 2000,
+      "units": [
+        {
+          "scriptUnitId": "s9-001-movement-unit-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        },
+        {
+          "scriptUnitId": "s9-001-movement-unit-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "s9-001-movement-template",
+      "templateVersion": "1.0.0",
+      "contentHash": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "s9-001-movement-scene-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-001-movement-unit-1"
+        ],
+        "layoutId": null,
+        "assets": []
+      },
+      {
+        "sceneId": "s9-001-movement-scene-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-001-movement-unit-2"
+        ],
+        "layoutId": null,
+        "assets": [
+          {
+            "usageSlot": "primary",
+            "assetVersionId": "s9-001-movement-asset-v1",
+            "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+            "rightsDecisionId": "s9-001-movement-decision",
+            "rightsDecisionHash": "8fb03e72f4d16bd7c86995905234f63f2a090a8c3056fb3d7a7588f8de7e38b6"
+          }
+        ]
+      }
+    ],
+    "status": "VALIDATED",
+    "contentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+    "createdAt": "2026-08-05T10:00:00.000Z",
+    "validatedAt": "2026-08-05T10:00:01.000Z",
+    "frozenAt": null,
+    "supersededAt": null
+  },
+  "frozenRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "s9-001-movement-plan",
+    "workspaceId": "s9-001-movement-workspace",
+    "channelProfileId": "s9-001-movement-channel",
+    "productionRunId": "s9-001-movement-run",
+    "versionNumber": 1,
+    "scriptVersionId": "s9-001-movement-script",
+    "scriptContentHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "audioMaster": {
+      "generationId": "s9-001-movement-audio",
+      "artifactId": "s9-001-movement-audio-artifact",
+      "artifactSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "durationMs": 2000
+    },
+    "narrativeTiming": {
+      "timingId": "s9-001-movement-timing",
+      "timingHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "scriptVersionId": "s9-001-movement-script",
+      "generationId": "s9-001-movement-audio",
+      "artifactId": "s9-001-movement-audio-artifact",
+      "durationMs": 2000,
+      "units": [
+        {
+          "scriptUnitId": "s9-001-movement-unit-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        },
+        {
+          "scriptUnitId": "s9-001-movement-unit-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "s9-001-movement-template",
+      "templateVersion": "1.0.0",
+      "contentHash": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "s9-001-movement-scene-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-001-movement-unit-1"
+        ],
+        "layoutId": null,
+        "assets": []
+      },
+      {
+        "sceneId": "s9-001-movement-scene-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-001-movement-unit-2"
+        ],
+        "layoutId": null,
+        "assets": [
+          {
+            "usageSlot": "primary",
+            "assetVersionId": "s9-001-movement-asset-v1",
+            "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+            "rightsDecisionId": "s9-001-movement-decision",
+            "rightsDecisionHash": "8fb03e72f4d16bd7c86995905234f63f2a090a8c3056fb3d7a7588f8de7e38b6"
+          }
+        ]
+      }
+    ],
+    "status": "FROZEN",
+    "contentHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+    "createdAt": "2026-08-05T10:00:00.000Z",
+    "validatedAt": "2026-08-05T10:00:01.000Z",
+    "frozenAt": "2026-08-05T10:00:02.000Z",
+    "supersededAt": null
+  },
+  "varietyReport": {
+    "schemaVersion": "variety-report.v1",
+    "policy": {
+      "policySchemaVersion": "variety-policy.v1",
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "renderPlan": {
+      "renderPlanId": "s9-001-movement-plan",
+      "contentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+      "workspaceId": "s9-001-movement-workspace",
+      "channelProfileId": "s9-001-movement-channel",
+      "productionRunId": "s9-001-movement-run"
+    },
+    "historicalCorpus": [],
+    "applicability": "APPLICABLE",
+    "decision": "PASS",
+    "evaluatedScenes": [
+      {
+        "sceneId": "s9-001-movement-scene-1",
+        "scenePosition": 1,
+        "outcome": "TEMPLATE_ONLY",
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null
+      },
+      {
+        "sceneId": "s9-001-movement-scene-2",
+        "scenePosition": 2,
+        "outcome": "ASSET",
+        "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+        "visualFamilySha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+        "derivativeParent": null
+      }
+    ],
+    "findings": [
+      {
+        "severity": "NOT_APPLICABLE",
+        "reasonCode": "TEMPLATE_ONLY_NOT_APPLICABLE",
+        "sceneId": "s9-001-movement-scene-1",
+        "scenePosition": 1,
+        "relatedSceneId": null,
+        "relatedScenePosition": null,
+        "distanceScenes": null,
+        "occurrenceCount": null,
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null,
+        "historicalRenderPlanIds": []
+      }
+    ],
+    "contentHash": "e0154389c7317b9722ecca0e6a27b79949fa66d9958ef5c5790a9199e5dadb8a"
+  },
+  "sceneSelections": [
+    {
+      "sceneId": "s9-001-movement-scene-1",
+      "outcome": "TEMPLATE_ONLY",
+      "reasonCode": "NO_ELIGIBLE_ASSET",
+      "asset": null
+    },
+    {
+      "sceneId": "s9-001-movement-scene-2",
+      "outcome": "ASSET",
+      "reasonCode": null,
+      "asset": {
+        "assetId": "s9-001-movement-asset",
+        "assetVersionId": "s9-001-movement-asset-v1",
+        "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+        "rightsDecisionId": "s9-001-movement-decision",
+        "rightsDecisionHash": "8fb03e72f4d16bd7c86995905234f63f2a090a8c3056fb3d7a7588f8de7e38b6",
+        "derivativeParent": null
+      }
+    }
+  ],
+  "historicalCorpus": [],
+  "assets": [
+    {
+      "sceneId": "s9-001-movement-scene-2",
+      "usageSlot": "primary",
+      "assetId": "s9-001-movement-asset",
+      "assetVersionId": "s9-001-movement-asset-v1",
+      "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "s9-001-movement-decision",
+        "assetId": "s9-001-movement-asset",
+        "assetVersionId": "s9-001-movement-asset-v1",
+        "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+        "workspaceId": "s9-001-movement-workspace",
+        "channelProfileId": "s9-001-movement-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "s9-001-movement-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "b643e41fc496e2605157eb936e1057219eb7911218b425cea35ec84456de6354",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "NOT_APPLICABLE",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "s9-001-movement-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "1a18a58e5eda4c0fd7462840340e0c3a78a6206b0dcd114e4f33b34095d4d72e",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "s9-001-movement-license"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "s9-001-movement-license",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-05T10:00:00.000Z",
+            "validFrom": "2026-08-05T10:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "s9-001-movement-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-05T10:00:01.000Z",
+        "validFrom": "2026-08-05T10:00:01.000Z",
+        "validUntil": null,
+        "decisionHash": "8fb03e72f4d16bd7c86995905234f63f2a090a8c3056fb3d7a7588f8de7e38b6"
+      },
+      "derivative": null
+    }
+  ],
+  "expectedUsageLedgerEntries": [
+    {
+      "schemaVersion": "asset-usage-ledger-entry.v1",
+      "workspaceId": "s9-001-movement-workspace",
+      "usageIdentity": "c29b3eea752c7e62f18a226e7a7b27164a544de08e548820d7fe855cd8852a5a",
+      "channelProfileId": "s9-001-movement-channel",
+      "usageKind": "RENDER_PLAN",
+      "assetId": "s9-001-movement-asset",
+      "assetVersionId": "s9-001-movement-asset-v1",
+      "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+      "derivative": null,
+      "context": {
+        "storyId": "s9-001-movement-story",
+        "sceneId": "s9-001-movement-scene-2",
+        "usageSlot": "primary",
+        "renderPlanId": "s9-001-movement-plan",
+        "renderPlanVersion": "1",
+        "renderPlanHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+        "productionRunId": "s9-001-movement-run",
+        "publicationId": null,
+        "publicationVersion": null,
+        "publicationHash": null
+      },
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "s9-001-movement-decision",
+        "assetId": "s9-001-movement-asset",
+        "assetVersionId": "s9-001-movement-asset-v1",
+        "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+        "workspaceId": "s9-001-movement-workspace",
+        "channelProfileId": "s9-001-movement-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "s9-001-movement-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "b643e41fc496e2605157eb936e1057219eb7911218b425cea35ec84456de6354",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "NOT_APPLICABLE",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "s9-001-movement-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "1a18a58e5eda4c0fd7462840340e0c3a78a6206b0dcd114e4f33b34095d4d72e",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "s9-001-movement-license"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "s9-001-movement-license",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "9999999999999999999999999999999999999999999999999999999999999999",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-05T10:00:00.000Z",
+            "validFrom": "2026-08-05T10:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "s9-001-movement-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-05T10:00:01.000Z",
+        "validFrom": "2026-08-05T10:00:01.000Z",
+        "validUntil": null,
+        "decisionHash": "8fb03e72f4d16bd7c86995905234f63f2a090a8c3056fb3d7a7588f8de7e38b6"
+      },
+      "occurredAt": "2026-08-05T10:00:02.000Z",
+      "contentHash": "4a2ec62a325cfc3d94324a10ded7a9cfd1ad58401c11748b6cecc86d6b31398f"
+    }
+  ],
+  "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c"
+}

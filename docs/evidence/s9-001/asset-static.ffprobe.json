@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "segment-ffprobe-evidence.v1",
+  "renderIdentity": "segment-render.v1:01c6955d1348e8fdff60f2533705ea37c73e676ce2dee4cf7108d87fa7be3e91",
+  "media": {
+    "codecName": "h264",
+    "profile": "High",
+    "level": 40,
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000",
+    "frameCount": 30,
+    "durationMs": 1000,
+    "audioStreamCount": 0
+  },
+  "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+}

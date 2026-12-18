@@ -1,0 +1,37 @@
+﻿{
+  "name": "@mediapilot/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MediaPilot Factory domain rules and entities",
+  "type": "module",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "evidence:s9-009": "tsx ../../scripts/run-s9-009-evidence.mts",
+    "evidence:s9-009:generate": "tsx ../../scripts/generate-s9-009-evidence.mts",
+    "evidence:s10-007": "tsx --test tests/s10-007-quality-control-corpus.test.ts",
+    "evidence:s10-007:generate": "tsx ../../scripts/generate-s10-007-evidence.mts",
+    "evidence:s10-008": "tsx --test tests/s10-008-quality-control-override-corpus.test.ts",
+    "evidence:s10-008:generate": "tsx ../../scripts/generate-s10-008-evidence.mts"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3"
+  }
+}

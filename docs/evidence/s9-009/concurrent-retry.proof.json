@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "s9-concurrent-retry-proof.v1",
+  "scenarioId": "S9-009-013",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "3b8b78a9b6f2f7d9400101e7ca70d32914d54b5859f69e38ca0a8dcd7be00d5c",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "subtitle-overlap-lost-ack",
+        "sourceHarness": "packages/application/tests/subtitle-burning.test.ts",
+        "fragmentContentHash": "c88a5bde180052a1898d8844e78d9d526e34bb471e233547846185bfb44350c1"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "SUBTITLE_BURN",
+    "identity": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0",
+    "contentHash": "10b69b898dc89946c50fb78e85ed32105ed1800359ca15bead04f3dd15b5e1b0",
+    "objectStorageKey": "workspaces/v1/caf24ad7d3aef290b9f5b98390eb8d16205b23b98d7439deab4817bcc569aa32/subtitle-burns/v1/dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0/master.mp4",
+    "checksum": "0f2fc2e81fe6e05c33418b2c1aaa2203f84da2c60b2b94456fca5e9406a93505",
+    "idempotencyKey": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0"
+  },
+  "authorityBefore": {
+    "family": "SUBTITLE_BURN",
+    "identity": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0",
+    "contentHash": "10b69b898dc89946c50fb78e85ed32105ed1800359ca15bead04f3dd15b5e1b0",
+    "objectStorageKey": "workspaces/v1/caf24ad7d3aef290b9f5b98390eb8d16205b23b98d7439deab4817bcc569aa32/subtitle-burns/v1/dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0/master.mp4",
+    "checksum": "0f2fc2e81fe6e05c33418b2c1aaa2203f84da2c60b2b94456fca5e9406a93505",
+    "idempotencyKey": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0"
+  },
+  "authorityAfter": {
+    "family": "SUBTITLE_BURN",
+    "identity": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0",
+    "contentHash": "10b69b898dc89946c50fb78e85ed32105ed1800359ca15bead04f3dd15b5e1b0",
+    "objectStorageKey": "workspaces/v1/caf24ad7d3aef290b9f5b98390eb8d16205b23b98d7439deab4817bcc569aa32/subtitle-burns/v1/dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0/master.mp4",
+    "checksum": "0f2fc2e81fe6e05c33418b2c1aaa2203f84da2c60b2b94456fca5e9406a93505",
+    "idempotencyKey": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0"
+  },
+  "fault": {
+    "type": "CONCURRENT_RETRIES_WITH_LOST_ACK",
+    "observed": "TWO_INDEPENDENT_RENDERERS_OVERLAPPED_ONE_ACK_UNKNOWN"
+  },
+  "processOrStorageResult": {
+    "kind": "STORAGE",
+    "observed": "AT_MOST_ONE_EXPLICIT_CREATED_ALL_OTHERS_REUSED",
+    "classification": "NONE"
+  },
+  "reconciliationOperations": [
+    "HEAD_AFTER_UNKNOWN_ACK",
+    "GET_EXACT_PAIR"
+  ],
+  "counters": {
+    "putAttempts": 4,
+    "committedWrites": 2,
+    "reuseOrReconciliationCount": 3,
+    "overwriteCount": 0,
+    "durableCardinality": 1
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "ONE_ACK_UNKNOWN",
+    "afterReconciliation": "EXACT_PAIR_PROVED",
+    "afterRetry": "BOTH_TERMINAL_WITHOUT_DUPLICATE"
+  },
+  "observations": {
+    "attemptsActuallyOverlapped": true,
+    "producerOutcomes": [
+      "CREATED",
+      "REUSED"
+    ],
+    "createdClaims": 1,
+    "rendererCalls": 2,
+    "durableObjectCount": 2
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0,
+  "attemptsActuallyOverlapped": true,
+  "producerOutcomes": [
+    "CREATED",
+    "REUSED"
+  ],
+  "durableKeys": 1
+}

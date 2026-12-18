@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "s10-007-quality-control-corpus.v1",
+  "productionRun": {
+    "productionRunId": "production-run-s10-007",
+    "workspaceId": "workspace-thumbnail",
+    "channelProfileId": "channel-thumbnail",
+    "storyId": "story-runtime-001",
+    "formatType": "YOUTUBE_LONG",
+    "strategyVersionId": "strategy-version-s10-007",
+    "templateVersionId": "template-version-s10-007"
+  },
+  "aggregation": {
+    "ruleVersion": "1.0.0",
+    "precedence": [
+      "FAIL",
+      "WARNING",
+      "PASS"
+    ],
+    "missingOrInvalidRequiredGate": "FAIL"
+  },
+  "cases": [
+    {
+      "id": "PASS",
+      "expectedVerdict": "PASS",
+      "expectedFindingCodes": [],
+      "reportId": "quality-control-report.v1:55192f0446caf2cea591440811c7b9e16ea3126a96103883dbc49f178c849883",
+      "reportHash": "55192f0446caf2cea591440811c7b9e16ea3126a96103883dbc49f178c849883",
+      "reportFile": "qc-report-pass.v1.json"
+    },
+    {
+      "id": "FAIL_RIGHTS",
+      "expectedVerdict": "FAIL",
+      "expectedFindingCodes": [
+        "RIGHTS_NOT_PROVEN_ALLOWED"
+      ],
+      "reportId": "quality-control-report.v1:2771dc3938bde790a1d679084e0cea7a4caa7abc7ff7a73bed5f7366d3034f65",
+      "reportHash": "2771dc3938bde790a1d679084e0cea7a4caa7abc7ff7a73bed5f7366d3034f65",
+      "reportFile": null
+    },
+    {
+      "id": "FAIL_EDITORIAL",
+      "expectedVerdict": "FAIL",
+      "expectedFindingCodes": [
+        "EDITORIAL_INSUFFICIENT_VERIFIED_SOURCES"
+      ],
+      "reportId": "quality-control-report.v1:31696b9fd4e303b0d04c74f9e783fe45dd529fc25271e0b1926eb857657d66a1",
+      "reportHash": "31696b9fd4e303b0d04c74f9e783fe45dd529fc25271e0b1926eb857657d66a1",
+      "reportFile": null
+    },
+    {
+      "id": "FAIL_TECHNICAL",
+      "expectedVerdict": "FAIL",
+      "expectedFindingCodes": [
+        "TECHNICAL_AUDIO_SILENT"
+      ],
+      "reportId": "quality-control-report.v1:8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+      "reportHash": "8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+      "reportFile": "qc-report-fail.v1.json"
+    },
+    {
+      "id": "FAIL_THUMBNAIL",
+      "expectedVerdict": "FAIL",
+      "expectedFindingCodes": [
+        "QC_THUMBNAIL_RESULT_INVALID"
+      ],
+      "reportId": "quality-control-report.v1:0a2b34287e3fa2e53badf3f63abaf8f1b2502e52b3e2aaf1dd29c5c3ff40fef0",
+      "reportHash": "0a2b34287e3fa2e53badf3f63abaf8f1b2502e52b3e2aaf1dd29c5c3ff40fef0",
+      "reportFile": null
+    },
+    {
+      "id": "MISSING_REQUIRED",
+      "expectedVerdict": "FAIL",
+      "expectedFindingCodes": [
+        "QC_REQUIRED_TECHNICAL_RESULT_MISSING"
+      ],
+      "reportId": "quality-control-report.v1:557c917e3e3645f009fe7dc5ed2a54dbbe84c4abea0255b0ee2ca0b4e59e05c9",
+      "reportHash": "557c917e3e3645f009fe7dc5ed2a54dbbe84c4abea0255b0ee2ca0b4e59e05c9",
+      "reportFile": null
+    },
+    {
+      "id": "WARNING_EDITORIAL",
+      "expectedVerdict": "WARNING",
+      "expectedFindingCodes": [
+        "EDITORIAL_REVIEW_SCORE_RANGE"
+      ],
+      "reportId": "quality-control-report.v1:f6697b7c6bdba587561ecff3c02a8afe4e4a678a8ff9defab03f336d23923d5a",
+      "reportHash": "f6697b7c6bdba587561ecff3c02a8afe4e4a678a8ff9defab03f336d23923d5a",
+      "reportFile": "qc-report-warning.v1.json"
+    }
+  ],
+  "productionRunBinding": {
+    "sourceProductionRunId": "production-run-s10-007",
+    "differentProductionRunId": "production-run-s10-007-other",
+    "expected": "REJECT"
+  },
+  "retainedPolicies": {
+    "rights": {
+      "policyId": "mediapilot.rights-automation-eligibility",
+      "policyVersion": "1.0.0",
+      "policyHash": "e40efb912443b0be971623fe1a6148f3a6bde939ef15fc937589ce500614020d",
+      "sourceReportHash": "c46da41bdfc462211a2ae23ff2aecb1c0313a3c869d7e50b4b61fc7737cb605f"
+    },
+    "editorial": {
+      "policyId": "mediapilot.editorial-quality-gate",
+      "policyVersion": "1.0.0",
+      "policyHash": "e353ec07c9ac5ea40da1d298889bda2dc30dcd6e6905a7d372aab0661bcaf579",
+      "sourceReportHash": "1b683b1322bf024d2b4a699d490278dc4ace39400828116914900892c66475c3"
+    },
+    "technical": {
+      "policyId": "mediapilot.technical-master-gates",
+      "policyVersion": "1.0.0",
+      "policyHash": "23f37aed5b2f01f9f97d79c7cd5bfa597649faaae5fc8af250987867101ed280",
+      "sourceReportHash": "eb996234425797b474d1b82c5b2b837e7cb2f2732f3e2bd865230cd9b6e26ce6"
+    },
+    "thumbnail": {
+      "policyId": "mediapilot.thumbnail-selection",
+      "policyVersion": "1.0.0",
+      "policyHash": "82eb0da8b2f408ad8e5bbd0b08f095d38129724f0c80a39393cc3f7f6fb2c638",
+      "sourceReportHash": "3d4c0930d8962201a067a6cedcc65edbb84def66f40d85508cef72fd26cc7de2"
+    }
+  }
+}

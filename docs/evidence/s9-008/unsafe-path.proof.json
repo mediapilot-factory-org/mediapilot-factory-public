@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "render-scratch-unsafe-path-proof.v1",
+  "suppliedPath": "../workspace-s9-008/run-terminal/attempt.tmp",
+  "result": {
+    "status": "UNSAFE",
+    "detail": "Scratch path contains traversal or an empty component."
+  }
+}

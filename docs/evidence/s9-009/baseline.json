@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "s9-baseline.v2",
+  "gitCommit": "e14673d496a0567901b6c119cdc8ec1c411c5c4c",
+  "branch": "codex/s9-009-crash-retry",
+  "renderConcurrency": 1,
+  "evidenceArchitecture": "MATRIX_RAW_RESULT_PROOF_AGGREGATE",
+  "sourceCorporaReadOnly": [
+    "docs/evidence/s9-007",
+    "docs/evidence/s9-008"
+  ]
+}

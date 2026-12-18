@@ -1,0 +1,2891 @@
+{
+  "schemaVersion": "art-deco-storyboard.revision.v1",
+  "status": "SYNTHETIC_QUALIFICATION_FIXTURE",
+  "scriptOutputHash": "bf71c152c0c3d280c8ca8a4757ecdb823b4696d68e491623a1b7331493b54067",
+  "timing": {
+    "totalMs": 371686
+  },
+  "assets": [
+    {
+      "id": "fixture-image-01",
+      "workIdentity": "fixture-image-01",
+      "title": "Synthetic illustration fixture-image-01",
+      "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-01.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-02",
+      "workIdentity": "fixture-image-02",
+      "title": "Synthetic illustration fixture-image-02",
+      "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-02.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-03",
+      "workIdentity": "fixture-image-03",
+      "title": "Synthetic illustration fixture-image-03",
+      "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-03.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-04",
+      "workIdentity": "fixture-image-04",
+      "title": "Synthetic illustration fixture-image-04",
+      "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-04.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-05",
+      "workIdentity": "fixture-image-05",
+      "title": "Synthetic illustration fixture-image-05",
+      "imageSHA256": "3068764e3b66cecd31403824f2da016e26c1e11d5977b5c667f2e8dd6371ce85",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-05.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-06",
+      "workIdentity": "fixture-image-06",
+      "title": "Synthetic illustration fixture-image-06",
+      "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-06.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-07",
+      "workIdentity": "fixture-image-07",
+      "title": "Synthetic illustration fixture-image-07",
+      "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-07.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-08",
+      "workIdentity": "fixture-image-08",
+      "title": "Synthetic illustration fixture-image-08",
+      "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-08.png",
+      "sourcePage": "https://example.invalid/fixture"
+    },
+    {
+      "id": "fixture-image-09",
+      "workIdentity": "fixture-image-09",
+      "title": "Synthetic illustration fixture-image-09",
+      "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+      "sourceImageURL": "https://example.invalid/fixture/fixture-image-09.png",
+      "sourcePage": "https://example.invalid/fixture"
+    }
+  ],
+  "units": [
+    {
+      "unit": "hook",
+      "startMs": 0,
+      "endMs": 4997,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 1 illustrates a synthetic media qualification scenario Fixture narrative unit 1 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 0,
+          "endMs": 2499,
+          "durationMs": 2499,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 2499,
+          "endMs": 4997,
+          "durationMs": 2498,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "01",
+      "startMs": 4997,
+      "endMs": 10347,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 2 illustrates a synthetic media qualification scenario Fixture narrative unit 2 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 4997,
+          "endMs": 7672,
+          "durationMs": 2675,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 7672,
+          "endMs": 10347,
+          "durationMs": 2675,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "02",
+      "startMs": 10347,
+      "endMs": 16020,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 3 illustrates a synthetic media qualification scenario Fixture narrative unit 3 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 10347,
+          "endMs": 13184,
+          "durationMs": 2837,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 13184,
+          "endMs": 16020,
+          "durationMs": 2836,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.15,
+            0.7,
+            0.7
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "03",
+      "startMs": 16020,
+      "endMs": 21361,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 4 illustrates a synthetic media qualification scenario Fixture narrative unit 4 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 16020,
+          "endMs": 18691,
+          "durationMs": 2671,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 18691,
+          "endMs": 21361,
+          "durationMs": 2670,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "04",
+      "startMs": 21361,
+      "endMs": 27879,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 5 illustrates a synthetic media qualification scenario Fixture narrative unit 5 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 21361,
+          "endMs": 27879,
+          "durationMs": 6518,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-05",
+          "imageSHA256": "3068764e3b66cecd31403824f2da016e26c1e11d5977b5c667f2e8dd6371ce85",
+          "caption": "Synthetic illustration fixture-image-05",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "05",
+      "startMs": 27879,
+      "endMs": 32874,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 6 illustrates a synthetic media qualification scenario Fixture narrative unit 6 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 27879,
+          "endMs": 32874,
+          "durationMs": 4995,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-05",
+          "imageSHA256": "3068764e3b66cecd31403824f2da016e26c1e11d5977b5c667f2e8dd6371ce85",
+          "caption": "Synthetic illustration fixture-image-05",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "06",
+      "startMs": 32874,
+      "endMs": 37708,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 7 illustrates a synthetic media qualification scenario Fixture narrative unit 7",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 32874,
+          "endMs": 37708,
+          "durationMs": 4834,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "07",
+      "startMs": 37708,
+      "endMs": 42765,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 8 illustrates a synthetic media qualification scenario Fixture narrative unit 8 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 37708,
+          "endMs": 40237,
+          "durationMs": 2529,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 40237,
+          "endMs": 42765,
+          "durationMs": 2528,
+          "cropNormalizedXYWH": [
+            0.03,
+            0.09,
+            0.94,
+            0.75
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "08",
+      "startMs": 42765,
+      "endMs": 47844,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 9 illustrates a synthetic media qualification scenario Fixture narrative unit 9 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 42765,
+          "endMs": 45305,
+          "durationMs": 2540,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 45305,
+          "endMs": 47844,
+          "durationMs": 2539,
+          "cropNormalizedXYWH": [
+            0.03,
+            0.09,
+            0.94,
+            0.75
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "09",
+      "startMs": 47844,
+      "endMs": 52735,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 10 illustrates a synthetic media qualification scenario Fixture narrative unit 10 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 47844,
+          "endMs": 50290,
+          "durationMs": 2446,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 50290,
+          "endMs": 52735,
+          "durationMs": 2445,
+          "cropNormalizedXYWH": [
+            0.03,
+            0.09,
+            0.94,
+            0.75
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "10",
+      "startMs": 52735,
+      "endMs": 58683,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 11 illustrates a synthetic media qualification scenario Fixture narrative unit 11 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 52735,
+          "endMs": 55709,
+          "durationMs": 2974,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 55709,
+          "endMs": 58683,
+          "durationMs": 2974,
+          "cropNormalizedXYWH": [
+            0.07,
+            0.1,
+            0.86,
+            0.72
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "11",
+      "startMs": 58683,
+      "endMs": 63997,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 12 illustrates a synthetic media qualification scenario Fixture narrative unit 12 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 58683,
+          "endMs": 61340,
+          "durationMs": 2657,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 61340,
+          "endMs": 63997,
+          "durationMs": 2657,
+          "cropNormalizedXYWH": [
+            0.07,
+            0.1,
+            0.86,
+            0.72
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "12",
+      "startMs": 63997,
+      "endMs": 69349,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 13 illustrates a synthetic media qualification scenario Fixture narrative unit 13 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 63997,
+          "endMs": 66673,
+          "durationMs": 2676,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 66673,
+          "endMs": 69349,
+          "durationMs": 2676,
+          "cropNormalizedXYWH": [
+            0.07,
+            0.1,
+            0.86,
+            0.72
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "13",
+      "startMs": 69349,
+      "endMs": 74123,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 14 illustrates a synthetic media qualification scenario Fixture narrative unit 14 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 69349,
+          "endMs": 71736,
+          "durationMs": 2387,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 71736,
+          "endMs": 74123,
+          "durationMs": 2387,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "14",
+      "startMs": 74123,
+      "endMs": 79294,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 15 illustrates a synthetic media qualification scenario Fixture narrative unit 15 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 74123,
+          "endMs": 76709,
+          "durationMs": 2586,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 76709,
+          "endMs": 79294,
+          "durationMs": 2585,
+          "cropNormalizedXYWH": [
+            0.07,
+            0.1,
+            0.86,
+            0.72
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "15",
+      "startMs": 79294,
+      "endMs": 84549,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 16 illustrates a synthetic media qualification scenario Fixture narrative unit 16 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 79294,
+          "endMs": 81922,
+          "durationMs": 2628,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 81922,
+          "endMs": 84549,
+          "durationMs": 2627,
+          "cropNormalizedXYWH": [
+            0.07,
+            0.1,
+            0.86,
+            0.72
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "16",
+      "startMs": 84549,
+      "endMs": 88971,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 17 illustrates a synthetic media qualification scenario Fixture narrative unit 17 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 84549,
+          "endMs": 86760,
+          "durationMs": 2211,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 86760,
+          "endMs": 88971,
+          "durationMs": 2211,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "17",
+      "startMs": 88971,
+      "endMs": 95034,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 18 illustrates a synthetic media qualification scenario Fixture narrative unit 18 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 88971,
+          "endMs": 92003,
+          "durationMs": 3032,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 92003,
+          "endMs": 95034,
+          "durationMs": 3031,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.15,
+            0.7,
+            0.7
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "18",
+      "startMs": 95034,
+      "endMs": 100592,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 19 illustrates a synthetic media qualification scenario Fixture narrative unit 19 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 95034,
+          "endMs": 97813,
+          "durationMs": 2779,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 97813,
+          "endMs": 100592,
+          "durationMs": 2779,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "19",
+      "startMs": 100592,
+      "endMs": 106278,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 20 illustrates a synthetic media qualification scenario Fixture narrative unit 20 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 100592,
+          "endMs": 103435,
+          "durationMs": 2843,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 103435,
+          "endMs": 106278,
+          "durationMs": 2843,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.15,
+            0.7,
+            0.7
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "21",
+      "startMs": 106278,
+      "endMs": 111789,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 22 illustrates a synthetic media qualification scenario Fixture narrative unit 22 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 106278,
+          "endMs": 109034,
+          "durationMs": 2756,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 109034,
+          "endMs": 111789,
+          "durationMs": 2755,
+          "cropNormalizedXYWH": [
+            0.1,
+            0.15,
+            0.8,
+            0.65
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "22",
+      "startMs": 111789,
+      "endMs": 117135,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 23 illustrates a synthetic media qualification scenario Fixture narrative unit 23 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 111789,
+          "endMs": 114462,
+          "durationMs": 2673,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 114462,
+          "endMs": 117135,
+          "durationMs": 2673,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "23",
+      "startMs": 117135,
+      "endMs": 122403,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 24 illustrates a synthetic media qualification scenario Fixture narrative unit 24 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 117135,
+          "endMs": 119769,
+          "durationMs": 2634,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 119769,
+          "endMs": 122403,
+          "durationMs": 2634,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.15,
+            0.7,
+            0.7
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "24",
+      "startMs": 122403,
+      "endMs": 128259,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 25 illustrates a synthetic media qualification scenario Fixture narrative unit 25 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 122403,
+          "endMs": 125331,
+          "durationMs": 2928,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 125331,
+          "endMs": 128259,
+          "durationMs": 2928,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.18,
+            0.7,
+            0.66
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "25",
+      "startMs": 128259,
+      "endMs": 134083,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 26 illustrates a synthetic media qualification scenario Fixture narrative unit 26 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 128259,
+          "endMs": 131171,
+          "durationMs": 2912,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 131171,
+          "endMs": 134083,
+          "durationMs": 2912,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.18,
+            0.7,
+            0.66
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "26",
+      "startMs": 134083,
+      "endMs": 138631,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 27 illustrates a synthetic media qualification scenario Fixture narrative unit 27",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 134083,
+          "endMs": 138631,
+          "durationMs": 4548,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "27",
+      "startMs": 138631,
+      "endMs": 143687,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 28 illustrates a synthetic media qualification scenario Fixture narrative unit 28 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 138631,
+          "endMs": 141159,
+          "durationMs": 2528,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 141159,
+          "endMs": 143687,
+          "durationMs": 2528,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.18,
+            0.7,
+            0.66
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "28",
+      "startMs": 143687,
+      "endMs": 148331,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 29 illustrates a synthetic media qualification scenario Fixture narrative unit 29 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 143687,
+          "endMs": 146009,
+          "durationMs": 2322,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 146009,
+          "endMs": 148331,
+          "durationMs": 2322,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.18,
+            0.7,
+            0.66
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "29",
+      "startMs": 148331,
+      "endMs": 152741,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 30 illustrates a synthetic media qualification scenario Fixture narrative unit 30 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 148331,
+          "endMs": 150536,
+          "durationMs": 2205,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 150536,
+          "endMs": 152741,
+          "durationMs": 2205,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "30",
+      "startMs": 152741,
+      "endMs": 157483,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 31 illustrates a synthetic media qualification scenario Fixture narrative unit",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 152741,
+          "endMs": 157483,
+          "durationMs": 4742,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "31",
+      "startMs": 157483,
+      "endMs": 163529,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 32 illustrates a synthetic media qualification scenario Fixture narrative unit 32 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 157483,
+          "endMs": 160506,
+          "durationMs": 3023,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 160506,
+          "endMs": 163529,
+          "durationMs": 3023,
+          "cropNormalizedXYWH": [
+            0.14,
+            0.18,
+            0.72,
+            0.54
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "32",
+      "startMs": 163529,
+      "endMs": 168654,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 33 illustrates a synthetic media qualification scenario Fixture narrative unit 33 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 163529,
+          "endMs": 166092,
+          "durationMs": 2563,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 166092,
+          "endMs": 168654,
+          "durationMs": 2562,
+          "cropNormalizedXYWH": [
+            0.14,
+            0.18,
+            0.72,
+            0.54
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "33",
+      "startMs": 168654,
+      "endMs": 174587,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 34 illustrates a synthetic media qualification scenario Fixture narrative unit 34 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 168654,
+          "endMs": 171621,
+          "durationMs": 2967,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 171621,
+          "endMs": 174587,
+          "durationMs": 2966,
+          "cropNormalizedXYWH": [
+            0.14,
+            0.18,
+            0.72,
+            0.54
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "34",
+      "startMs": 174587,
+      "endMs": 179404,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 35 illustrates a synthetic media qualification scenario Fixture narrative unit 35 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 174587,
+          "endMs": 176996,
+          "durationMs": 2409,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 176996,
+          "endMs": 179404,
+          "durationMs": 2408,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "35",
+      "startMs": 179404,
+      "endMs": 185133,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 36 illustrates a synthetic media qualification scenario Fixture narrative unit 36 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 179404,
+          "endMs": 182269,
+          "durationMs": 2865,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 182269,
+          "endMs": 185133,
+          "durationMs": 2864,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "36",
+      "startMs": 185133,
+      "endMs": 190046,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 37 illustrates a synthetic media qualification scenario Fixture narrative unit 37",
+      "manufactureDisclaimer": "Synthetic qualification disclaimer",
+      "shots": [
+        {
+          "startMs": 185133,
+          "endMs": 190046,
+          "durationMs": 4913,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "37",
+      "startMs": 190046,
+      "endMs": 195111,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 38 illustrates a synthetic media qualification scenario Fixture narrative unit 38",
+      "manufactureDisclaimer": "Synthetic qualification disclaimer",
+      "shots": [
+        {
+          "startMs": 190046,
+          "endMs": 195111,
+          "durationMs": 5065,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "38",
+      "startMs": 195111,
+      "endMs": 200205,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 39 illustrates a synthetic media qualification scenario Fixture narrative unit 39 illustrates a synthetic",
+      "manufactureDisclaimer": "Synthetic qualification disclaimer",
+      "shots": [
+        {
+          "startMs": 195111,
+          "endMs": 197658,
+          "durationMs": 2547,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 197658,
+          "endMs": 200205,
+          "durationMs": 2547,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "39",
+      "startMs": 200205,
+      "endMs": 205716,
+      "layout": "PANELS_SIMULTANEOUS",
+      "narration": "Fixture narrative unit 40 illustrates a synthetic media qualification scenario Fixture narrative unit",
+      "manufactureDisclaimer": "Synthetic qualification disclaimer",
+      "shots": [
+        {
+          "startMs": 200205,
+          "endMs": 205716,
+          "durationMs": 5511,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 200205,
+          "endMs": 205716,
+          "durationMs": 5511,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "40",
+      "startMs": 205716,
+      "endMs": 210911,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 41 illustrates a synthetic media qualification scenario Fixture narrative unit 41 illustrates a",
+      "manufactureDisclaimer": "Synthetic qualification disclaimer",
+      "shots": [
+        {
+          "startMs": 205716,
+          "endMs": 208314,
+          "durationMs": 2598,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 208314,
+          "endMs": 210911,
+          "durationMs": 2597,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "41",
+      "startMs": 210911,
+      "endMs": 214966,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 42 illustrates a synthetic media qualification scenario Fixture narrative unit 42 illustrates a",
+      "manufactureDisclaimer": "Synthetic qualification disclaimer",
+      "shots": [
+        {
+          "startMs": 210911,
+          "endMs": 212939,
+          "durationMs": 2028,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 212939,
+          "endMs": 214966,
+          "durationMs": 2027,
+          "cropNormalizedXYWH": [
+            0.14,
+            0.18,
+            0.72,
+            0.54
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "42",
+      "startMs": 214966,
+      "endMs": 220712,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 43 illustrates a synthetic media qualification scenario Fixture narrative unit 43",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 214966,
+          "endMs": 220712,
+          "durationMs": 5746,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "43",
+      "startMs": 220712,
+      "endMs": 225886,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 44 illustrates a synthetic media qualification scenario Fixture narrative unit 44 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 220712,
+          "endMs": 223299,
+          "durationMs": 2587,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 223299,
+          "endMs": 225886,
+          "durationMs": 2587,
+          "cropNormalizedXYWH": [
+            0.16,
+            0.2,
+            0.68,
+            0.52
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "44",
+      "startMs": 225886,
+      "endMs": 231381,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 45 illustrates a synthetic media qualification scenario Fixture narrative unit 45 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 225886,
+          "endMs": 228634,
+          "durationMs": 2748,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 228634,
+          "endMs": 231381,
+          "durationMs": 2747,
+          "cropNormalizedXYWH": [
+            0.16,
+            0.2,
+            0.68,
+            0.52
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "45",
+      "startMs": 231381,
+      "endMs": 236637,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 46 illustrates a synthetic media qualification scenario Fixture narrative unit 46 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 231381,
+          "endMs": 234009,
+          "durationMs": 2628,
+          "cropNormalizedXYWH": [
+            0.16,
+            0.2,
+            0.68,
+            0.52
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 234009,
+          "endMs": 236637,
+          "durationMs": 2628,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "46",
+      "startMs": 236637,
+      "endMs": 241593,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 47 illustrates a synthetic media qualification scenario Fixture narrative unit 47 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 236637,
+          "endMs": 239115,
+          "durationMs": 2478,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 239115,
+          "endMs": 241593,
+          "durationMs": 2478,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "47",
+      "startMs": 241593,
+      "endMs": 247663,
+      "layout": "PANELS_SIMULTANEOUS",
+      "narration": "Fixture narrative unit 48 illustrates a synthetic media qualification scenario Fixture narrative unit 48",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 241593,
+          "endMs": 247663,
+          "durationMs": 6070,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 241593,
+          "endMs": 247663,
+          "durationMs": 6070,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "48",
+      "startMs": 247663,
+      "endMs": 252511,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 49 illustrates a synthetic media qualification scenario Fixture narrative unit 49",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 247663,
+          "endMs": 252511,
+          "durationMs": 4848,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "49",
+      "startMs": 252511,
+      "endMs": 258434,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 50 illustrates a synthetic media qualification scenario Fixture narrative unit 50 illustrates a synthetic media qualification",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 252511,
+          "endMs": 255472,
+          "durationMs": 2961,
+          "cropNormalizedXYWH": [
+            0.1,
+            0.15,
+            0.8,
+            0.65
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 255472,
+          "endMs": 258434,
+          "durationMs": 2962,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "50",
+      "startMs": 258434,
+      "endMs": 262878,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 51 illustrates a synthetic media qualification scenario Fixture narrative unit 51 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 258434,
+          "endMs": 260656,
+          "durationMs": 2222,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 260656,
+          "endMs": 262878,
+          "durationMs": 2222,
+          "cropNormalizedXYWH": [
+            0.1,
+            0.15,
+            0.8,
+            0.65
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "51",
+      "startMs": 262878,
+      "endMs": 268633,
+      "layout": "PANELS_SIMULTANEOUS",
+      "narration": "Fixture narrative unit 52 illustrates a synthetic media qualification scenario Fixture narrative unit",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 262878,
+          "endMs": 268633,
+          "durationMs": 5755,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 262878,
+          "endMs": 268633,
+          "durationMs": 5755,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "52",
+      "startMs": 268633,
+      "endMs": 274146,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 53 illustrates a synthetic media qualification scenario Fixture narrative unit 53 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 268633,
+          "endMs": 271390,
+          "durationMs": 2757,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 271390,
+          "endMs": 274146,
+          "durationMs": 2756,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "53",
+      "startMs": 274146,
+      "endMs": 278975,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 54 illustrates a synthetic media qualification scenario Fixture narrative unit 54 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 274146,
+          "endMs": 276561,
+          "durationMs": 2415,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 276561,
+          "endMs": 278975,
+          "durationMs": 2414,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "54",
+      "startMs": 278975,
+      "endMs": 283974,
+      "layout": "PANELS_SIMULTANEOUS",
+      "narration": "Fixture narrative unit 55 illustrates a synthetic media qualification scenario Fixture narrative unit 55 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 278975,
+          "endMs": 283974,
+          "durationMs": 4999,
+          "cropNormalizedXYWH": [
+            0.08,
+            0.28,
+            0.84,
+            0.57
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": "Synthetic scale"
+        },
+        {
+          "startMs": 278975,
+          "endMs": 283974,
+          "durationMs": 4999,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": "Synthetic scale"
+        },
+        {
+          "startMs": 278975,
+          "endMs": 283974,
+          "durationMs": 4999,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": "Synthetic scale"
+        }
+      ]
+    },
+    {
+      "unit": "55",
+      "startMs": 283974,
+      "endMs": 289069,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 56 illustrates a synthetic media qualification scenario Fixture narrative unit 56 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 283974,
+          "endMs": 286522,
+          "durationMs": 2548,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 286522,
+          "endMs": 289069,
+          "durationMs": 2547,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "56",
+      "startMs": 289069,
+      "endMs": 295160,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 57 illustrates a synthetic media qualification scenario Fixture narrative unit 57 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 289069,
+          "endMs": 292115,
+          "durationMs": 3046,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 292115,
+          "endMs": 295160,
+          "durationMs": 3045,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "57",
+      "startMs": 295160,
+      "endMs": 300699,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 58 illustrates a synthetic media qualification scenario Fixture narrative unit 58 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 295160,
+          "endMs": 297930,
+          "durationMs": 2770,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 297930,
+          "endMs": 300699,
+          "durationMs": 2769,
+          "cropNormalizedXYWH": [
+            0.16,
+            0.2,
+            0.68,
+            0.52
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "58",
+      "startMs": 300699,
+      "endMs": 306036,
+      "layout": "PANELS_SIMULTANEOUS",
+      "narration": "Fixture narrative unit 59 illustrates a synthetic media qualification scenario Fixture narrative unit 59 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 300699,
+          "endMs": 306036,
+          "durationMs": 5337,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.15,
+            0.7,
+            0.7
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": "Synthetic scale"
+        },
+        {
+          "startMs": 300699,
+          "endMs": 306036,
+          "durationMs": 5337,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": "Synthetic scale"
+        }
+      ]
+    },
+    {
+      "unit": "59",
+      "startMs": 306036,
+      "endMs": 311524,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 60 illustrates a synthetic media qualification scenario Fixture narrative unit 60 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 306036,
+          "endMs": 308780,
+          "durationMs": 2744,
+          "cropNormalizedXYWH": [
+            0.15,
+            0.18,
+            0.7,
+            0.66
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 308780,
+          "endMs": 311524,
+          "durationMs": 2744,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "60",
+      "startMs": 311524,
+      "endMs": 316745,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 61 illustrates a synthetic media qualification scenario Fixture narrative unit 61 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 311524,
+          "endMs": 314135,
+          "durationMs": 2611,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 314135,
+          "endMs": 316745,
+          "durationMs": 2610,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "61",
+      "startMs": 316745,
+      "endMs": 322092,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 62 illustrates a synthetic media qualification scenario Fixture narrative unit 62 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 316745,
+          "endMs": 319419,
+          "durationMs": 2674,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 319419,
+          "endMs": 322092,
+          "durationMs": 2673,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "62",
+      "startMs": 322092,
+      "endMs": 327188,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 63 illustrates a synthetic media qualification scenario Fixture narrative unit 63 illustrates a synthetic media",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 322092,
+          "endMs": 324640,
+          "durationMs": 2548,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 324640,
+          "endMs": 327188,
+          "durationMs": 2548,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "63",
+      "startMs": 327188,
+      "endMs": 332097,
+      "layout": "PANELS_SIMULTANEOUS",
+      "narration": "Fixture narrative unit 64 illustrates a synthetic media qualification scenario Fixture narrative unit 64",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 327188,
+          "endMs": 332097,
+          "durationMs": 4909,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 327188,
+          "endMs": 332097,
+          "durationMs": 4909,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-03",
+          "imageSHA256": "817e5373f943e240ecd915c94cff606e21f2b90da03da8c1bf4bb2f80666466b",
+          "caption": "Synthetic illustration fixture-image-03",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "64",
+      "startMs": 332097,
+      "endMs": 337330,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 65 illustrates a synthetic media qualification scenario Fixture narrative unit 65 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 332097,
+          "endMs": 334714,
+          "durationMs": 2617,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-05",
+          "imageSHA256": "3068764e3b66cecd31403824f2da016e26c1e11d5977b5c667f2e8dd6371ce85",
+          "caption": "Synthetic illustration fixture-image-05",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 334714,
+          "endMs": 337330,
+          "durationMs": 2616,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "65",
+      "startMs": 337330,
+      "endMs": 341856,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 66 illustrates a synthetic media qualification scenario Fixture narrative unit 66 illustrates a",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 337330,
+          "endMs": 339593,
+          "durationMs": 2263,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 339593,
+          "endMs": 341856,
+          "durationMs": 2263,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "66",
+      "startMs": 341856,
+      "endMs": 346648,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 67 illustrates a synthetic media qualification scenario Fixture narrative unit 67 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 341856,
+          "endMs": 344252,
+          "durationMs": 2396,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-05",
+          "imageSHA256": "3068764e3b66cecd31403824f2da016e26c1e11d5977b5c667f2e8dd6371ce85",
+          "caption": "Synthetic illustration fixture-image-05",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 344252,
+          "endMs": 346648,
+          "durationMs": 2396,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-07",
+          "imageSHA256": "948e633f6ad83923247ee83a9316625c5d89b181a5cc4dfbd227487d445d0009",
+          "caption": "Synthetic illustration fixture-image-07",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "67",
+      "startMs": 346648,
+      "endMs": 351184,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 68 illustrates a synthetic media qualification scenario Fixture narrative unit 68 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 346648,
+          "endMs": 348916,
+          "durationMs": 2268,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-08",
+          "imageSHA256": "72482f9dfdcbba456184acaedab41da80fe9e2c617eddc7bcc0f821481d287eb",
+          "caption": "Synthetic illustration fixture-image-08",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 348916,
+          "endMs": 351184,
+          "durationMs": 2268,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-01",
+          "imageSHA256": "9c5ecc4e9b168c089496e9dc0131b7fc57476ba1b0ad1e5f3c85a9c9265170d6",
+          "caption": "Synthetic illustration fixture-image-01",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "68",
+      "startMs": 351184,
+      "endMs": 356748,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 69 illustrates a synthetic media qualification scenario Fixture narrative unit 69 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 351184,
+          "endMs": 353966,
+          "durationMs": 2782,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-09",
+          "imageSHA256": "a752cd61f725bcba0baaec27465a2faacda9803406fe3077ee7416e4e6731988",
+          "caption": "Synthetic illustration fixture-image-09",
+          "frame": "fixture",
+          "scaleLabel": null
+        },
+        {
+          "startMs": 353966,
+          "endMs": 356748,
+          "durationMs": 2782,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-04",
+          "imageSHA256": "d803edb768f0c2e258a63dd4b6dce62ca4fd2d0190cc9d15f17134895fe0c061",
+          "caption": "Synthetic illustration fixture-image-04",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "69",
+      "startMs": 356748,
+      "endMs": 361860,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 70 illustrates a synthetic media qualification scenario Fixture narrative unit",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 356748,
+          "endMs": 361860,
+          "durationMs": 5112,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-06",
+          "imageSHA256": "8c01d5fc39ca0c00e9e6324f9f45284fdb36e2fe41f6cce3605000f2ed80da83",
+          "caption": "Synthetic illustration fixture-image-06",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "70",
+      "startMs": 361860,
+      "endMs": 367127,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 71 illustrates a synthetic media qualification scenario Fixture narrative unit 71 illustrates a synthetic",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 361860,
+          "endMs": 367127,
+          "durationMs": 5267,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    },
+    {
+      "unit": "conclusion",
+      "startMs": 367127,
+      "endMs": 371686,
+      "layout": "SUCCESSIVE_SHOTS",
+      "narration": "Fixture narrative unit 72 illustrates a synthetic media qualification scenario Fixture narrative unit 72 illustrates",
+      "manufactureDisclaimer": null,
+      "shots": [
+        {
+          "startMs": 367127,
+          "endMs": 371686,
+          "durationMs": 4559,
+          "cropNormalizedXYWH": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "assetId": "fixture-image-02",
+          "imageSHA256": "2ad3ddbd78d16aa2a0feee37f0e5420c8443c758c68dec28e8b37e94ad7a93df",
+          "caption": "Synthetic illustration fixture-image-02",
+          "frame": "fixture",
+          "scaleLabel": null
+        }
+      ]
+    }
+  ],
+  "dossierHash": "6c5680a12ef3f0f6b82d4362c699a2247f7228744df4d13da657ffdef75dea35"
+}

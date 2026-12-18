@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "render-plan-validation-report.v1",
+  "validatorId": "mediapilot.render-plan-validation",
+  "validatorVersion": "1",
+  "validatorHash": "1fde413a98b8528270d38883598937c860829d18597b642b6aeafa8e6dbab130",
+  "workspaceId": "s9-001-movement-workspace",
+  "channelProfileId": "s9-001-movement-channel",
+  "storyId": "s9-001-movement-story",
+  "renderPlanId": "s9-001-movement-plan",
+  "productionRunId": "s9-001-movement-run",
+  "renderPlanVersionNumber": 1,
+  "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+  "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c",
+  "sourceRenderPlanContentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+  "frozenRenderPlanContentHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+  "varietyReportContentHash": "e0154389c7317b9722ecca0e6a27b79949fa66d9958ef5c5790a9199e5dadb8a",
+  "verdict": "PASS",
+  "findings": [],
+  "summary": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "contentHash": "1471690b081de1cfe9ce782a15ec2e9908b603067c804c4fe8ce0956a2a1758d"
+}

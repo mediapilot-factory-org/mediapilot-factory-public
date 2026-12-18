@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "s9-recovery-report.v1",
+  "scenarioId": "S9-009-016",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "d87400f6174aa757a6435ae9f0ac3e14c73bb0c707599bddbd70227d3c13162a",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "final-replay",
+        "sourceHarness": "scripts/generate-s9-009-evidence.mts",
+        "fragmentContentHash": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "COMPLETE_AUTHORITY_GRAPH",
+    "identity": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "contentHash": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "objectStorageKey": null,
+    "checksum": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+    "idempotencyKey": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272"
+  },
+  "authorityBefore": {
+    "family": "COMPLETE_AUTHORITY_GRAPH",
+    "identity": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "contentHash": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "objectStorageKey": null,
+    "checksum": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+    "idempotencyKey": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272"
+  },
+  "authorityAfter": {
+    "family": "COMPLETE_AUTHORITY_GRAPH",
+    "identity": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "contentHash": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "objectStorageKey": null,
+    "checksum": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+    "idempotencyKey": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272"
+  },
+  "fault": {
+    "type": "FINAL_REPLAY",
+    "observed": "FIFTEEN_RAW_SCENARIO_RESULTS_REHYDRATED"
+  },
+  "processOrStorageResult": {
+    "kind": "AGGREGATE",
+    "observed": "COUNTS_AND_IDENTITIES_COMPUTED_FROM_RAW_RESULTS",
+    "classification": "NONE"
+  },
+  "reconciliationOperations": [
+    "VERIFY_FRAGMENT_HASHES",
+    "VERIFY_MATRIX_BINDING",
+    "GROUP_ACTUAL_AUTHORITIES",
+    "COMPUTE_DURABLE_COUNTS"
+  ],
+  "counters": {
+    "putAttempts": 23,
+    "committedWrites": 20,
+    "reuseOrReconciliationCount": 26,
+    "overwriteCount": 0,
+    "durableCardinality": 6
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "RAW_RESULTS_COLLECTED",
+    "afterReconciliation": "ALL_BINDINGS_REHYDRATED",
+    "afterRetry": "PASS_WITHIN_TESTED_BOUNDARIES"
+  },
+  "observations": {
+    "aggregateInputHash": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+    "authorityGraphBefore": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "authorityGraphAfter": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+    "identityComparisonCount": 15,
+    "measuredDurableIdentityCount": 6,
+    "duplicateMasters": 0,
+    "duplicateDurableArtifacts": 0,
+    "allScenariosTerminallyProved": true
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0,
+  "renderConcurrency": 1,
+  "authorityGraphBefore": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+  "authorityGraphAfter": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+  "renderPlanFreezeBefore": "0918107eb15138f42a332ce94c636c7c64b699fc01351da73b886726e1416a44",
+  "renderPlanFreezeAfter": "0918107eb15138f42a332ce94c636c7c64b699fc01351da73b886726e1416a44"
+}

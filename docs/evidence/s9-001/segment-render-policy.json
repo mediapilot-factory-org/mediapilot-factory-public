@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "segment-render-policy.v1",
+  "policyVersion": "mediapilot.segment-render.v1",
+  "profileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+  "movementPolicyVersion": "mediapilot.segment-movement.v1",
+  "allowedMovements": [
+    "STATIC",
+    "SLOW_ZOOM_IN"
+  ],
+  "movementAssignment": "TEMPLATE_STATIC_ASSET_POSITION_PARITY",
+  "slowZoom": {
+    "startScalePpm": 1000000,
+    "endScalePpm": 1080000
+  },
+  "templateBackgroundRgb": "101820",
+  "bounds": {
+    "minimumDurationMs": 250,
+    "maximumDurationMs": 30000,
+    "maximumInputBytes": 26214400,
+    "maximumOutputBytes": 67108864,
+    "processTimeoutMs": 120000,
+    "maximumCapturedOutputBytes": 65536,
+    "cpuThreads": 1,
+    "maximumWorkingSetBytes": 1073741824,
+    "globalConcurrency": 1
+  },
+  "contentHash": "1522af47072a1fd75bb3191dc1d3989e45d5c6c529d638045dd9f2cbe25edf7f"
+}

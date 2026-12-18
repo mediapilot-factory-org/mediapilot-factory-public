@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "segment-manifest.v1",
+  "renderIdentity": "segment-render.v1:51169e341f193ca4c292d5757c0769c90bf489a2bdd7e9fabaa3717a626947f3",
+  "requestContentHash": "e6b9f1839aa050359e79f3cb3e5478f39c94978a370b6efcd8e59c33a77979f7",
+  "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+  "outputBytes": 4370,
+  "media": {
+    "codecName": "h264",
+    "profile": "High",
+    "level": 40,
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000",
+    "frameCount": 30,
+    "durationMs": 1000,
+    "audioStreamCount": 0
+  },
+  "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+  "contentHash": "49975d175c12a4ebd2bdf620374d32315027c1989a7c656b13bae789c741e2c1"
+}

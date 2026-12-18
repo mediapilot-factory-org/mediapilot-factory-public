@@ -1,0 +1,493 @@
+{
+  "runLabel": "S9_001_MOVEMENT",
+  "origin": "S9_001_HISTORICAL",
+  "freshScratch": true,
+  "cacheBypassed": true,
+  "actuallyRendered": true,
+  "freezeFile": "docs/evidence/s9-001/asset-movement.freeze.json",
+  "reportFile": "docs/evidence/s9-001/asset-movement.validation-report.json",
+  "freezeFileSha256": "2b31355408bf31604d004688d67f8c1b4d3be268be811f2386244e68198cca6d",
+  "reportFileSha256": "ea9c5fe3082b3587c2da43e5c10e29337759d9e78fd6bd42c6c4c93de8ff0620",
+  "renderPlanId": "s9-001-movement-plan",
+  "sourceRenderPlanContentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+  "frozenRenderPlanContentHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+  "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+  "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c",
+  "validationReportVerdict": "PASS",
+  "validationReportContentHash": "1471690b081de1cfe9ce782a15ec2e9908b603067c804c4fe8ce0956a2a1758d",
+  "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+  "segments": [
+    {
+      "request": {
+        "schemaVersion": "segment-render-request.v1",
+        "workspaceId": "s9-001-movement-workspace",
+        "channelProfileId": "s9-001-movement-channel",
+        "storyId": "s9-001-movement-story",
+        "renderPlanId": "s9-001-movement-plan",
+        "productionRunId": "s9-001-movement-run",
+        "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+        "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c",
+        "validationReportContentHash": "1471690b081de1cfe9ce782a15ec2e9908b603067c804c4fe8ce0956a2a1758d",
+        "sourceRenderPlanContentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+        "frozenRenderPlanContentHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+        "scene": {
+          "sceneId": "s9-001-movement-scene-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000,
+          "durationMs": 1000,
+          "frameCount": 30,
+          "layoutId": null
+        },
+        "source": {
+          "kind": "TEMPLATE_ONLY",
+          "reasonCode": "NO_ELIGIBLE_ASSET"
+        },
+        "movement": "STATIC",
+        "templateVersionId": "s9-001-movement-template",
+        "templateVersion": "1.0.0",
+        "templateContentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "varietyPolicyVersion": "1.0.0",
+        "varietyPolicyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+        "varietyReportContentHash": "e0154389c7317b9722ecca0e6a27b79949fa66d9958ef5c5790a9199e5dadb8a",
+        "renderProfileVersion": "mediapilot.youtube-1080p-silent.v1",
+        "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+        "segmentPolicyVersion": "mediapilot.segment-render.v1",
+        "segmentPolicyContentHash": "1522af47072a1fd75bb3191dc1d3989e45d5c6c529d638045dd9f2cbe25edf7f",
+        "runtime": {
+          "schemaVersion": "video-ffmpeg-runtime-proof.v1",
+          "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+          "ffmpegVersion": "8.1",
+          "ffprobeVersion": "8.1",
+          "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+          "imageDigest": "57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+          "platform": "linux",
+          "architecture": "amd64",
+          "capabilities": [
+            "encoder:libx264",
+            "filter:crop",
+            "filter:format",
+            "filter:scale",
+            "filter:zoompan",
+            "format:lavfi",
+            "protocol:file"
+          ],
+          "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+          "reportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+        },
+        "renderIdentity": "segment-render.v1:cd2f2878dede0579f42046cfb152089d22a7f1f432883d4d7c41173ab11dac76"
+      },
+      "manifest": {
+        "schemaVersion": "segment-manifest.v1",
+        "renderIdentity": "segment-render.v1:cd2f2878dede0579f42046cfb152089d22a7f1f432883d4d7c41173ab11dac76",
+        "requestContentHash": "d06c9249af55e27ea9438a6fd3acf66f4c86b88a0f4e55ae11e1278ede16a514",
+        "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "outputBytes": 4370,
+        "media": {
+          "codecName": "h264",
+          "profile": "High",
+          "level": 40,
+          "pixelFormat": "yuv420p",
+          "width": 1920,
+          "height": 1080,
+          "frameRate": "30/1",
+          "timeBase": "1/90000",
+          "frameCount": 30,
+          "durationMs": 1000,
+          "audioStreamCount": 0
+        },
+        "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+        "contentHash": "cc6954f2292be541ae3f11f53bdae36fff8ef50e7754bbf036192c0d982ec5d3"
+      }
+    },
+    {
+      "request": {
+        "schemaVersion": "segment-render-request.v1",
+        "workspaceId": "s9-001-movement-workspace",
+        "channelProfileId": "s9-001-movement-channel",
+        "storyId": "s9-001-movement-story",
+        "renderPlanId": "s9-001-movement-plan",
+        "productionRunId": "s9-001-movement-run",
+        "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+        "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c",
+        "validationReportContentHash": "1471690b081de1cfe9ce782a15ec2e9908b603067c804c4fe8ce0956a2a1758d",
+        "sourceRenderPlanContentHash": "30358871e31025f2bd848fb4c87a135ca591e578ab11f79121fdddf0ddfb7f30",
+        "frozenRenderPlanContentHash": "d4425685ca8ba8d243eb981a3e2c2b600a1358e9caa44d48c7ca0934331344f6",
+        "scene": {
+          "sceneId": "s9-001-movement-scene-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000,
+          "durationMs": 1000,
+          "frameCount": 30,
+          "layoutId": null
+        },
+        "source": {
+          "kind": "ASSET",
+          "fileName": "reference.png",
+          "mediaType": "image/png",
+          "assetId": "s9-001-movement-asset",
+          "assetVersionId": "s9-001-movement-asset-v1",
+          "assetSha256": "84de72646d25f4fd9a5718e138ca424cd6135151b15e303dde4f77341e369087",
+          "rightsDecisionId": "s9-001-movement-decision",
+          "rightsDecisionHash": "8fb03e72f4d16bd7c86995905234f63f2a090a8c3056fb3d7a7588f8de7e38b6",
+          "derivativeIdentity": null,
+          "derivativeContentHash": null,
+          "parentAssetVersionId": null,
+          "parentAssetSha256": null
+        },
+        "movement": "SLOW_ZOOM_IN",
+        "templateVersionId": "s9-001-movement-template",
+        "templateVersion": "1.0.0",
+        "templateContentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+        "varietyPolicyVersion": "1.0.0",
+        "varietyPolicyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+        "varietyReportContentHash": "e0154389c7317b9722ecca0e6a27b79949fa66d9958ef5c5790a9199e5dadb8a",
+        "renderProfileVersion": "mediapilot.youtube-1080p-silent.v1",
+        "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+        "segmentPolicyVersion": "mediapilot.segment-render.v1",
+        "segmentPolicyContentHash": "1522af47072a1fd75bb3191dc1d3989e45d5c6c529d638045dd9f2cbe25edf7f",
+        "runtime": {
+          "schemaVersion": "video-ffmpeg-runtime-proof.v1",
+          "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+          "ffmpegVersion": "8.1",
+          "ffprobeVersion": "8.1",
+          "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+          "imageDigest": "57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+          "platform": "linux",
+          "architecture": "amd64",
+          "capabilities": [
+            "encoder:libx264",
+            "filter:crop",
+            "filter:format",
+            "filter:scale",
+            "filter:zoompan",
+            "format:lavfi",
+            "protocol:file"
+          ],
+          "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+          "reportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+        },
+        "renderIdentity": "segment-render.v1:e50bd0e33a54cd33a590e035e7457ec0715462d22529e9cc8b438d038f5a1106"
+      },
+      "manifest": {
+        "schemaVersion": "segment-manifest.v1",
+        "renderIdentity": "segment-render.v1:e50bd0e33a54cd33a590e035e7457ec0715462d22529e9cc8b438d038f5a1106",
+        "requestContentHash": "21bf2cbd397d821ee5161f486673f7daea40365d78da85004e0089c98cb695de",
+        "outputSha256": "142598d46faf5e25944c4334a526c2060a22bac6adf0589d4a62af7954fb164c",
+        "outputBytes": 180672,
+        "media": {
+          "codecName": "h264",
+          "profile": "High",
+          "level": 40,
+          "pixelFormat": "yuv420p",
+          "width": 1920,
+          "height": 1080,
+          "frameRate": "30/1",
+          "timeBase": "1/90000",
+          "frameCount": 30,
+          "durationMs": 1000,
+          "audioStreamCount": 0
+        },
+        "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+        "contentHash": "c3d087f00688df9df21985dcd4f3f9bd6f33a30b413a3ba0c9c9795ea293d624"
+      }
+    }
+  ],
+  "masterIdentity": {
+    "schemaVersion": "video-master-identity.v1",
+    "workspaceId": "s9-001-movement-workspace",
+    "channelProfileId": "s9-001-movement-channel",
+    "renderPlanId": "s9-001-movement-plan",
+    "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+    "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c",
+    "validationReportContentHash": "1471690b081de1cfe9ce782a15ec2e9908b603067c804c4fe8ce0956a2a1758d",
+    "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+    "concatPolicyContentHash": "e556b260edca59bca603f97529b2ade9324eb4ffafcae0b85bf9bcb5979f3386",
+    "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+    "segments": [
+      {
+        "sceneId": "s9-001-movement-scene-1",
+        "position": 1,
+        "frameCount": 30,
+        "durationMs": 1000,
+        "renderIdentity": "segment-render.v1:cd2f2878dede0579f42046cfb152089d22a7f1f432883d4d7c41173ab11dac76",
+        "manifestContentHash": "cc6954f2292be541ae3f11f53bdae36fff8ef50e7754bbf036192c0d982ec5d3",
+        "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "outputBytes": 4370
+      },
+      {
+        "sceneId": "s9-001-movement-scene-2",
+        "position": 2,
+        "frameCount": 30,
+        "durationMs": 1000,
+        "renderIdentity": "segment-render.v1:e50bd0e33a54cd33a590e035e7457ec0715462d22529e9cc8b438d038f5a1106",
+        "manifestContentHash": "c3d087f00688df9df21985dcd4f3f9bd6f33a30b413a3ba0c9c9795ea293d624",
+        "outputSha256": "142598d46faf5e25944c4334a526c2060a22bac6adf0589d4a62af7954fb164c",
+        "outputBytes": 180672
+      }
+    ],
+    "identity": "video-master.v1:0cf5c59d1ffea08511a3d596e3e969362ab5a7e1988b2444ae10faac0e80b821"
+  },
+  "masterManifest": {
+    "schemaVersion": "video-master-manifest.v1",
+    "masterIdentity": "video-master.v1:0cf5c59d1ffea08511a3d596e3e969362ab5a7e1988b2444ae10faac0e80b821",
+    "identityContent": {
+      "schemaVersion": "video-master-identity.v1",
+      "workspaceId": "s9-001-movement-workspace",
+      "channelProfileId": "s9-001-movement-channel",
+      "renderPlanId": "s9-001-movement-plan",
+      "freezeIdentity": "e17988123c0bd95a1e93006e5dab0b5d96a5ab8a16e0d11063018d3613c002e8",
+      "freezeContentHash": "0f23345d2473ae5e0f2980119dd806a6a3baa0fecfc5b73ce59ec09afb769c5c",
+      "validationReportContentHash": "1471690b081de1cfe9ce782a15ec2e9908b603067c804c4fe8ce0956a2a1758d",
+      "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+      "concatPolicyContentHash": "e556b260edca59bca603f97529b2ade9324eb4ffafcae0b85bf9bcb5979f3386",
+      "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+      "segments": [
+        {
+          "sceneId": "s9-001-movement-scene-1",
+          "position": 1,
+          "frameCount": 30,
+          "durationMs": 1000,
+          "renderIdentity": "segment-render.v1:cd2f2878dede0579f42046cfb152089d22a7f1f432883d4d7c41173ab11dac76",
+          "manifestContentHash": "cc6954f2292be541ae3f11f53bdae36fff8ef50e7754bbf036192c0d982ec5d3",
+          "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+          "outputBytes": 4370
+        },
+        {
+          "sceneId": "s9-001-movement-scene-2",
+          "position": 2,
+          "frameCount": 30,
+          "durationMs": 1000,
+          "renderIdentity": "segment-render.v1:e50bd0e33a54cd33a590e035e7457ec0715462d22529e9cc8b438d038f5a1106",
+          "manifestContentHash": "c3d087f00688df9df21985dcd4f3f9bd6f33a30b413a3ba0c9c9795ea293d624",
+          "outputSha256": "142598d46faf5e25944c4334a526c2060a22bac6adf0589d4a62af7954fb164c",
+          "outputBytes": 180672
+        }
+      ],
+      "identity": "video-master.v1:0cf5c59d1ffea08511a3d596e3e969362ab5a7e1988b2444ae10faac0e80b821"
+    },
+    "outputSha256": "45c8920fef7c46c023241ddc6c661c2993c0e689dad8dbe41e0027fbea655e06",
+    "outputBytes": 184317,
+    "media": {
+      "codecName": "h264",
+      "profile": "High",
+      "level": 40,
+      "pixelFormat": "yuv420p",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "timeBase": "1/90000",
+      "frameCount": 60,
+      "durationMs": 2000,
+      "audioStreamCount": 0,
+      "startTimeMs": 0,
+      "timeline": {
+        "schemaVersion": "video-master-timeline-proof.v1",
+        "timeBase": "1/90000",
+        "packetCount": 60,
+        "firstDtsTicks": -6000,
+        "lastDtsTicks": 171000,
+        "packetDtsMonotonic": true,
+        "frameDurationTicks": 3000,
+        "frameCount": 60,
+        "firstFrame": {
+          "index": 0,
+          "timestampTicks": 0,
+          "durationTicks": 3000
+        },
+        "lastFrame": {
+          "index": 59,
+          "timestampTicks": 177000,
+          "durationTicks": 3000
+        },
+        "presentationContinuous": true,
+        "boundaries": [
+          {
+            "afterScenePosition": 1,
+            "expectedCumulativeFrame": 30,
+            "expectedTimestampTicks": 90000,
+            "observedFrameBefore": {
+              "index": 29,
+              "timestampTicks": 87000,
+              "durationTicks": 3000
+            },
+            "observedFrameAfter": {
+              "index": 30,
+              "timestampTicks": 90000,
+              "durationTicks": 3000
+            },
+            "deviationTicks": 0,
+            "verdict": "PASS"
+          }
+        ]
+      }
+    },
+    "contentHash": "ab0490110c9f4502f23086c433c1199eec8151ca840add64f344d00e673d8c3f"
+  },
+  "mediaSha256": "45c8920fef7c46c023241ddc6c661c2993c0e689dad8dbe41e0027fbea655e06",
+  "mediaBytes": 184317,
+  "qualityReport": {
+    "schemaVersion": "ffprobe-quality-report.v1",
+    "workspaceId": "s9-001-movement-workspace",
+    "mediaSha256": "45c8920fef7c46c023241ddc6c661c2993c0e689dad8dbe41e0027fbea655e06",
+    "mediaBytes": 184317,
+    "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+    "policy": {
+      "schemaVersion": "ffprobe-quality-policy.v1",
+      "policyId": "s9-001-movement-plan-master-quality.v1",
+      "policyVersion": "1",
+      "allowedContainers": [
+        "mp4"
+      ],
+      "videoStreamCount": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "video": {
+        "codecs": [
+          "h264"
+        ],
+        "profiles": [
+          "High"
+        ],
+        "pixelFormats": [
+          "yuv420p"
+        ],
+        "width": 1920,
+        "height": 1080,
+        "frameRate": "30/1",
+        "timeBase": "1/90000"
+      },
+      "audioStreamCount": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "subtitleStreamCount": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "duration": {
+        "expectedMs": 2000,
+        "toleranceMs": 0
+      },
+      "contentHash": "53b28addcce7b71dcb4205b61843f077e7f25b154011c654e9ea202d17962e79"
+    },
+    "observations": {
+      "schemaVersion": "ffprobe-media-observations.v1",
+      "container": "mp4",
+      "durationMs": 2000,
+      "videoStreamCount": 1,
+      "audioStreamCount": 0,
+      "subtitleStreamCount": 0,
+      "video": {
+        "codec": "h264",
+        "profile": "High",
+        "pixelFormat": "yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "frameRate": "30/1",
+        "timeBase": "1/90000"
+      }
+    },
+    "gates": [
+      {
+        "gateKey": "MEDIA_CONTAINER",
+        "gateVersion": "v1",
+        "expected": "mp4",
+        "observed": "mp4",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_STREAM_COUNT",
+        "gateVersion": "v1",
+        "expected": "1-1",
+        "observed": "1",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_CODEC",
+        "gateVersion": "v1",
+        "expected": "h264",
+        "observed": "h264",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_PROFILE",
+        "gateVersion": "v1",
+        "expected": "High",
+        "observed": "High",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_PIXEL_FORMAT",
+        "gateVersion": "v1",
+        "expected": "yuv420p",
+        "observed": "yuv420p",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_RESOLUTION",
+        "gateVersion": "v1",
+        "expected": "1920x1080",
+        "observed": "1920x1080",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_FRAME_RATE",
+        "gateVersion": "v1",
+        "expected": "30/1",
+        "observed": "30/1",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "VIDEO_TIME_BASE",
+        "gateVersion": "v1",
+        "expected": "1/90000",
+        "observed": "1/90000",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "MEDIA_DURATION",
+        "gateVersion": "v1",
+        "expected": "2000±0",
+        "observed": "2000",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "AUDIO_STREAM_COUNT",
+        "gateVersion": "v1",
+        "expected": "0-0",
+        "observed": "0",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      },
+      {
+        "gateKey": "SUBTITLE_STREAM_COUNT",
+        "gateVersion": "v1",
+        "expected": "0-0",
+        "observed": "0",
+        "verdict": "PASS",
+        "explanationCode": "QUALITY_GATE_PASS"
+      }
+    ],
+    "verdict": "PASS",
+    "contentHash": "3281195b7ef676b890af88fd959680137aed38d21b2b870984ae41361efd4c47"
+  },
+  "storage": {
+    "putAttempts": 2,
+    "committedWrites": 2,
+    "reuseCount": 0,
+    "overwriteCount": 0,
+    "durableCardinality": 2
+  }
+}

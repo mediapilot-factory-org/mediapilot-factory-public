@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "video-render-profile.v1",
+  "profileVersion": "mediapilot.youtube-1080p-silent.v1",
+  "width": 1920,
+  "height": 1080,
+  "frameRate": {
+    "numerator": 30,
+    "denominator": 1
+  },
+  "timeBase": {
+    "numerator": 1,
+    "denominator": 90000
+  },
+  "codec": "h264",
+  "codecProfile": "high",
+  "codecLevel": "4.0",
+  "pixelFormat": "yuv420p",
+  "gopFrames": 60,
+  "keyframeStrategy": "FIXED_GOP_NO_SCENE_CUT",
+  "metadataPolicy": "STRIP_ALL",
+  "audioPolicy": "FORBIDDEN",
+  "frameCountPolicy": "CEILING",
+  "durationToleranceFrames": 1,
+  "contentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb"
+}

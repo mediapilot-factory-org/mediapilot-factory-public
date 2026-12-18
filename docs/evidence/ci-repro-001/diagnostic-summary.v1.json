@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "ci-repro-001-diagnostic-summary.v1",
+  "ticket": 0,
+  "diagnosticRunId": "fixture-run-a",
+  "diagnosticHead": "5e42357f3feddb9de68db34c0d2f9e02f0214be5",
+  "ffmpegImageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+  "cpuflags": "mmx2",
+  "x264Options": "asm=1007",
+  "x264Capabilities": [
+    "MMX2",
+    "SSE2",
+    "SSSE3",
+    "SSE4.2",
+    "AVX"
+  ],
+  "appliesTo": [
+    "STATIC",
+    "SLOW_ZOOM_IN",
+    "TEMPLATE_ONLY"
+  ],
+  "recurrence": {
+    "runId": "fixture-run-b",
+    "classification": "INTER_RUNNER_DIVERGENCE",
+    "movementSegmentSha256": "5e1801ea767e6f0b9bc11de7f201cb434ec7dfbd7048fa8c7f90bf4651798468",
+    "movementMasterSha256": "406473d404403b01aa9587f466563078ca403bbeaa3222f3ce725a927f33f696"
+  },
+  "probeCount": 4,
+  "distinctCpuProfiles": [
+    {
+      "vendorId": "AuthenticAMD",
+      "family": "25",
+      "model": "1",
+      "modelName": "AMD EPYC 7763 64-Core Processor"
+    },
+    {
+      "vendorId": "AuthenticAMD",
+      "family": "25",
+      "model": "17",
+      "modelName": "AMD EPYC 9V74 80-Core Processor"
+    }
+  ],
+  "results": {
+    "decodeFramemd5": "628f663880b083604abe492599662a05",
+    "scaleFramemd5Sha256": "0d742860a51107107416013b27f67ada88ab22a99008c6049daf1e55bcb094d6",
+    "preEncodeFramemd5Sha256": "95e034c65c5a896e5fe2f00f18f80467452124565dbc54029669d407b27dc91b",
+    "mp4Sha256": "142598d46faf5e25944c4334a526c2060a22bac6adf0589d4a62af7954fb164c",
+    "mp4Bytes": 180672,
+    "h264Sha256": "b84297a87c307f7315bb28facde0be3c8d34178d39d72ef9facd79a8a0c1fd6d"
+  },
+  "verdict": "PASS"
+}

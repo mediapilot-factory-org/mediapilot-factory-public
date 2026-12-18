@@ -1,0 +1,22 @@
+DROP TABLE IF EXISTS story_facts;
+DROP TABLE IF EXISTS story_sources;
+DROP TABLE IF EXISTS stories;
+DROP TABLE IF EXISTS topic_candidate_items;
+DROP TABLE IF EXISTS topic_candidates;
+DROP TABLE IF EXISTS source_items;
+DROP TABLE IF EXISTS source_subscriptions;
+DROP TABLE IF EXISTS sources;
+
+DROP FUNCTION IF EXISTS enforce_story_fact_sources();
+DROP FUNCTION IF EXISTS enforce_story_source_workspace();
+DROP FUNCTION IF EXISTS protect_approved_story();
+DROP FUNCTION IF EXISTS enforce_story_relations();
+DROP FUNCTION IF EXISTS enforce_topic_candidate_item_workspace();
+DROP FUNCTION IF EXISTS enforce_topic_candidate_workspace();
+DROP FUNCTION IF EXISTS enforce_source_subscription_workspace();
+DROP FUNCTION IF EXISTS prevent_story_scope_change();
+DROP FUNCTION IF EXISTS prevent_topic_candidate_scope_change();
+DROP FUNCTION IF EXISTS prevent_source_item_source_change();
+DROP FUNCTION IF EXISTS prevent_source_workspace_change();
+DROP FUNCTION IF EXISTS prevent_approved_story_fact_change();
+DROP FUNCTION IF EXISTS prevent_approved_story_source_change();

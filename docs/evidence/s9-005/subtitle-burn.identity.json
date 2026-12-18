@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "subtitle-burn-identity.v1",
+  "workspaceId": "s9-005-workspace",
+  "channelProfileId": "s9-005-channel",
+  "storyId": "s9-005-story",
+  "renderPlanId": "s9-005-plan",
+  "renderPlanFreezeIdentity": "1ed4788065b85a4e57c6138cf35ab5026b2720d6636faa9f034a23673b7e5f0f",
+  "renderPlanFreezeHash": "83e2110418e509064b8ff4bf55a615c5afb2d448730696515bb402af67cd2219",
+  "validationReportHash": "102283486cd032d43732dd8fa52493694512c6af505f741e11c75bda6de30d46",
+  "videoMasterIdentity": "video-master.v1:a5bce11a3b967a0fb29008ab0fa32a2df0eb932753967784aa6f64e92f8037dd",
+  "videoMasterManifestHash": "74f73fea9d024aa75f716f1d26dd17303594f5fc8b1d85dc3d068019fe19ae4b",
+  "videoMasterSha256": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+  "videoMasterBytes": 11582,
+  "videoMasterDurationMs": 3000,
+  "subtitleTrackHash": "afd68015699dfcdf2354d7480acc01b2675b8c3ce877f345adaa1c5af0931a58",
+  "policyContentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+  "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+  "identity": "subtitle-burn.v1:a2cc5a833a37e4ffda1fe8294c4e2c19c61de5a1af85c1fe5b3a3c41b0ec2ce0"
+}

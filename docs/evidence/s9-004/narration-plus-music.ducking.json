@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "audio-ducking-report.v1",
+  "mode": "MEASURED",
+  "policyContentHash": "4d681bd350a268163193e9d07654c9ea9ca2fe9d42e76ec4b99779e7566cb555",
+  "measurementMethod": "PCM_S16LE_BASELINE_DUCKED_SAME_WINDOWS",
+  "beforeNarration": {
+    "startMs": 500,
+    "endMs": 600,
+    "baselineMusicRmsDbfs": -53.31642168419879,
+    "duckedMusicRmsDbfs": -53.31642168419879,
+    "narrationRmsDbfs": -52.54905412823134
+  },
+  "narrationRise": {
+    "startMs": 600,
+    "endMs": 700
+  },
+  "duringNarration": {
+    "startMs": 700,
+    "endMs": 800,
+    "baselineMusicRmsDbfs": -53.31642168419879,
+    "duckedMusicRmsDbfs": -66.34239293604068,
+    "narrationRmsDbfs": -21.337659063116448
+  },
+  "narrationEndMs": 1800,
+  "afterNarration": {
+    "startMs": 2000,
+    "endMs": 2100,
+    "baselineMusicRmsDbfs": -53.31642168419879,
+    "duckedMusicRmsDbfs": -53.693993372795376,
+    "narrationRmsDbfs": -52.54905412823134
+  },
+  "preNarrationDeltaDb": 0,
+  "attenuationDb": 13.025971251841895,
+  "observedAttackMs": 20,
+  "observedReleaseMs": 200,
+  "returnDeltaDb": 0.3775716885965892,
+  "verdict": "PASS",
+  "contentHash": "9f3c67879962239fddca2427593798ed089b1aff30107932c1c624474797393e"
+}

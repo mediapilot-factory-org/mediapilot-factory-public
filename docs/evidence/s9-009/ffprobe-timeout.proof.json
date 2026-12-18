@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "s9-ffprobe-timeout-proof.v1",
+  "scenarioId": "S9-009-010",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "44fa45c4347975adaa693fd0f9d8200ffaa7080f6643f5f2da79cad974c23a90",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "ffprobe-real-timeout",
+        "sourceHarness": "packages/video-ffmpeg/ffprobe-quality-inspector.smoke.test.ts",
+        "fragmentContentHash": "b420f3ed572887da3f3de850d9438c01ee53391a9b1f4f80b01b4f8fc0dfa02a"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "QUALITY_REPORT",
+    "identity": "ffprobe-quality-report.v1:a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+    "contentHash": "a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+    "objectStorageKey": null,
+    "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+    "idempotencyKey": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb:fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0:555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "authorityBefore": {
+    "family": "QUALITY_REPORT",
+    "identity": "ffprobe-quality-report.v1:a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+    "contentHash": "a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+    "objectStorageKey": null,
+    "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+    "idempotencyKey": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb:fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0:555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "authorityAfter": {
+    "family": "QUALITY_REPORT",
+    "identity": "ffprobe-quality-report.v1:a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+    "contentHash": "a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+    "objectStorageKey": null,
+    "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+    "idempotencyKey": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb:fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0:555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "fault": {
+    "type": "PROCESS_TIMEOUT",
+    "observed": "REAL_FFPROBE_TIMEOUT_AT_1_MS"
+  },
+  "processOrStorageResult": {
+    "kind": "PROCESS",
+    "observed": "TIMEOUT_NOT_PASS_THEN_SAME_MEDIA_REPORT_PASS",
+    "classification": "TRANSIENT"
+  },
+  "reconciliationOperations": [
+    "MEDIA_SHA256_RECHECK",
+    "SAME_REQUEST_RETRY",
+    "QUALITY_REPORT_BUILD"
+  ],
+  "counters": {
+    "putAttempts": 0,
+    "committedWrites": 0,
+    "reuseOrReconciliationCount": 1,
+    "overwriteCount": 0,
+    "durableCardinality": 0
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "NO_QUALITY_PASS",
+    "afterReconciliation": "MEDIA_UNCHANGED",
+    "afterRetry": "QUALITY_REPORT_PASS"
+  },
+  "observations": {
+    "timeoutMs": 1,
+    "timeoutCode": "FFPROBE_QUALITY_PROCESS_TIMEOUT",
+    "retryObservationHash": "faa2a134ea351c8b52794773cbe2f344bebcd6c086cdabc8d4ea45866360b33e",
+    "mediaMutationCount": 0,
+    "verdictAfterEachFailure": "NOT_PASS",
+    "retryVerdict": "PASS",
+    "mediaBytes": 24151
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0,
+  "verdictAfterEachFailure": "NOT_PASS",
+  "mediaMutationCount": 0,
+  "retryVerdict": "PASS"
+}

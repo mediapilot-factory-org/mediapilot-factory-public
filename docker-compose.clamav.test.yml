@@ -1,0 +1,10 @@
+services:
+  clamav:
+    image: docker.io/clamav/clamav:1.4.6-debian13-slim@sha256:f6da737f9399d6a1851c463b2f88d02021a67f969ec42dd6e1751fecf7c3de4f
+    ports:
+      - "127.0.0.1:3310:3310"
+    healthcheck:
+      test: ["CMD", "clamdscan", "--ping", "1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30

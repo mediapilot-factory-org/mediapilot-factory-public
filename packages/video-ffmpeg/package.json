@@ -1,0 +1,36 @@
+{
+  "name": "@mediapilot/video-ffmpeg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic FFmpeg segment renderer and ffprobe verifier",
+  "type": "module",
+  "engines": { "node": "24.18.0" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && node dist/bundle-remotion-documentary-graphic.js",
+    "test": "tsx --test *.test.ts",
+    "test:smoke": "tsx --test --test-concurrency=1 ffmpeg-segment-renderer.smoke.test.ts ffmpeg-video-concatenator.smoke.test.ts render-video-step-handler.smoke.test.ts ffmpeg-audio-mixer.smoke.test.ts ffmpeg-subtitle-burner.smoke.test.ts ffmpeg-final-media-muxer.smoke.test.ts ffprobe-quality-inspector.smoke.test.ts",
+    "evidence:s9-exit": "tsx ../../scripts/run-s9-exit-evidence.mts",
+    "evidence:s9-exit:generate": "tsx ../../scripts/generate-s9-exit-evidence.mts"
+  },
+  "dependencies": {
+    "@mediapilot/application": "workspace:*",
+    "@mediapilot/audio-ffmpeg": "workspace:*",
+    "@mediapilot/domain": "workspace:*",
+    "@remotion/renderer": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.17",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.548",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3"
+  }
+}

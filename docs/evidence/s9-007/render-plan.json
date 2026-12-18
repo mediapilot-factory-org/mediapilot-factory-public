@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "render-plan.v1",
+  "renderPlanId": "s9-007-render-plan",
+  "workspaceId": "s9-007-workspace",
+  "channelProfileId": "s9-007-channel",
+  "productionRunId": "s9-007-run",
+  "versionNumber": 1,
+  "scriptVersionId": "s9-007-script",
+  "scriptContentHash": "535ae93c1d1a2125d454090cdd0192044e48fb6a80c08a179c2775d7e08eca7d",
+  "audioMaster": {
+    "generationId": "be98d26e-0dd0-8f55-8f77-e439b752840c",
+    "artifactId": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+    "artifactSha256": "704ec2beec26e57d5c55b108a3f0ad17be733e7d7e212aa1c0eefa58403c8bee",
+    "durationMs": 3000
+  },
+  "narrativeTiming": {
+    "timingId": "1cfb9cce-0c0f-816e-af0e-9ff65def864f",
+    "timingHash": "86ddda775db2c1e8940fad7c6bf1eede304dc254d92191f6cc082041a16db4c5",
+    "scriptVersionId": "s9-007-script",
+    "generationId": "be98d26e-0dd0-8f55-8f77-e439b752840c",
+    "artifactId": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+    "durationMs": 3000,
+    "units": [
+      {
+        "scriptUnitId": "s9-007-script-unit-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000
+      },
+      {
+        "scriptUnitId": "s9-007-script-unit-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000
+      },
+      {
+        "scriptUnitId": "s9-007-script-unit-3",
+        "position": 3,
+        "startMs": 2000,
+        "endMs": 3000
+      }
+    ]
+  },
+  "templateVersion": {
+    "templateVersionId": "s9-007-template",
+    "templateVersion": "1.0.0",
+    "contentHash": "968fcff5d2e4ecc5654e69d615748523d6644e2ce335ad486dc9e636ac7f0ae7"
+  },
+  "varietyPolicy": {
+    "policyVersion": "1.0.0",
+    "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+    "thresholds": {
+      "exactVisualNearbySceneDistance": 8,
+      "visualFamilyNearbySceneDistance": 4,
+      "exactVisualPlanMaximumUses": 2,
+      "visualFamilyPlanMaximumUses": 3,
+      "historicalPlanLimit": 10,
+      "visualFamilyHistoryMinimumPlans": 3
+    }
+  },
+  "scenes": [
+    {
+      "sceneId": "s9-007-scene-01",
+      "position": 1,
+      "startMs": 0,
+      "endMs": 1000,
+      "durationMs": 1000,
+      "narrativeUnitIds": [
+        "s9-007-script-unit-1"
+      ],
+      "layoutId": null,
+      "assets": []
+    },
+    {
+      "sceneId": "s9-007-scene-02",
+      "position": 2,
+      "startMs": 1000,
+      "endMs": 2000,
+      "durationMs": 1000,
+      "narrativeUnitIds": [
+        "s9-007-script-unit-2"
+      ],
+      "layoutId": null,
+      "assets": []
+    },
+    {
+      "sceneId": "s9-007-scene-03",
+      "position": 3,
+      "startMs": 2000,
+      "endMs": 3000,
+      "durationMs": 1000,
+      "narrativeUnitIds": [
+        "s9-007-script-unit-3"
+      ],
+      "layoutId": null,
+      "assets": []
+    }
+  ],
+  "status": "VALIDATED",
+  "contentHash": "e65b61b59a19b50da88c6bf55fb5a45f0fa64976ff77c759113e61b502632321",
+  "createdAt": "2026-08-09T10:10:02.000Z",
+  "validatedAt": "2026-08-09T10:10:03.000Z",
+  "frozenAt": null,
+  "supersededAt": null
+}

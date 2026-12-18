@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "s9-004-promotion-retry.v1",
+  "narrationOnly": {
+    "firstOutcome": "CREATED",
+    "retryOutcome": "REUSED",
+    "mixerCalls": 1,
+    "storedObjectCount": 2,
+    "mediaObjectKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/dad3c2a6eaec76d637ebe910d43eee2a083c610f3a372a48cb2ebb4ec1c4500d/mix.wav",
+    "manifestObjectKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/dad3c2a6eaec76d637ebe910d43eee2a083c610f3a372a48cb2ebb4ec1c4500d/mix-manifest.json"
+  },
+  "narrationPlusMusic": {
+    "firstOutcome": "CREATED",
+    "retryOutcome": "REUSED",
+    "mixerCalls": 1,
+    "storedObjectCount": 2,
+    "mediaObjectKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df/mix.wav",
+    "manifestObjectKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df/mix-manifest.json"
+  }
+}

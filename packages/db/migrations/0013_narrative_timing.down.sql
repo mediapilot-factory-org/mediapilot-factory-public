@@ -1,0 +1,14 @@
+DROP TRIGGER narrative_timings_ready_coverage ON narrative_timings;
+DROP FUNCTION validate_narrative_timing_ready();
+DROP TRIGGER narrative_timing_units_immutable ON narrative_timing_units;
+DROP FUNCTION protect_narrative_timing_unit();
+DROP TRIGGER narrative_timings_protected ON narrative_timings;
+DROP FUNCTION protect_narrative_timing();
+DROP TRIGGER narrative_timing_units_consistent ON narrative_timing_units;
+DROP FUNCTION enforce_narrative_timing_unit();
+DROP TRIGGER narrative_timings_relations_consistent ON narrative_timings;
+DROP FUNCTION enforce_narrative_timing_relations();
+DROP TABLE narrative_timing_units;
+DROP TRIGGER narrative_timings_initial_state ON narrative_timings;
+DROP FUNCTION enforce_narrative_timing_initial_state();
+DROP TABLE narrative_timings;

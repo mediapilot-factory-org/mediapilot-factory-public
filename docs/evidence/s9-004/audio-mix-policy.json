@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "audio-mix-policy.v1",
+  "policyVersion": "mediapilot.audio-mix.v2",
+  "status": "PUBLISHED",
+  "modes": {
+    "musicPresence": "OPTIONAL_EXPLICIT_EVIDENCE",
+    "narrationOnly": "NORMALIZE_AND_REMEASURE",
+    "narrationWithMusic": "DUCK_MIX_NORMALIZE_AND_REMEASURE"
+  },
+  "acceptedInputs": {
+    "narrationMimeTypes": [
+      "audio/wav"
+    ],
+    "narrationEncoding": "WAV_PCM_S16LE",
+    "musicMimeTypes": [
+      "audio/wav"
+    ]
+  },
+  "output": {
+    "encoding": "WAV_PCM_S16LE",
+    "sampleRateHertz": 24000,
+    "channels": 1,
+    "bitsPerSample": 16,
+    "channelLayout": "mono",
+    "qualityPolicyId": "audio-quality-narration",
+    "qualityPolicyVersion": "1.0.0",
+    "qualityPolicyContentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53"
+  },
+  "music": {
+    "gainDb": -20,
+    "fadeScope": "MUSIC_STEM",
+    "fadeInMs": 250,
+    "fadeOutMs": 500,
+    "durationStrategy": "LOOP_THEN_TRIM_EXACT",
+    "shorterThanTarget": "LOOP_FROM_START",
+    "equalToTarget": "TRIM_EXACT",
+    "longerThanTarget": "TRIM_END",
+    "padding": "FORBIDDEN"
+  },
+  "ducking": {
+    "algorithm": "FFMPEG_SIDECHAINCOMPRESS",
+    "sidechain": "NARRATION",
+    "target": "MUSIC_STEM",
+    "threshold": 0.02,
+    "ratio": 8,
+    "attackMs": 20,
+    "releaseMs": 250,
+    "detectorWindowMs": 20,
+    "narrationActiveThresholdDbfs": -35,
+    "stableWindowMs": 100,
+    "minimumAttenuationDb": 6,
+    "maximumObservedAttackMs": 100,
+    "maximumObservedReleaseMs": 500,
+    "returnToleranceDb": 2,
+    "compressorTailStrategy": "ZERO_EXTEND_FILTER_LATENCY_THEN_TRIM_EXACT"
+  },
+  "normalization": {
+    "strategy": "TWO_PASS_EBU_R128_AFTER_MIX",
+    "analysis": "FFMPEG_AUDIO_QUALITY_PROCESSOR",
+    "finalConversion": "PCM_S16LE_MONO_24000HZ"
+  },
+  "duration": {
+    "source": "VERIFIED_RENDER_PLAN_VIDEO_MASTER",
+    "musicAlignment": "START_AT_ZERO",
+    "toleranceMs": 1
+  },
+  "silence": {
+    "entirelySilent": "FORBIDDEN",
+    "maximumLeadingMs": 500,
+    "maximumTrailingMs": 500,
+    "maximumInternalMs": 1000
+  },
+  "qualityAcceptance": {
+    "decisions": [
+      "PASS",
+      "WARNING"
+    ],
+    "maximumClippedSampleCount": 0,
+    "minimumLoudnessRangeLu": 0,
+    "maximumLoudnessRangeLu": 14,
+    "normalizationIntegratedToleranceLu": 1,
+    "normalizationTruePeakToleranceDb": 1,
+    "normalizationLoudnessRangeToleranceLu": 1
+  },
+  "rights": {
+    "usePurpose": "PUBLICATION",
+    "platform": "YOUTUBE",
+    "territory": "WORLDWIDE",
+    "transformations": [
+      "AUDIO_MIX",
+      "DUCKING",
+      "GAIN",
+      "LOOP",
+      "NORMALIZE",
+      "TRIM"
+    ],
+    "attributionApplied": false
+  },
+  "bounds": {
+    "maximumInputBytes": 134217728,
+    "maximumOutputBytes": 134217728,
+    "maximumManifestBytes": 4194304,
+    "processTimeoutMs": 120000,
+    "maximumCapturedOutputBytes": 65536,
+    "globalConcurrency": 1
+  },
+  "contentHash": "4d681bd350a268163193e9d07654c9ea9ca2fe9d42e76ec4b99779e7566cb555"
+}

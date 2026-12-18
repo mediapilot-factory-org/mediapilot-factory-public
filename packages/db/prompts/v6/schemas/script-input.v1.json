@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mediapilot://prompts/script/input/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "angle",
+    "promise",
+    "whyNow",
+    "viewerValue",
+    "approvedFacts",
+    "audience",
+    "targetDurationMinutes"
+  ],
+  "properties": {
+    "angle": { "type": "string", "minLength": 1 },
+    "promise": { "type": "string", "minLength": 1 },
+    "whyNow": { "type": "string", "minLength": 1 },
+    "viewerValue": { "type": "string", "minLength": 1 },
+    "approvedFacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "audience": { "type": "string", "minLength": 1 },
+    "targetDurationMinutes": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 8
+    },
+    "editorialRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tone": { "type": "string", "minLength": 1 },
+        "forbiddenPatterns": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

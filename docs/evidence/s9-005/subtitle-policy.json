@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "subtitle-render-policy.v1",
+  "policyVersion": "mediapilot.subtitle-render.v1",
+  "status": "PUBLISHED",
+  "intermediateFormat": "ASS_V4PLUS",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "safeZones": [
+    {
+      "name": "INTRO",
+      "x": 180,
+      "y": 100,
+      "width": 1560,
+      "height": 200
+    },
+    {
+      "name": "BODY",
+      "x": 120,
+      "y": 700,
+      "width": 1680,
+      "height": 260
+    },
+    {
+      "name": "OUTRO",
+      "x": 180,
+      "y": 800,
+      "width": 1560,
+      "height": 200
+    }
+  ],
+  "templateBindings": [
+    {
+      "zone": "INTRO",
+      "layoutId": "layout-intro",
+      "typographyId": "type-intro"
+    },
+    {
+      "zone": "BODY",
+      "layoutId": "layout-body",
+      "typographyId": "type-body"
+    },
+    {
+      "zone": "OUTRO",
+      "layoutId": "layout-outro",
+      "typographyId": "type-outro"
+    }
+  ],
+  "typography": {
+    "fontFamily": "DejaVu Sans",
+    "fontStyle": "Book",
+    "fontFilePath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "fontDirectoryPath": "/usr/share/fonts/truetype/dejavu",
+    "fontFileSha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "fallbackFamilies": [],
+    "fallbackBehaviour": "FORBIDDEN",
+    "fontSizePx": 52,
+    "outlinePx": 3,
+    "shadowPx": 1,
+    "primaryColourAss": "&H00FFFFFF",
+    "outlineColourAss": "&H00101010",
+    "alignment": 2
+  },
+  "geometry": {
+    "assWrapStyle": 2,
+    "maximumGlyphAdvancePx": 64,
+    "maximumLineBoxHeightPx": 72,
+    "maximumRenderedLineWidthPx": 1543,
+    "maximumRenderedCueHeightPx": 151
+  },
+  "segmentation": {
+    "maximumCueCount": 2000,
+    "maximumTrackBytes": 262144,
+    "maximumCueTextCodePoints": 48,
+    "maximumLineCodePoints": 24,
+    "maximumLines": 2,
+    "minimumCueDurationMs": 1000,
+    "maximumCueDurationMs": 7000,
+    "wordBoundaryOnly": true,
+    "unicodeNormalization": "NFC",
+    "sourceLanguage": "fr",
+    "glyphRepertoire": "DEJAVU_SANS_FRENCH_MVP_V1"
+  },
+  "security": {
+    "controlCharacters": "REJECT",
+    "assOverrideTags": "REJECT",
+    "externalAttachments": "FORBIDDEN",
+    "fontSource": "PINNED_RUNTIME_ALLOWLIST"
+  },
+  "bounds": {
+    "maximumMasterBytes": 536870912,
+    "maximumOutputBytes": 536870912,
+    "maximumCapturedOutputBytes": 65536,
+    "processTimeoutMs": 120000,
+    "globalConcurrency": 1
+  },
+  "contentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3"
+}

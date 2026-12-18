@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "s9-promotion-crash-proof.v1",
+  "scenarioId": "S9-009-002",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "43623c165674453c704d521c112bc4a91aced63fd8ca27cb6799b818325ed56c",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "artifact-promotion-crash",
+        "sourceHarness": "packages/application/tests/artifact-manifest.test.ts",
+        "fragmentContentHash": "8be23a21633be58e7782828a607598d0908b099a1f7a63bff2ed18d9b6e227e7"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "ARTIFACT_MANIFEST",
+    "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+    "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+    "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+    "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+    "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+  },
+  "authorityBefore": {
+    "family": "ARTIFACT_MANIFEST",
+    "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+    "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+    "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+    "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+    "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+  },
+  "authorityAfter": {
+    "family": "ARTIFACT_MANIFEST",
+    "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+    "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+    "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+    "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+    "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+  },
+  "fault": {
+    "type": "UNKNOWN_ACK_OBJECT_PRESENT",
+    "observed": "PUT_THROW_AFTER_COMMIT"
+  },
+  "processOrStorageResult": {
+    "kind": "STORAGE",
+    "observed": "EXACT_MANIFEST_RECONCILED_AND_REUSED",
+    "classification": "RECONCILIATION_REQUIRED"
+  },
+  "reconciliationOperations": [
+    "HEAD_EXACT",
+    "GET_EXACT",
+    "CANONICAL_REHYDRATION"
+  ],
+  "counters": {
+    "putAttempts": 1,
+    "committedWrites": 1,
+    "reuseOrReconciliationCount": 1,
+    "overwriteCount": 0,
+    "durableCardinality": 1
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "ACK_UNKNOWN_OBJECT_PRESENT",
+    "afterReconciliation": "EXACT_MANIFEST_PROVED",
+    "afterRetry": "REUSED_WITHOUT_RENDER_OR_MUX"
+  },
+  "observations": {
+    "firstOutcome": "REUSED",
+    "retryOutcome": "REUSED",
+    "newRenderCalls": 0,
+    "newMuxCalls": 0
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0
+}

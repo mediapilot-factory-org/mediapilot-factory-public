@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "audio-quality-manifest.v1",
+  "assessmentId": "8e0c4f22-9e22-8bd2-bbb8-003254ddf5f7",
+  "assessmentSchemaVersion": "audio-quality-assessment.v1",
+  "assessmentHash": "92f5c14f347d49ac8f444b899b1a5159f7876ae4ec0ba25a0ab708f051367d13",
+  "workspaceId": "s9-007-workspace",
+  "generationId": "be98d26e-0dd0-8f55-8f77-e439b752840c",
+  "artifactId": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+  "policyId": "audio-quality-narration",
+  "policyVersion": "1.0.0",
+  "policyHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+  "inputMeasurements": {
+    "durationMs": 3000,
+    "sampleFrames": 72000,
+    "samplePeakDbfs": -24.29,
+    "truePeakDbtp": -2,
+    "integratedLoudnessLufs": -23,
+    "loudnessRangeLu": 7,
+    "silenceThresholdDbfs": -50,
+    "silenceWindowMs": 100,
+    "leadingSilenceMs": 0,
+    "trailingSilenceMs": 0,
+    "internalSilences": [],
+    "totalSilenceMs": 0,
+    "silenceRatio": 0,
+    "fullScaleSampleCount": 0,
+    "clippedSampleCount": 0,
+    "entirelySilent": false
+  },
+  "outputMeasurements": {
+    "durationMs": 3000,
+    "sampleFrames": 72000,
+    "samplePeakDbfs": -24.29,
+    "truePeakDbtp": -2,
+    "integratedLoudnessLufs": -23,
+    "loudnessRangeLu": 7,
+    "silenceThresholdDbfs": -50,
+    "silenceWindowMs": 100,
+    "leadingSilenceMs": 0,
+    "trailingSilenceMs": 0,
+    "internalSilences": [],
+    "totalSilenceMs": 0,
+    "silenceRatio": 0,
+    "fullScaleSampleCount": 0,
+    "clippedSampleCount": 0,
+    "entirelySilent": false
+  },
+  "scriptEstimatedDurationMs": 3000,
+  "normalizationApplied": true,
+  "normalizationMode": "TWO_PASS",
+  "processorProof": {
+    "implementationVersion": "s9-007-deterministic-audio-quality-v1",
+    "commandPolicyVersion": "s9-007-deterministic-audio-quality-policy-v1",
+    "measurementStandard": "ITU-R_BS_1770-4"
+  },
+  "firstPass": {
+    "integratedLoudnessLufs": -23,
+    "truePeakDbtp": -2,
+    "loudnessRangeLu": 7,
+    "thresholdLufs": -33,
+    "targetOffsetLu": 0
+  },
+  "secondPass": {
+    "integratedLoudnessLufs": -23,
+    "truePeakDbtp": -2,
+    "loudnessRangeLu": 7,
+    "thresholdLufs": -33,
+    "targetOffsetLu": 0
+  },
+  "ruleResults": [
+    {
+      "ruleKey": "audio.full_scale_samples",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "INPUT",
+      "impact": "EVIDENCE",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_FULL_SCALE_PASS",
+      "measured": {
+        "count": 0
+      },
+      "threshold": {
+        "maximum": 0
+      }
+    },
+    {
+      "ruleKey": "audio.true_peak",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "INPUT",
+      "impact": "EVIDENCE",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_TRUE_PEAK_PASS",
+      "measured": {
+        "truePeakDbtp": -2
+      },
+      "threshold": {
+        "maximumDbtp": -1
+      }
+    },
+    {
+      "ruleKey": "audio.full_scale_samples",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_FULL_SCALE_PASS",
+      "measured": {
+        "count": 0
+      },
+      "threshold": {
+        "maximum": 0
+      }
+    },
+    {
+      "ruleKey": "audio.true_peak",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_TRUE_PEAK_PASS",
+      "measured": {
+        "truePeakDbtp": -2
+      },
+      "threshold": {
+        "maximumDbtp": -1
+      }
+    },
+    {
+      "ruleKey": "audio.integrated_loudness",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_LOUDNESS_PASS",
+      "measured": {
+        "integratedLoudnessLufs": -23
+      },
+      "threshold": {
+        "targetLufs": -23,
+        "toleranceLu": 1
+      }
+    },
+    {
+      "ruleKey": "audio.silence.leading",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_SILENCE_LEADING_PASS",
+      "measured": {
+        "durationMs": 0
+      },
+      "threshold": {
+        "failAboveMs": 1000,
+        "warningAboveMs": 500
+      }
+    },
+    {
+      "ruleKey": "audio.silence.trailing",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_SILENCE_TRAILING_PASS",
+      "measured": {
+        "durationMs": 0
+      },
+      "threshold": {
+        "failAboveMs": 1000,
+        "warningAboveMs": 500
+      }
+    },
+    {
+      "ruleKey": "audio.silence.internal",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_SILENCE_INTERNAL_PASS",
+      "measured": {
+        "durationMs": 0
+      },
+      "threshold": {
+        "failAboveMs": 1500,
+        "warningAboveMs": 1000
+      }
+    },
+    {
+      "ruleKey": "audio.duration.standard",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "REVIEW",
+      "decision": "WARNING",
+      "explanationCode": "AUDIO_DURATION_STANDARD_REVIEW_REQUIRED",
+      "measured": {
+        "durationMs": 3000
+      },
+      "threshold": {
+        "maximumDesiredMs": 600000,
+        "minimumDesiredMs": 510000
+      }
+    },
+    {
+      "ruleKey": "audio.duration.script_estimate_delta",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "EVIDENCE",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_DURATION_SCRIPT_ESTIMATE_RECORDED",
+      "measured": {
+        "absoluteDeltaMs": 0,
+        "actualDurationMs": 3000,
+        "actualToEstimateRatio": 1,
+        "estimatedDurationMs": 3000
+      },
+      "threshold": {
+        "decisionThreshold": null
+      }
+    },
+    {
+      "ruleKey": "audio.duration.normalization_preservation",
+      "ruleVersion": "audio-quality-rule.v1",
+      "phase": "OUTPUT",
+      "impact": "BLOCKING",
+      "decision": "PASS",
+      "explanationCode": "AUDIO_DURATION_PRESERVED",
+      "measured": {
+        "durationDeltaMs": 0,
+        "frameDelta": 0
+      },
+      "threshold": {
+        "maximumDurationDeltaMs": 1,
+        "maximumFrameDelta": 24
+      }
+    }
+  ],
+  "decision": "WARNING",
+  "requiresReview": true,
+  "audioSha256": "704ec2beec26e57d5c55b108a3f0ad17be733e7d7e212aa1c0eefa58403c8bee",
+  "audioSizeBytes": 144044,
+  "audioDurationMs": 3000,
+  "correlationId": "s9-007-correlation",
+  "stepRunId": "s9-007-audio-master-step",
+  "attemptNumber": 1,
+  "createdAt": "2026-08-09T12:00:00.000Z"
+}

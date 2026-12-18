@@ -1,0 +1,36 @@
+{
+  "name": "@mediapilot/audio-ffmpeg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FFmpeg adapter for provider-neutral audio quality processing",
+  "type": "module",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsx --test tests/**/*.test.ts",
+    "test:smoke": "tsx --test tests/ffmpeg-audio-quality.smoke.test.ts"
+  },
+  "dependencies": {
+    "@mediapilot/application": "workspace:*",
+    "@mediapilot/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3"
+  }
+}

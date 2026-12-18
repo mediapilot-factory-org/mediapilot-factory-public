@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "subtitle-font-proof.v1",
+  "policy": {
+    "fontFamily": "DejaVu Sans",
+    "fontStyle": "Book",
+    "fontFilePath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "fontDirectoryPath": "/usr/share/fonts/truetype/dejavu",
+    "fontFileSha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "fallbackFamilies": [],
+    "fallbackBehaviour": "FORBIDDEN",
+    "fontSizePx": 52,
+    "outlinePx": 3,
+    "shadowPx": 1,
+    "primaryColourAss": "&H00FFFFFF",
+    "outlineColourAss": "&H00101010",
+    "alignment": 2
+  },
+  "observed": {
+    "fallbackUsed": false,
+    "family": "DejaVu Sans",
+    "filePath": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "fileSha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "style": "Book"
+  },
+  "fontconfig": "DejaVu Sans|Book|/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "checksum": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280  /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "libassSelection": "fontselect: (DejaVu Sans, 400, 0) -> DejaVuSans, 0, DejaVuSans",
+  "localRuntimeOnly": true,
+  "systemFallbackForbidden": true
+}

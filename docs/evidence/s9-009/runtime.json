@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "s9-runtime-evidence.v2",
+  "runtime": {
+    "schemaVersion": "video-ffmpeg-runtime-proof.v1",
+    "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+    "ffmpegVersion": "8.1",
+    "ffprobeVersion": "8.1",
+    "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "imageDigest": "57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "platform": "linux",
+    "architecture": "amd64",
+    "capabilities": [
+      "encoder:libx264",
+      "filter:crop",
+      "filter:format",
+      "filter:scale",
+      "filter:zoompan",
+      "format:lavfi",
+      "protocol:file"
+    ],
+    "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+    "reportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "actualScenarioIds": [
+    "S9-009-001",
+    "S9-009-007",
+    "S9-009-008",
+    "S9-009-009",
+    "S9-009-010"
+  ]
+}

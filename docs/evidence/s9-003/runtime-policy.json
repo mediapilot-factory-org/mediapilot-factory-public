@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "video-ffmpeg-runtime-report.v1",
+  "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+  "ffmpegVersion": "8.1",
+  "ffprobeVersion": "8.1",
+  "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+  "imageTag": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404",
+  "imageDigest": "sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+  "platform": "linux",
+  "architecture": "amd64",
+  "capabilities": [
+    "encoder:libx264",
+    "filter:crop",
+    "filter:format",
+    "filter:scale",
+    "filter:zoompan",
+    "format:lavfi",
+    "protocol:file"
+  ],
+  "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+  "proofCommands": [
+    "ffmpeg -version",
+    "ffprobe -version",
+    "ffmpeg -hide_banner -encoders",
+    "ffmpeg -hide_banner -filters",
+    "ffmpeg -hide_banner -formats",
+    "ffmpeg -hide_banner -protocols"
+  ],
+  "proofOutputFingerprints": [
+    {
+      "name": "ffmpeg-version",
+      "executable": "ffmpeg",
+      "arguments": [
+        "-version"
+      ],
+      "normalizedOutputBytes": 1562,
+      "normalizedOutputSha256": "bb858efbbc9875221015303b564dea0f9fdb735763f04d7f1d02e80cc2eb32f2"
+    },
+    {
+      "name": "ffprobe-version",
+      "executable": "ffprobe",
+      "arguments": [
+        "-version"
+      ],
+      "normalizedOutputBytes": 1537,
+      "normalizedOutputSha256": "ca87c5fbe31a896d59fae08b6dfbc4e97c00be92b2c90c44a7d29f422ee4fd68"
+    },
+    {
+      "name": "ffmpeg-encoders",
+      "executable": "ffmpeg",
+      "arguments": [
+        "-hide_banner",
+        "-encoders"
+      ],
+      "normalizedOutputBytes": 4850,
+      "normalizedOutputSha256": "f4bb7c3711630af4212cb22ef887adb96a5e2d8120612be1b8c390c5b594619b"
+    },
+    {
+      "name": "ffmpeg-filters",
+      "executable": "ffmpeg",
+      "arguments": [
+        "-hide_banner",
+        "-filters"
+      ],
+      "normalizedOutputBytes": 20150,
+      "normalizedOutputSha256": "afa63e3d072f4230b4a9bbaf21a99fe01ffc24d9cd8344e5b7e08819ac219317"
+    },
+    {
+      "name": "ffmpeg-formats",
+      "executable": "ffmpeg",
+      "arguments": [
+        "-hide_banner",
+        "-formats"
+      ],
+      "normalizedOutputBytes": 4741,
+      "normalizedOutputSha256": "971a20cb570a0dc7ce2e379487697581843c4893cfe9a0047a82bfc23dcd59af"
+    },
+    {
+      "name": "ffmpeg-protocols",
+      "executable": "ffmpeg",
+      "arguments": [
+        "-hide_banner",
+        "-protocols"
+      ],
+      "normalizedOutputBytes": 608,
+      "normalizedOutputSha256": "b0d6c302eec145a87d3a3954f72285e422383b0cedf913bbf18f6b568af9cfeb"
+    }
+  ],
+  "contentHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+}

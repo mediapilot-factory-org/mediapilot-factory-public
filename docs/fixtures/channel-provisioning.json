@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "channel-provisioning-pack.v1",
+  "profileVersion": 3,
+  "name": "Fixture channel",
+  "proposedHandle": null,
+  "description": null,
+  "niche": "Histoire de l’IA et de la technologie",
+  "language": "fr-FR",
+  "country": "FR",
+  "timezone": "Europe/Paris",
+  "format": {
+    "minimumMinutes": 8,
+    "maximumMinutes": 12,
+    "aspectRatio": "16:9",
+    "height": 1080
+  },
+  "settings": {
+    "strategy": {
+      "targetAudience": "Public francophone curieux de technologie et de son histoire",
+      "editorialPromise": "Comprendre les histoires, batailles et innovations qui façonnent l’IA et la technologie.",
+      "contentPillars": [
+        "Histoire des innovations",
+        "Batailles technologiques",
+        "Recherche et usages de l’IA"
+      ],
+      "editorialStyle": "Documentaire narratif, précis, accessible et sourcé",
+      "editorialConstraints": [
+        "Préparation éditoriale via Codex",
+        "Aucun secours éditorial par API payante"
+      ]
+    },
+    "voiceProfileKey": null,
+    "templateKey": null,
+    "sourcePriorities": [
+      "Archives primaires",
+      "Publications scientifiques",
+      "Documentation officielle"
+    ],
+    "releasesPerMonth": 4,
+    "budget": {
+      "currency": "USD",
+      "targetMinor": 10,
+      "maximumMinor": 15
+    },
+    "rightsPolicy": "VERIFIED_PER_USE",
+    "retention": {
+      "publishedMediaDays": 7,
+      "retainedImagesDaysSinceLastUse": 90,
+      "unselectedResourcesDays": 7
+    }
+  },
+  "missing": [
+    "description",
+    "proposedHandle",
+    "voiceProfileKey",
+    "templateKey"
+  ],
+  "steps": [
+    {
+      "label": "Créer une chaîne avec le compte attendu",
+      "url": "https://www.youtube.com/create_channel"
+    },
+    {
+      "label": "Renseigner l’identité préparée",
+      "url": "https://support.google.com/youtube/answer/1646861?hl=fr"
+    },
+    {
+      "label": "Connecter la chaîne dans MediaPilot"
+    },
+    {
+      "label": "Confirmer le test privé avant activation"
+    }
+  ]
+}

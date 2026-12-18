@@ -1,0 +1,11 @@
+# The exact deterministic audio-generation identity of the synthetic S9-007 corpus.
+# Retain the default Gitleaks rules for every other value and path.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic S9-007 artifact identity (non-credential)"
+condition = "AND"
+regexTarget = "secret"
+paths = ['(?:^|/)docs/evidence/s9-007/(?:audio-master\.promotion|audio-master\.manifest|audio-mix\.manifest|artifact-manifest|audio-master\.generation)\.json$']
+regexes = ['^amg-v1-f84b0f1925df7b36243b336898aa755dcc7961940f3529abeb22863f59cef20c$']

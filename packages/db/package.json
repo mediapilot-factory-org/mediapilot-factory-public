@@ -1,0 +1,61 @@
+{
+  "name": "@mediapilot/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MediaPilot Factory PostgreSQL access and migrations",
+  "type": "module",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./render-video-continuation": {
+      "types": "./dist/workflow/postgres-render-video-continuation.repository.d.ts",
+      "import": "./dist/workflow/postgres-render-video-continuation.repository.js"
+    }
+  },
+  "files": [
+    "dist",
+    "migrations",
+    "prompts"
+  ],
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "migrate:up": "tsx src/cli/migrate.ts up",
+    "migrate:down": "tsx src/cli/migrate.ts down",
+    "bootstrap:initial-production": "node dist/cli/bootstrap-initial-production-authority.js",
+    "credential:recover": "node dist/cli/recover-api-credential.js",
+    "credential:reconcile": "node dist/cli/reconcile-api-credential.js",
+    "credential:preflight": "node dist/cli/preflight-api-credential.js",
+    "g03:receipts": "node scripts/g03-erasure-receipts.mjs",
+    "seed": "tsx src/cli/seed.ts",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts tests/**/*.test.ts",
+    "workflow:publish:v1": "tsx src/cli/publish-workflow-v1.ts",
+    "workflow:publish:pre-s11-v2": "tsx src/cli/publish-workflow-pre-s11-v2.ts",
+    "prompts:publish:v1": "tsx src/cli/publish-prompts-v1.ts",
+    "prompts:publish:script-v2": "tsx src/cli/publish-script-prompt-v2.ts",
+    "prompts:publish:script-v3": "tsx src/cli/publish-script-prompt-v3.ts",
+    "prompts:publish:script-v4": "tsx src/cli/publish-script-prompt-v4.ts",
+    "prompts:publish:script-v5": "tsx src/cli/publish-script-prompt-v5.ts",
+    "prompts:publish:script-v6": "tsx src/cli/publish-script-prompt-v6.ts",
+    "workflow:publish:s11-private-v1": "node dist/cli/publish-workflow-s11-private-v1.js"
+  },
+  "dependencies": {
+    "@mediapilot/application": "workspace:*",
+    "@mediapilot/domain": "workspace:*",
+    "kysely": "0.29.3",
+    "pg": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/pg": "8.20.0",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3"
+  }
+}

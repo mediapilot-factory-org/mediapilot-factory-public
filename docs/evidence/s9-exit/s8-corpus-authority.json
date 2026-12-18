@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "s9-exit-s8-corpus-authority.v1",
+  "corpus": "docs/evidence/s8-007",
+  "corpusContentHash": "5558918a9498c26bdb5f9988d08c6084d4e1e1a6f99b7c7ab2adf5e19f40ed79",
+  "historicalPassCount": 2,
+  "cases": [
+    {
+      "caseId": "01-multi-slot-pass",
+      "freezeFile": "docs/evidence/s8-007/01-multi-slot-pass.freeze.json",
+      "reportFile": "docs/evidence/s8-007/01-multi-slot-pass.report.json",
+      "freezeFileSha256": "efa09f56ad892e05289828e508e43379cd5a76f7b30dfd3621bf732024ccf9bf",
+      "reportFileSha256": "142a8c6fc22f816965987365ee89cd79404f3f72f91e7b57a02d715078131b31",
+      "renderPlanId": "validation-multi-plan",
+      "sourceRenderPlanContentHash": "12e1302badfdca0951eaa79d57ebcc43c5ac951cf8d9a71e490360ae04ad4fde",
+      "freezeIdentity": "3f0531b6d9258dca42544c2f5878d961498718f6bcb3b642f06349f22fe8928a",
+      "freezeContentHash": "0ff5f5a7e1a3e2880b9fdb0747f17f3aa59b0c21285cd894c041861870b6b1db",
+      "validationReportContentHash": "539418a40d55f30ab721e2e8e3c4721b53f77a7f0549b5e5c4da26da51c4e5b2",
+      "verdict": "PASS"
+    },
+    {
+      "caseId": "02-template-only-pass",
+      "freezeFile": "docs/evidence/s8-007/02-template-only-pass.freeze.json",
+      "reportFile": "docs/evidence/s8-007/02-template-only-pass.report.json",
+      "freezeFileSha256": "45f13e035abc19c0b92aba2991d65ae27e6e3355b4fbc47f381a1b1ca39de947",
+      "reportFileSha256": "f7e30408ae2e31700d779aca45114ccb467344354297fb8891b42848b893392a",
+      "renderPlanId": "validation-plan",
+      "sourceRenderPlanContentHash": "c7a8cb225984c6ff6afc6107c708260953dc3cee079435d83d73c0a4a9124060",
+      "freezeIdentity": "bc8fcddaca762630fdf932a91eeb850f187a036ce5a1afc8db862225abc183f4",
+      "freezeContentHash": "1d74294d93bdc534af68c7ca43e9cc2d23212254b14f5659b524758563522ff1",
+      "validationReportContentHash": "e176894083dd3c239afb18e8b2150e57884f7ab03bd578aa3eeb861fe992ca24",
+      "verdict": "PASS"
+    },
+    {
+      "caseId": "03-invalid-fail",
+      "freezeFile": "docs/evidence/s8-007/03-invalid-fail.freeze.json",
+      "reportFile": "docs/evidence/s8-007/03-invalid-fail.report.json",
+      "freezeFileSha256": "5e2c56e04ab4fd6cdab5886131b9123915b0a74485e7e4918c1ddad211dcb890",
+      "reportFileSha256": "13b511552eec996d087f20d3a6da56930a34b4d2f751997c4c0d031bef7461f4",
+      "renderPlanId": "validation-multi-plan",
+      "sourceRenderPlanContentHash": "12e1302badfdca0951eaa79d57ebcc43c5ac951cf8d9a71e490360ae04ad4fde",
+      "freezeIdentity": "3f0531b6d9258dca42544c2f5878d961498718f6bcb3b642f06349f22fe8928a",
+      "freezeContentHash": "0ff5f5a7e1a3e2880b9fdb0747f17f3aa59b0c21285cd894c041861870b6b1db",
+      "validationReportContentHash": "9951e2a9c72e398e0894ce44cac65cd90dc499fa5040edace25ca0b952ce79e1",
+      "verdict": "FAIL"
+    }
+  ]
+}

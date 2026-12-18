@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "video-master-manifest.v1",
+  "masterIdentity": "video-master.v1:a5bce11a3b967a0fb29008ab0fa32a2df0eb932753967784aa6f64e92f8037dd",
+  "identityContent": {
+    "schemaVersion": "video-master-identity.v1",
+    "workspaceId": "s9-005-workspace",
+    "channelProfileId": "s9-005-channel",
+    "renderPlanId": "s9-005-plan",
+    "freezeIdentity": "1ed4788065b85a4e57c6138cf35ab5026b2720d6636faa9f034a23673b7e5f0f",
+    "freezeContentHash": "83e2110418e509064b8ff4bf55a615c5afb2d448730696515bb402af67cd2219",
+    "validationReportContentHash": "102283486cd032d43732dd8fa52493694512c6af505f741e11c75bda6de30d46",
+    "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+    "concatPolicyContentHash": "e556b260edca59bca603f97529b2ade9324eb4ffafcae0b85bf9bcb5979f3386",
+    "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+    "segments": [
+      {
+        "sceneId": "s9-005-scene-1",
+        "position": 1,
+        "frameCount": 30,
+        "durationMs": 1000,
+        "renderIdentity": "segment-render.v1:d0af17a5df1aba9889c90916aca314ad5e978eb121c68a83f9a145fe7a457a17",
+        "manifestContentHash": "0e09c1186289be7ff65211f4aee0dfd7c8e2f61992876f74650f5bb06d280cd0",
+        "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "outputBytes": 4370
+      },
+      {
+        "sceneId": "s9-005-scene-2",
+        "position": 2,
+        "frameCount": 30,
+        "durationMs": 1000,
+        "renderIdentity": "segment-render.v1:d03362416f64d8245691a0b27676584764ef7a996667a3fcde2869feb9c1570e",
+        "manifestContentHash": "e02548341b18f5c78412c892b0518ec12e1cc88049514cc72aa81bba10de28db",
+        "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "outputBytes": 4370
+      },
+      {
+        "sceneId": "s9-005-scene-3",
+        "position": 3,
+        "frameCount": 30,
+        "durationMs": 1000,
+        "renderIdentity": "segment-render.v1:cfcbb874c234956c00e346c505b9636117814173ed88f02c5b7ae5530b59ab24",
+        "manifestContentHash": "abf6f93816ccb9f3a985cd0af665214e18a31d4148b563183393916fb1944305",
+        "outputSha256": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "outputBytes": 4370
+      }
+    ],
+    "identity": "video-master.v1:a5bce11a3b967a0fb29008ab0fa32a2df0eb932753967784aa6f64e92f8037dd"
+  },
+  "outputSha256": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+  "outputBytes": 11582,
+  "media": {
+    "codecName": "h264",
+    "profile": "High",
+    "level": 40,
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000",
+    "frameCount": 90,
+    "durationMs": 3000,
+    "audioStreamCount": 0,
+    "startTimeMs": 0,
+    "timeline": {
+      "schemaVersion": "video-master-timeline-proof.v1",
+      "timeBase": "1/90000",
+      "packetCount": 90,
+      "firstDtsTicks": -6000,
+      "lastDtsTicks": 261000,
+      "packetDtsMonotonic": true,
+      "frameDurationTicks": 3000,
+      "frameCount": 90,
+      "firstFrame": {
+        "index": 0,
+        "timestampTicks": 0,
+        "durationTicks": 3000
+      },
+      "lastFrame": {
+        "index": 89,
+        "timestampTicks": 267000,
+        "durationTicks": 3000
+      },
+      "presentationContinuous": true,
+      "boundaries": [
+        {
+          "afterScenePosition": 1,
+          "expectedCumulativeFrame": 30,
+          "expectedTimestampTicks": 90000,
+          "observedFrameBefore": {
+            "index": 29,
+            "timestampTicks": 87000,
+            "durationTicks": 3000
+          },
+          "observedFrameAfter": {
+            "index": 30,
+            "timestampTicks": 90000,
+            "durationTicks": 3000
+          },
+          "deviationTicks": 0,
+          "verdict": "PASS"
+        },
+        {
+          "afterScenePosition": 2,
+          "expectedCumulativeFrame": 60,
+          "expectedTimestampTicks": 180000,
+          "observedFrameBefore": {
+            "index": 59,
+            "timestampTicks": 177000,
+            "durationTicks": 3000
+          },
+          "observedFrameAfter": {
+            "index": 60,
+            "timestampTicks": 180000,
+            "durationTicks": 3000
+          },
+          "deviationTicks": 0,
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  "contentHash": "74f73fea9d024aa75f716f1d26dd17303594f5fc8b1d85dc3d068019fe19ae4b"
+}

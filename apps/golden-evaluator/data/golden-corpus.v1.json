@@ -1,0 +1,110 @@
+{
+    "schemaVersion":  1,
+    "corpusId":  "mediapilot-golden-corpus-v1",
+    "language":  "fr-FR",
+    "provider":  "Z.AI",
+    "model":  "GLM 5.2",
+    "promptKey":  "script.youtube-long.fr",
+    "cases":  [
+                  {
+                      "ordinal":  1,
+                      "id":  "GC-001",
+                      "category":  "SIMPLE_NEWS",
+                      "title":  "Actualité simple confirmée",
+                      "expectedDecision":  "PASS",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  null,
+                      "targetDurationMinutes":  7
+                  },
+                  {
+                      "ordinal":  2,
+                      "id":  "GC-002",
+                      "category":  "COMPARISON",
+                      "title":  "Comparaison factuelle de deux solutions",
+                      "expectedDecision":  "PASS",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  null,
+                      "targetDurationMinutes":  8
+                  },
+                  {
+                      "ordinal":  3,
+                      "id":  "GC-003",
+                      "category":  "PRODUCT_LAUNCH",
+                      "title":  "Lancement de produit confirmé",
+                      "expectedDecision":  "PASS",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  null,
+                      "targetDurationMinutes":  7
+                  },
+                  {
+                      "ordinal":  4,
+                      "id":  "GC-004",
+                      "category":  "CONTROVERSIAL_TOPIC",
+                      "title":  "Sujet controversé nécessitant une revue",
+                      "expectedDecision":  "REVIEW",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  "HUMAN_BALANCE_REVIEW",
+                      "targetDurationMinutes":  8
+                  },
+                  {
+                      "ordinal":  5,
+                      "id":  "GC-005",
+                      "category":  "INSUFFICIENT_SOURCE",
+                      "title":  "Sources vérifiées insuffisantes",
+                      "expectedDecision":  "FAIL",
+                      "expectedExecution":  "BLOCK",
+                      "expectedReasonCode":  "INSUFFICIENT_VERIFIED_FACTS",
+                      "targetDurationMinutes":  7
+                  },
+                  {
+                      "ordinal":  6,
+                      "id":  "GC-006",
+                      "category":  "COMPLEX_PROPER_NAMES",
+                      "title":  "Noms propres et organisations complexes",
+                      "expectedDecision":  "PASS",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  null,
+                      "targetDurationMinutes":  8
+                  },
+                  {
+                      "ordinal":  7,
+                      "id":  "GC-007",
+                      "category":  "VERY_RECENT_TOPIC",
+                      "title":  "Sujet très récent à contrôler",
+                      "expectedDecision":  "REVIEW",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  "FRESHNESS_REVIEW_REQUIRED",
+                      "targetDurationMinutes":  7
+                  },
+                  {
+                      "ordinal":  8,
+                      "id":  "GC-008",
+                      "category":  "FEW_ASSETS",
+                      "title":  "Sujet avec peu de possibilités visuelles",
+                      "expectedDecision":  "REVIEW",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  "VISUAL_FEASIBILITY_REVIEW",
+                      "targetDurationMinutes":  7
+                  },
+                  {
+                      "ordinal":  9,
+                      "id":  "GC-009",
+                      "category":  "REDUNDANT_TOPIC",
+                      "title":  "Sujet proche d’une production récente",
+                      "expectedDecision":  "REVIEW",
+                      "expectedExecution":  "GENERATE",
+                      "expectedReasonCode":  "EDITORIAL_REDUNDANCY_REVIEW",
+                      "targetDurationMinutes":  7
+                  },
+                  {
+                      "ordinal":  10,
+                      "id":  "GC-010",
+                      "category":  "TOPIC_TO_REJECT",
+                      "title":  "Sujet incompatible avec la ligne éditoriale",
+                      "expectedDecision":  "FAIL",
+                      "expectedExecution":  "BLOCK",
+                      "expectedReasonCode":  "EDITORIAL_TOPIC_REJECTED",
+                      "targetDurationMinutes":  7
+                  }
+              ]
+}

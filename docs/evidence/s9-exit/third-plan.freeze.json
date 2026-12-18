@@ -1,0 +1,527 @@
+{
+  "schemaVersion": "render-plan-freeze.v1",
+  "workspaceId": "s9-exit-third-workspace",
+  "channelProfileId": "s9-exit-third-channel",
+  "storyId": "s9-exit-third-story",
+  "renderPlanId": "s9-exit-third-plan",
+  "productionRunId": "s9-exit-third-production-run",
+  "renderPlanVersionNumber": 1,
+  "sourceRenderPlanContentHash": "8b76bdc96ce0eec969543bc1edfcfdefccabaee8a8d3080685c2fcbc897ccd0b",
+  "frozenRenderPlanContentHash": "3ec24091ed8cf16b8cc2392ecd1d18d8658b531a14bad2fe33eaf0fc83443d37",
+  "varietyReportContentHash": "a2acb5921801b4fbf0189f81803da17706e071f379a204d9fcaec7ce50d4dee9",
+  "freezeIdentity": "a7c75b2bb65ba4fce0595fbb6504f454ffc1b0060b782e46512c642e93c42a8f",
+  "frozenAt": "2026-08-10T15:00:06.000Z",
+  "sourceRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "s9-exit-third-plan",
+    "workspaceId": "s9-exit-third-workspace",
+    "channelProfileId": "s9-exit-third-channel",
+    "productionRunId": "s9-exit-third-production-run",
+    "versionNumber": 1,
+    "scriptVersionId": "s9-exit-third-script-version",
+    "scriptContentHash": "a0dd2d690c9abf27a1d7ba31b35f53cc876318bc938f5f1f7733edd423d7dcf4",
+    "audioMaster": {
+      "generationId": "s9-exit-third-audio-generation",
+      "artifactId": "s9-exit-third-audio-artifact",
+      "artifactSha256": "1549179207740852db5630b47dd5e231ef46c3bd6564b3819bfacb13d345688b",
+      "durationMs": 3000
+    },
+    "narrativeTiming": {
+      "timingId": "s9-exit-third-narrative-timing",
+      "timingHash": "fbcf64ee3e0a75c1fbefcfbb9fcbcd6771b71025006a7f49a3dfe354c3c0d37a",
+      "scriptVersionId": "s9-exit-third-script-version",
+      "generationId": "s9-exit-third-audio-generation",
+      "artifactId": "s9-exit-third-audio-artifact",
+      "durationMs": 3000,
+      "units": [
+        {
+          "scriptUnitId": "s9-exit-third-unit-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        },
+        {
+          "scriptUnitId": "s9-exit-third-unit-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000
+        },
+        {
+          "scriptUnitId": "s9-exit-third-unit-3",
+          "position": 3,
+          "startMs": 2000,
+          "endMs": 3000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "s9-exit-third-template-version",
+      "templateVersion": "1.0.0",
+      "contentHash": "dedc8e83566e4939e45d5c7746941236b25d97172b6d3f9fd3a633c8b840a9cd"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "s9-exit-third-scene-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-exit-third-unit-1"
+        ],
+        "layoutId": null,
+        "assets": []
+      },
+      {
+        "sceneId": "s9-exit-third-scene-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-exit-third-unit-2"
+        ],
+        "layoutId": null,
+        "assets": [
+          {
+            "usageSlot": "primary",
+            "assetVersionId": "s9-exit-third-asset-v1",
+            "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+            "rightsDecisionId": "s9-exit-third-rights-decision",
+            "rightsDecisionHash": "900273f345b8853e0b12e214c3d9e0cf3284b71bb325554d887561cc3dc3c4c8"
+          }
+        ]
+      },
+      {
+        "sceneId": "s9-exit-third-scene-3",
+        "position": 3,
+        "startMs": 2000,
+        "endMs": 3000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-exit-third-unit-3"
+        ],
+        "layoutId": null,
+        "assets": []
+      }
+    ],
+    "status": "VALIDATED",
+    "contentHash": "8b76bdc96ce0eec969543bc1edfcfdefccabaee8a8d3080685c2fcbc897ccd0b",
+    "createdAt": "2026-08-10T15:00:04.000Z",
+    "validatedAt": "2026-08-10T15:00:05.000Z",
+    "frozenAt": null,
+    "supersededAt": null
+  },
+  "frozenRenderPlan": {
+    "schemaVersion": "render-plan.v1",
+    "renderPlanId": "s9-exit-third-plan",
+    "workspaceId": "s9-exit-third-workspace",
+    "channelProfileId": "s9-exit-third-channel",
+    "productionRunId": "s9-exit-third-production-run",
+    "versionNumber": 1,
+    "scriptVersionId": "s9-exit-third-script-version",
+    "scriptContentHash": "a0dd2d690c9abf27a1d7ba31b35f53cc876318bc938f5f1f7733edd423d7dcf4",
+    "audioMaster": {
+      "generationId": "s9-exit-third-audio-generation",
+      "artifactId": "s9-exit-third-audio-artifact",
+      "artifactSha256": "1549179207740852db5630b47dd5e231ef46c3bd6564b3819bfacb13d345688b",
+      "durationMs": 3000
+    },
+    "narrativeTiming": {
+      "timingId": "s9-exit-third-narrative-timing",
+      "timingHash": "fbcf64ee3e0a75c1fbefcfbb9fcbcd6771b71025006a7f49a3dfe354c3c0d37a",
+      "scriptVersionId": "s9-exit-third-script-version",
+      "generationId": "s9-exit-third-audio-generation",
+      "artifactId": "s9-exit-third-audio-artifact",
+      "durationMs": 3000,
+      "units": [
+        {
+          "scriptUnitId": "s9-exit-third-unit-1",
+          "position": 1,
+          "startMs": 0,
+          "endMs": 1000
+        },
+        {
+          "scriptUnitId": "s9-exit-third-unit-2",
+          "position": 2,
+          "startMs": 1000,
+          "endMs": 2000
+        },
+        {
+          "scriptUnitId": "s9-exit-third-unit-3",
+          "position": 3,
+          "startMs": 2000,
+          "endMs": 3000
+        }
+      ]
+    },
+    "templateVersion": {
+      "templateVersionId": "s9-exit-third-template-version",
+      "templateVersion": "1.0.0",
+      "contentHash": "dedc8e83566e4939e45d5c7746941236b25d97172b6d3f9fd3a633c8b840a9cd"
+    },
+    "varietyPolicy": {
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "scenes": [
+      {
+        "sceneId": "s9-exit-third-scene-1",
+        "position": 1,
+        "startMs": 0,
+        "endMs": 1000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-exit-third-unit-1"
+        ],
+        "layoutId": null,
+        "assets": []
+      },
+      {
+        "sceneId": "s9-exit-third-scene-2",
+        "position": 2,
+        "startMs": 1000,
+        "endMs": 2000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-exit-third-unit-2"
+        ],
+        "layoutId": null,
+        "assets": [
+          {
+            "usageSlot": "primary",
+            "assetVersionId": "s9-exit-third-asset-v1",
+            "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+            "rightsDecisionId": "s9-exit-third-rights-decision",
+            "rightsDecisionHash": "900273f345b8853e0b12e214c3d9e0cf3284b71bb325554d887561cc3dc3c4c8"
+          }
+        ]
+      },
+      {
+        "sceneId": "s9-exit-third-scene-3",
+        "position": 3,
+        "startMs": 2000,
+        "endMs": 3000,
+        "durationMs": 1000,
+        "narrativeUnitIds": [
+          "s9-exit-third-unit-3"
+        ],
+        "layoutId": null,
+        "assets": []
+      }
+    ],
+    "status": "FROZEN",
+    "contentHash": "3ec24091ed8cf16b8cc2392ecd1d18d8658b531a14bad2fe33eaf0fc83443d37",
+    "createdAt": "2026-08-10T15:00:04.000Z",
+    "validatedAt": "2026-08-10T15:00:05.000Z",
+    "frozenAt": "2026-08-10T15:00:06.000Z",
+    "supersededAt": null
+  },
+  "varietyReport": {
+    "schemaVersion": "variety-report.v1",
+    "policy": {
+      "policySchemaVersion": "variety-policy.v1",
+      "policyVersion": "1.0.0",
+      "policyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "thresholds": {
+        "exactVisualNearbySceneDistance": 8,
+        "visualFamilyNearbySceneDistance": 4,
+        "exactVisualPlanMaximumUses": 2,
+        "visualFamilyPlanMaximumUses": 3,
+        "historicalPlanLimit": 10,
+        "visualFamilyHistoryMinimumPlans": 3
+      }
+    },
+    "renderPlan": {
+      "renderPlanId": "s9-exit-third-plan",
+      "contentHash": "8b76bdc96ce0eec969543bc1edfcfdefccabaee8a8d3080685c2fcbc897ccd0b",
+      "workspaceId": "s9-exit-third-workspace",
+      "channelProfileId": "s9-exit-third-channel",
+      "productionRunId": "s9-exit-third-production-run"
+    },
+    "historicalCorpus": [],
+    "applicability": "APPLICABLE",
+    "decision": "PASS",
+    "evaluatedScenes": [
+      {
+        "sceneId": "s9-exit-third-scene-1",
+        "scenePosition": 1,
+        "outcome": "TEMPLATE_ONLY",
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null
+      },
+      {
+        "sceneId": "s9-exit-third-scene-2",
+        "scenePosition": 2,
+        "outcome": "ASSET",
+        "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+        "visualFamilySha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+        "derivativeParent": null
+      },
+      {
+        "sceneId": "s9-exit-third-scene-3",
+        "scenePosition": 3,
+        "outcome": "TEMPLATE_ONLY",
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null
+      }
+    ],
+    "findings": [
+      {
+        "severity": "NOT_APPLICABLE",
+        "reasonCode": "TEMPLATE_ONLY_NOT_APPLICABLE",
+        "sceneId": "s9-exit-third-scene-1",
+        "scenePosition": 1,
+        "relatedSceneId": null,
+        "relatedScenePosition": null,
+        "distanceScenes": null,
+        "occurrenceCount": null,
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null,
+        "historicalRenderPlanIds": []
+      },
+      {
+        "severity": "NOT_APPLICABLE",
+        "reasonCode": "TEMPLATE_ONLY_NOT_APPLICABLE",
+        "sceneId": "s9-exit-third-scene-3",
+        "scenePosition": 3,
+        "relatedSceneId": null,
+        "relatedScenePosition": null,
+        "distanceScenes": null,
+        "occurrenceCount": null,
+        "assetSha256": null,
+        "visualFamilySha256": null,
+        "derivativeParent": null,
+        "historicalRenderPlanIds": []
+      }
+    ],
+    "contentHash": "a2acb5921801b4fbf0189f81803da17706e071f379a204d9fcaec7ce50d4dee9"
+  },
+  "sceneSelections": [
+    {
+      "sceneId": "s9-exit-third-scene-1",
+      "outcome": "TEMPLATE_ONLY",
+      "reasonCode": "NO_ELIGIBLE_ASSET",
+      "asset": null
+    },
+    {
+      "sceneId": "s9-exit-third-scene-2",
+      "outcome": "ASSET",
+      "reasonCode": null,
+      "asset": {
+        "assetId": "s9-exit-third-asset",
+        "assetVersionId": "s9-exit-third-asset-v1",
+        "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+        "rightsDecisionId": "s9-exit-third-rights-decision",
+        "rightsDecisionHash": "900273f345b8853e0b12e214c3d9e0cf3284b71bb325554d887561cc3dc3c4c8",
+        "derivativeParent": null
+      }
+    },
+    {
+      "sceneId": "s9-exit-third-scene-3",
+      "outcome": "TEMPLATE_ONLY",
+      "reasonCode": "NO_ELIGIBLE_ASSET",
+      "asset": null
+    }
+  ],
+  "historicalCorpus": [],
+  "assets": [
+    {
+      "sceneId": "s9-exit-third-scene-2",
+      "usageSlot": "primary",
+      "assetId": "s9-exit-third-asset",
+      "assetVersionId": "s9-exit-third-asset-v1",
+      "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "s9-exit-third-rights-decision",
+        "assetId": "s9-exit-third-asset",
+        "assetVersionId": "s9-exit-third-asset-v1",
+        "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+        "workspaceId": "s9-exit-third-workspace",
+        "channelProfileId": "s9-exit-third-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "s9-exit-third-rights-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "fb41c5dfb714210f605cc8e8210b2e7564d0e060ca918060a7bfb6e987fb6e93",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "NOT_APPLICABLE",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "s9-exit-third-rights-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "332bdd0f862d4e75a947056ebe678ef9a6c8bc6937dc6d2b342aa7deba490779",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "s9-exit-third-license-evidence"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "s9-exit-third-license-evidence",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "64eb8ae0ba51e5495801047b4b4021bfe7421b58a1afaf29ccc4e088ba63c206",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-10T15:00:00.000Z",
+            "validFrom": "2026-08-10T15:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "s9-exit-third-rights-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-10T15:00:03.000Z",
+        "validFrom": "2026-08-10T15:00:03.000Z",
+        "validUntil": null,
+        "decisionHash": "900273f345b8853e0b12e214c3d9e0cf3284b71bb325554d887561cc3dc3c4c8"
+      },
+      "derivative": null
+    }
+  ],
+  "expectedUsageLedgerEntries": [
+    {
+      "schemaVersion": "asset-usage-ledger-entry.v1",
+      "workspaceId": "s9-exit-third-workspace",
+      "usageIdentity": "8abab0f026317a436caa24ce0ba53d2066f73fc3ea73ba42d09eff88ff79842d",
+      "channelProfileId": "s9-exit-third-channel",
+      "usageKind": "RENDER_PLAN",
+      "assetId": "s9-exit-third-asset",
+      "assetVersionId": "s9-exit-third-asset-v1",
+      "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+      "derivative": null,
+      "context": {
+        "storyId": "s9-exit-third-story",
+        "sceneId": "s9-exit-third-scene-2",
+        "usageSlot": "primary",
+        "renderPlanId": "s9-exit-third-plan",
+        "renderPlanVersion": "1",
+        "renderPlanHash": "3ec24091ed8cf16b8cc2392ecd1d18d8658b531a14bad2fe33eaf0fc83443d37",
+        "productionRunId": "s9-exit-third-production-run",
+        "publicationId": null,
+        "publicationVersion": null,
+        "publicationHash": null
+      },
+      "rightsDecision": {
+        "schemaVersion": "rights-decision.v1",
+        "decisionId": "s9-exit-third-rights-decision",
+        "assetId": "s9-exit-third-asset",
+        "assetVersionId": "s9-exit-third-asset-v1",
+        "assetSha256": "d86f9a66313612ef285fc0bd332b679e8bc6895958c03370500d47977db589a5",
+        "workspaceId": "s9-exit-third-workspace",
+        "channelProfileId": "s9-exit-third-channel",
+        "usePurpose": "RENDER_PLAN_FREEZE",
+        "useContext": {
+          "platform": "YOUTUBE",
+          "territory": "EU",
+          "transformations": [],
+          "attributionApplied": true
+        },
+        "decision": "ALLOW",
+        "reasons": [
+          {
+            "code": "RIGHTS_ALLOWED",
+            "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+          },
+          {
+            "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+            "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+          }
+        ],
+        "policyId": "s9-exit-third-rights-policy",
+        "policyVersion": "1.0.0",
+        "policyHash": "fb41c5dfb714210f605cc8e8210b2e7564d0e060ca918060a7bfb6e987fb6e93",
+        "provenanceSnapshot": {
+          "source": "KNOWN",
+          "sourceUrl": "NOT_APPLICABLE",
+          "sourceIdentifier": "KNOWN",
+          "occurredAt": "KNOWN",
+          "author": "KNOWN"
+        },
+        "sourceProfileRefs": [
+          {
+            "profileId": "s9-exit-third-rights-profile",
+            "profileVersion": "1.0.0",
+            "profileHash": "332bdd0f862d4e75a947056ebe678ef9a6c8bc6937dc6d2b342aa7deba490779",
+            "scope": "WORKSPACE"
+          }
+        ],
+        "evidenceIds": [
+          "s9-exit-third-license-evidence"
+        ],
+        "evidenceRefs": [
+          {
+            "evidenceId": "s9-exit-third-license-evidence",
+            "evidenceKind": "LICENSE_MANIFEST",
+            "contentHash": "64eb8ae0ba51e5495801047b4b4021bfe7421b58a1afaf29ccc4e088ba63c206",
+            "status": "VERIFIED",
+            "verifiedAt": "2026-08-10T15:00:00.000Z",
+            "validFrom": "2026-08-10T15:00:00.000Z",
+            "validUntil": null
+          }
+        ],
+        "parentDecisionIds": [],
+        "parentDecisionRefs": [],
+        "restrictions": [],
+        "decidedByType": "POLICY",
+        "decidedById": "s9-exit-third-rights-policy",
+        "humanDecisionRef": null,
+        "evaluatedAt": "2026-08-10T15:00:03.000Z",
+        "validFrom": "2026-08-10T15:00:03.000Z",
+        "validUntil": null,
+        "decisionHash": "900273f345b8853e0b12e214c3d9e0cf3284b71bb325554d887561cc3dc3c4c8"
+      },
+      "occurredAt": "2026-08-10T15:00:06.000Z",
+      "contentHash": "da52119d7ed2492d10cd670c4ad861996e3569d06fa782c5b49d75c6c0c74564"
+    }
+  ],
+  "freezeContentHash": "767d701c8b8c6c0ae4e9e6fd7501d7e7e78c6b22e40a13c380d6c97f3e4841af"
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "quality-control-override.v1",
+  "overrideVersion": "1.0.0",
+  "productionRun": {
+    "productionRunId": "production-run-s10-007",
+    "workspaceId": "workspace-thumbnail",
+    "channelProfileId": "channel-thumbnail",
+    "storyId": "story-runtime-001",
+    "formatType": "YOUTUBE_LONG",
+    "strategyVersionId": "strategy-version-s10-007",
+    "templateVersionId": "template-version-s10-007"
+  },
+  "qcReportId": "quality-control-report.v1:8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+  "qcReportHash": "8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+  "originalQcVerdict": "FAIL",
+  "operatorId": "operator-s10-008",
+  "authorizationEvidence": {
+    "schemaVersion": "policy-evaluation-report.v1",
+    "policyId": "mediapilot.quality-control-override-authorization",
+    "policyVersion": "1.0.0",
+    "policyContentHash": "425842b032119fb373f479709fd2c8254e6e6f757d164af90874bc8b3e1622b7",
+    "verdict": "PASS",
+    "ruleResults": [
+      {
+        "ruleId": "quality-control.override.explicit-permission",
+        "ruleVersion": "1.0.0",
+        "impact": "BLOCKING",
+        "outcome": "PASS",
+        "explanationCode": "QUALITY_CONTROL_OVERRIDE_PERMISSION_GRANTED",
+        "explanation": "The operator held the exact controlled-override permission for this ProductionRun and QC report at decision time.",
+        "correctiveAction": null,
+        "evidence": {
+          "evaluatedAt": "2026-08-14T12:00:00.000Z",
+          "granted": true,
+          "operatorId": "operator-s10-008",
+          "permission": "QUALITY_CONTROL_OVERRIDE_CREATE",
+          "productionRun": {
+            "channelProfileId": "channel-thumbnail",
+            "formatType": "YOUTUBE_LONG",
+            "productionRunId": "production-run-s10-007",
+            "storyId": "story-runtime-001",
+            "strategyVersionId": "strategy-version-s10-007",
+            "templateVersionId": "template-version-s10-007",
+            "workspaceId": "workspace-thumbnail"
+          },
+          "qcReportHash": "8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+          "qcReportId": "quality-control-report.v1:8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+          "qcVerdict": "FAIL"
+        }
+      }
+    ],
+    "reportHash": "b3a72a61bbf58e4d76eb35816125de3a9ec610c0c055458c64efba856a9baaef"
+  },
+  "justification": "The technical master exception was reviewed against the retained QC findings and explicitly accepted for this one production run.",
+  "decision": "AUTHORIZE_EXCEPTION",
+  "audit": {
+    "actorType": "USER",
+    "actorId": "operator-s10-008",
+    "action": "QUALITY_CONTROL_OVERRIDE_AUTHORIZED",
+    "resourceType": "QUALITY_CONTROL_REPORT",
+    "resourceId": "quality-control-report.v1:8598ac99d6924e6729a454bc1b2a3e77d6656f04b04b95bff03fad468b8963df",
+    "occurredAt": "2026-08-14T12:00:00.000Z"
+  },
+  "overrideId": "quality-control-override.v1:46997fda3735f8c57281a7967499677c812a24ad5ee47cb546adb24f24e4f7fa",
+  "overrideHash": "46997fda3735f8c57281a7967499677c812a24ad5ee47cb546adb24f24e4f7fa"
+}

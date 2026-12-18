@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mediapilot://prompts/research/output/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "establishedFacts",
+    "context",
+    "uncertainties",
+    "missingInformation",
+    "angle",
+    "promise",
+    "whyNow",
+    "viewerValue",
+    "differentiation"
+  ],
+  "properties": {
+    "establishedFacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["statement", "factIds", "sourceIds"],
+        "properties": {
+          "statement": { "type": "string", "minLength": 1 },
+          "factIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "sourceIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "context": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "uncertainties": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "missingInformation": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "angle": { "type": "string", "minLength": 1 },
+    "promise": { "type": "string", "minLength": 1 },
+    "whyNow": { "type": "string", "minLength": 1 },
+    "viewerValue": { "type": "string", "minLength": 1 },
+    "differentiation": { "type": "string", "minLength": 1 }
+  }
+}

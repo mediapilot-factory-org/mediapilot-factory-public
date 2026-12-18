@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "render-scratch-toctou-proof.v1",
+  "race": "LEAF_REPLACED_AFTER_INSPECTION_BEFORE_DELETE",
+  "sameSize": true,
+  "sameMtime": true,
+  "differentSha256": true,
+  "deleteResult": {
+    "status": "IDENTITY_MISMATCH",
+    "detail": "Scratch file identity changed during no-follow inspection."
+  },
+  "replacementAfter": {
+    "exists": true,
+    "sha256": "0f1b439598cff85cb10d6dc99db7b6c49b8a33e5501322f4b1e894ff882a0732",
+    "sizeBytes": 24,
+    "mtimeMs": 1786100400000
+  }
+}

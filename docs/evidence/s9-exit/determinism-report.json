@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "s9-exit-determinism-report.v1",
+  "runA": {
+    "mediaSha256": "9bf65c879a39d7d5255fbe0029e6c7b49bfdf9075e1f635b17c95045608671bf",
+    "mediaBytes": 337552,
+    "masterIdentity": "video-master.v1:3a496a3fe3632f58eaac5c774ddd6b2d45e23de887e2b297102da6663496b25e",
+    "masterManifestContentHash": "4ade58f1e6836d53de12969f53492bfa73b9a849891a4058beb0551336ca1f84"
+  },
+  "runB": {
+    "mediaSha256": "9bf65c879a39d7d5255fbe0029e6c7b49bfdf9075e1f635b17c95045608671bf",
+    "mediaBytes": 337552,
+    "masterIdentity": "video-master.v1:3a496a3fe3632f58eaac5c774ddd6b2d45e23de887e2b297102da6663496b25e",
+    "masterManifestContentHash": "4ade58f1e6836d53de12969f53492bfa73b9a849891a4058beb0551336ca1f84"
+  },
+  "equality": {
+    "renderPlanId": true,
+    "sourceRenderPlanContentHash": true,
+    "frozenRenderPlanContentHash": true,
+    "freezeIdentity": true,
+    "freezeContentHash": true,
+    "validationReportContentHash": true,
+    "segmentRenderIdentities": true,
+    "segmentManifestContentHashes": true,
+    "videoMasterIdentity": true,
+    "videoMasterManifestContentHash": true,
+    "mediaSha256": true,
+    "mediaBytes": true,
+    "mediaByteEquality": true,
+    "ffprobeObservations": true,
+    "runtimeReportHash": true
+  },
+  "verdict": "PASS",
+  "runtimeImage": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1"
+}

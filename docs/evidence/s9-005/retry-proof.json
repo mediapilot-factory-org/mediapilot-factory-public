@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "subtitle-burn-retry-proof.v1",
+  "firstOutcome": "CREATED",
+  "retryOutcome": "REUSED",
+  "ffmpegBurnCalls": 1,
+  "storedObjectCount": 2,
+  "mediaObjectKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/a2cc5a833a37e4ffda1fe8294c4e2c19c61de5a1af85c1fe5b3a3c41b0ec2ce0/master.mp4",
+  "manifestObjectKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/a2cc5a833a37e4ffda1fe8294c4e2c19c61de5a1af85c1fe5b3a3c41b0ec2ce0/subtitle-burn-manifest.json",
+  "outputSha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+  "retryOutputSha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb"
+}

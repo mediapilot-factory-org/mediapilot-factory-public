@@ -1,0 +1,1222 @@
+{
+  "schemaVersion": "s9-raw-result-ledger.v1",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "results": [
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-001",
+      "sources": [
+        {
+          "sourceId": "segment-real-kill",
+          "sourceHarness": "packages/video-ffmpeg/ffmpeg-segment-renderer.smoke.test.ts",
+          "fragmentContentHash": "247bc397343cb016d45a74c14fa470626836740c2c6caf42ffd889f811e35c37"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SEGMENT_PROCESS",
+        "identity": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f",
+        "contentHash": "37609806019de2a3aa6fa6a81f9da8a0ae15a0787414cb1f257193b65ca38bd8",
+        "objectStorageKey": null,
+        "checksum": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "idempotencyKey": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f"
+      },
+      "authorityBefore": {
+        "family": "SEGMENT_PROCESS",
+        "identity": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f",
+        "contentHash": "37609806019de2a3aa6fa6a81f9da8a0ae15a0787414cb1f257193b65ca38bd8",
+        "objectStorageKey": null,
+        "checksum": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "idempotencyKey": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f"
+      },
+      "authorityAfter": {
+        "family": "SEGMENT_PROCESS",
+        "identity": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f",
+        "contentHash": "37609806019de2a3aa6fa6a81f9da8a0ae15a0787414cb1f257193b65ca38bd8",
+        "objectStorageKey": null,
+        "checksum": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+        "idempotencyKey": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f"
+      },
+      "fault": {
+        "type": "PROCESS_KILL",
+        "observed": "DOCKER_CONTAINER_SIGKILL_DURING_FFMPEG"
+      },
+      "result": {
+        "kind": "PROCESS",
+        "observed": "PROCESS_FAILED_SCRATCH_CLEANED_SAME_REQUEST_RETRY_REPRODUCED",
+        "classification": "TRANSIENT"
+      },
+      "reconciliationOperations": [
+        "SCRATCH_LIST",
+        "RUNTIME_CONTAINER_LIST",
+        "SAME_REQUEST_RETRY"
+      ],
+      "counters": {
+        "putAttempts": 0,
+        "committedWrites": 0,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 0
+      },
+      "states": {
+        "afterFault": "NO_READY_RESULT",
+        "afterReconciliation": "SCRATCH_AND_RUNTIME_ABSENT",
+        "afterRetry": "EXACT_PROCESS_OUTPUT_REPRODUCED"
+      },
+      "observations": {
+        "injectedSignal": "SIGKILL",
+        "scratchEntriesAfterFault": [],
+        "orphanRuntimeContainers": 0,
+        "outputBytes": 4370,
+        "mediaFrameCount": 30
+      },
+      "resultContentHash": "a693c5294b1ca4a98c8e39beb21546977b2e30c2dc06dd7061e5f5c0ace04f6d"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-002",
+      "sources": [
+        {
+          "sourceId": "artifact-promotion-crash",
+          "sourceHarness": "packages/application/tests/artifact-manifest.test.ts",
+          "fragmentContentHash": "8be23a21633be58e7782828a607598d0908b099a1f7a63bff2ed18d9b6e227e7"
+        }
+      ],
+      "requestAuthority": {
+        "family": "ARTIFACT_MANIFEST",
+        "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+        "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+        "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+        "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+        "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+      },
+      "authorityBefore": {
+        "family": "ARTIFACT_MANIFEST",
+        "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+        "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+        "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+        "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+        "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+      },
+      "authorityAfter": {
+        "family": "ARTIFACT_MANIFEST",
+        "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+        "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+        "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+        "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+        "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+      },
+      "fault": {
+        "type": "UNKNOWN_ACK_OBJECT_PRESENT",
+        "observed": "PUT_THROW_AFTER_COMMIT"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "EXACT_MANIFEST_RECONCILED_AND_REUSED",
+        "classification": "RECONCILIATION_REQUIRED"
+      },
+      "reconciliationOperations": [
+        "HEAD_EXACT",
+        "GET_EXACT",
+        "CANONICAL_REHYDRATION"
+      ],
+      "counters": {
+        "putAttempts": 1,
+        "committedWrites": 1,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "ACK_UNKNOWN_OBJECT_PRESENT",
+        "afterReconciliation": "EXACT_MANIFEST_PROVED",
+        "afterRetry": "REUSED_WITHOUT_RENDER_OR_MUX"
+      },
+      "observations": {
+        "firstOutcome": "REUSED",
+        "retryOutcome": "REUSED",
+        "newRenderCalls": 0,
+        "newMuxCalls": 0
+      },
+      "resultContentHash": "43623c165674453c704d521c112bc4a91aced63fd8ca27cb6799b818325ed56c"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-003",
+      "sources": [
+        {
+          "sourceId": "segment-uncertain-exact",
+          "sourceHarness": "packages/application/tests/segment-cache.test.ts",
+          "fragmentContentHash": "e2180d22d5a106badf893b6f2062e1ae4b0f3aff82f7bfb9e00e699c951e363b"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityBefore": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityAfter": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "fault": {
+        "type": "UNKNOWN_ACK_OBJECT_PRESENT",
+        "observed": "PUT_THROW_AFTER_COMMIT"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "EXACT_OBJECT_RECONCILED_AS_REUSED",
+        "classification": "RECONCILIATION_REQUIRED"
+      },
+      "reconciliationOperations": [
+        "HEAD_MEDIA_EXACT",
+        "HEAD_MANIFEST_EXACT",
+        "GET_PAIR_EXACT"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 2,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "ACK_UNKNOWN_OBJECT_PRESENT",
+        "afterReconciliation": "EXACT_PAIR_PROVED",
+        "afterRetry": "REUSED"
+      },
+      "observations": {
+        "reportedCreated": false,
+        "objectCount": 2
+      },
+      "resultContentHash": "5c1cc7beec84c55ac26260683b283c91e84ed2974b7fe2db0026e098e1f0d498"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-004",
+      "sources": [
+        {
+          "sourceId": "segment-uncertain-absent",
+          "sourceHarness": "packages/application/tests/segment-cache.test.ts",
+          "fragmentContentHash": "e57fece00373d551e9812cee489ffe29ff2449167d9d17d23d949a27598e595e"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityBefore": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityAfter": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "fault": {
+        "type": "UNKNOWN_ACK_OBJECT_ABSENT",
+        "observed": "PUT_THROW_BEFORE_COMMIT"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "SEGMENT_CACHE_RECONCILIATION_REQUIRED",
+        "classification": "RECONCILIATION_REQUIRED"
+      },
+      "reconciliationOperations": [
+        "HEAD_ABSENT",
+        "CONTROLLED_SAME_REQUEST_RETRY",
+        "GET_EXACT_PAIR"
+      ],
+      "counters": {
+        "putAttempts": 3,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "ACK_UNKNOWN_OBJECT_ABSENT",
+        "afterReconciliation": "ABSENCE_PROVED_RETRY_REQUIRED",
+        "afterRetry": "VERIFIED_READY"
+      },
+      "observations": {
+        "objectCountAfterFault": 0,
+        "objectCountAfterRetry": 2,
+        "safeRetryRequired": true,
+        "retryOutcome": "CREATED"
+      },
+      "resultContentHash": "ea745b1eac8cbd78184ce79fd9794e4b7a87b67e2e2053a252fa3a1a3fbce8ca"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-005",
+      "sources": [
+        {
+          "sourceId": "segment-divergent",
+          "sourceHarness": "packages/application/tests/segment-cache.test.ts",
+          "fragmentContentHash": "0f7b27cfa13ce8b83dd5ec0b19dc6011840dec6a47ebc0b3a4cb6515f51824a7"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityBefore": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityAfter": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "fault": {
+        "type": "DIVERGENT_OBJECT",
+        "observed": "MEDIA_BYTES_CHANGED_UNDER_IMMUTABLE_KEY"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "PERMANENT_FAILURE_WITHOUT_OVERWRITE",
+        "classification": "PERMANENT"
+      },
+      "reconciliationOperations": [
+        "HEAD",
+        "GET",
+        "SHA256",
+        "MANIFEST_REHYDRATION"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 0,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "DIVERGENT_DURABLE_BYTES",
+        "afterReconciliation": "PERMANENT_DIVERGENCE_PROVED",
+        "afterRetry": "RETRY_FORBIDDEN"
+      },
+      "observations": {
+        "mismatchKinds": [
+          "BYTES",
+          "CHECKSUM"
+        ],
+        "deleteReplaceCount": 0,
+        "automaticRetry": false
+      },
+      "resultContentHash": "bed2197827b0c5630af28eb464318f9c577c32122b1601fe2b9449bbb1cb5079"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-006",
+      "sources": [
+        {
+          "sourceId": "segment-corrupt",
+          "sourceHarness": "packages/application/tests/segment-cache.test.ts",
+          "fragmentContentHash": "dafbc860a2168515612b1a75456ca0c26a1ba62c134b314f2c62df6eb5199913"
+        },
+        {
+          "sourceId": "ffprobe-corrupt-media",
+          "sourceHarness": "packages/video-ffmpeg/ffprobe-quality-inspector.smoke.test.ts",
+          "fragmentContentHash": "c73ce0d3b89398343b131e0f5fd3c5b74e9e0849f63a021a7cd62789aab658d6"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityBefore": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityAfter": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "fault": {
+        "type": "CORRUPT_SEGMENT",
+        "observed": "CHECKSUM_AND_MANIFEST_REHYDRATION_REJECTED"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "CORRUPT_CACHE_NOT_ACCEPTED_AS_HIT",
+        "classification": "PERMANENT"
+      },
+      "reconciliationOperations": [
+        "HEAD",
+        "GET",
+        "SHA256",
+        "MANIFEST_REHYDRATION"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 0,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "DIVERGENT_DURABLE_BYTES",
+        "afterReconciliation": "PERMANENT_DIVERGENCE_PROVED",
+        "afterRetry": "RETRY_FORBIDDEN"
+      },
+      "observations": {
+        "corruptionDetectedBy": [
+          "SHA256",
+          "MANIFEST",
+          "FFPROBE"
+        ],
+        "acceptedAsHit": false,
+        "promoted": false,
+        "recoveryClean": true,
+        "fragmentObservations": [
+          {
+            "sourceId": "segment-corrupt",
+            "observations": {
+              "corruptionDetectedBy": [
+                "SHA256",
+                "MANIFEST"
+              ],
+              "acceptedAsHit": false,
+              "promoted": false,
+              "recoveryClean": true
+            }
+          },
+          {
+            "sourceId": "ffprobe-corrupt-media",
+            "observations": {
+              "corruptionDetectedBy": [
+                "FFPROBE"
+              ],
+              "originalChecksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+              "corruptChecksum": "b1f35d95ada905908c8804be64a6a83b7194986748325b07f5eecd289324c274",
+              "acceptedAsHit": false,
+              "promoted": false,
+              "observedCode": "FFPROBE_QUALITY_PROCESS_FAILED"
+            }
+          }
+        ]
+      },
+      "resultContentHash": "fb88c2fcb7e8ed19aecd78fb47bcaa9f6704578ebcecd58a720f589cb4bd90fd"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-007",
+      "sources": [
+        {
+          "sourceId": "video-master-real-kill",
+          "sourceHarness": "packages/video-ffmpeg/ffmpeg-video-concatenator.smoke.test.ts",
+          "fragmentContentHash": "56ce06674b1d052fdd52e5896d515a2dc15691a3a9b9cc369c822890d28a3e13"
+        }
+      ],
+      "requestAuthority": {
+        "family": "VIDEO_MASTER",
+        "identity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+        "contentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0",
+        "objectStorageKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+        "checksum": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+        "idempotencyKey": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9"
+      },
+      "authorityBefore": {
+        "family": "VIDEO_MASTER",
+        "identity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+        "contentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0",
+        "objectStorageKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+        "checksum": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+        "idempotencyKey": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9"
+      },
+      "authorityAfter": {
+        "family": "VIDEO_MASTER",
+        "identity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+        "contentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0",
+        "objectStorageKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+        "checksum": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+        "idempotencyKey": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9"
+      },
+      "fault": {
+        "type": "PROCESS_KILL",
+        "observed": "DOCKER_CONTAINER_SIGKILL_DURING_CONCAT"
+      },
+      "result": {
+        "kind": "PROCESS",
+        "observed": "PROCESS_FAILED_NO_MASTER_THEN_SAME_IDENTITY_RECOVERED",
+        "classification": "TRANSIENT"
+      },
+      "reconciliationOperations": [
+        "HEAD_MEDIA_ABSENT",
+        "HEAD_MANIFEST_ABSENT",
+        "RETRY_CONCAT",
+        "GET_EXACT_PAIR"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "NO_MASTER_OBJECT",
+        "afterReconciliation": "ABSENCE_PROVED",
+        "afterRetry": "VERIFIED_MASTER_REUSED"
+      },
+      "observations": {
+        "injectedSignal": "SIGKILL",
+        "processKilled": true,
+        "objectCountAfterFault": 0,
+        "objectCountAfterRetry": 2,
+        "mediaBytes": 11582,
+        "manifestObjectKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master-manifest.json",
+        "renderPlanFreezeHash": "0918107eb15138f42a332ce94c636c7c64b699fc01351da73b886726e1416a44",
+        "orphanRuntimeContainers": 0
+      },
+      "resultContentHash": "e415097cb687ffd8d5aea1a962969b600a30925df193cd096455cb69b2df245e"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-008",
+      "sources": [
+        {
+          "sourceId": "audio-mix-real-boundary",
+          "sourceHarness": "packages/video-ffmpeg/ffmpeg-audio-mixer.smoke.test.ts",
+          "fragmentContentHash": "adf4ca59c80f047cd9d5187dc5a349f17495908e62f6112810e5c95a7d9f0bbc"
+        }
+      ],
+      "requestAuthority": {
+        "family": "AUDIO_MIX",
+        "identity": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df",
+        "contentHash": "90bc152e5bfc57deb7dd34b95668cdaba04e01eebdab311e4cc07e28c3a0d335",
+        "objectStorageKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df/mix.wav",
+        "checksum": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+        "idempotencyKey": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df"
+      },
+      "authorityBefore": {
+        "family": "AUDIO_MIX",
+        "identity": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df",
+        "contentHash": "90bc152e5bfc57deb7dd34b95668cdaba04e01eebdab311e4cc07e28c3a0d335",
+        "objectStorageKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df/mix.wav",
+        "checksum": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+        "idempotencyKey": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df"
+      },
+      "authorityAfter": {
+        "family": "AUDIO_MIX",
+        "identity": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df",
+        "contentHash": "90bc152e5bfc57deb7dd34b95668cdaba04e01eebdab311e4cc07e28c3a0d335",
+        "objectStorageKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df/mix.wav",
+        "checksum": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+        "idempotencyKey": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df"
+      },
+      "fault": {
+        "type": "PROCESS_CRASH_AND_UNKNOWN_ACK",
+        "observed": "CRASH_AFTER_EXACT_FFMPEG_BEFORE_PROMOTION_THEN_PUT_ACK_LOST_AFTER_COMMIT"
+      },
+      "result": {
+        "kind": "PROCESS",
+        "observed": "REAL_MIX_REEXECUTED_EXACT_PAIR_RECONCILED_AS_REUSED",
+        "classification": "RECONCILIATION_REQUIRED"
+      },
+      "reconciliationOperations": [
+        "HEAD_MEDIA_EXACT",
+        "HEAD_MANIFEST_EXACT",
+        "GET_EXACT_PAIR"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 2,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "NO_DURABLE_AFTER_PROCESS_CRASH",
+        "afterReconciliation": "UNKNOWN_ACK_EXACT_PAIR_PROVED",
+        "afterRetry": "VERIFIED_PAIR_REUSED"
+      },
+      "observations": {
+        "processCalls": 2,
+        "firstTerminalOutcome": "REUSED",
+        "retryOutcome": "REUSED",
+        "objectCount": 2,
+        "outputBytes": 144044,
+        "manifestObjectKey": "workspaces/v1/f366f6ef9c2c066ad7364f69ea1be3445b92513c3e588e690e6ec1530d250a72/audio-mixes/v1/fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df/mix-manifest.json",
+        "audioMasterAuthority": {
+          "family": "AUDIO_MASTER",
+          "identity": "audio-generation-key",
+          "contentHash": "a4215aacd31ec30243353097b56875251bcc39ab3025ae20d02936418642fa44",
+          "objectStorageKey": "workspaces/mix-workspace/audio/mix-audio-artifact.wav",
+          "checksum": "8a4e68b910bdfa7a12fbda734292ff8e33e3dfb9ae84968373eed485b364b758",
+          "idempotencyKey": "audio-generation-key",
+          "observedAuthorityCardinality": 1,
+          "committedWritesInScenario": 0
+        },
+        "realFfmpegSnapshots": [
+          {
+            "mixPreSha256": "ac599196d72bcc5f178335031d1047c05ff00cf6cccfdedd0d3dee8e597a3621",
+            "baselineSha256": "b5fe1551e595404bcc56ef8aff9eea7bbda2c6cbfdd5245c81b1abc7e67bfcff",
+            "duckedSha256": "fa2bf2e02fe6187b4636aba24125581e17b75cdaf26bdc40070544d81ffd0eea",
+            "normalizedSha256": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+            "finalSha256": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+            "firstPassSha256": "1edb4963ad5cca55983815dce1c7dd993568a024a2193119963d66121d248369",
+            "secondPassSha256": "23516e7ea38af81a62f64298d20ed2ae96874c0977798678dbbe33b1324e5050",
+            "manifestSha256": "68b3c5b7a549fd1b3533c4d04da6f1a6282e99c5348d408a941cbace281b960c"
+          },
+          {
+            "mixPreSha256": "ac599196d72bcc5f178335031d1047c05ff00cf6cccfdedd0d3dee8e597a3621",
+            "baselineSha256": "b5fe1551e595404bcc56ef8aff9eea7bbda2c6cbfdd5245c81b1abc7e67bfcff",
+            "duckedSha256": "fa2bf2e02fe6187b4636aba24125581e17b75cdaf26bdc40070544d81ffd0eea",
+            "normalizedSha256": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+            "finalSha256": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+            "firstPassSha256": "1edb4963ad5cca55983815dce1c7dd993568a024a2193119963d66121d248369",
+            "secondPassSha256": "23516e7ea38af81a62f64298d20ed2ae96874c0977798678dbbe33b1324e5050",
+            "manifestSha256": "68b3c5b7a549fd1b3533c4d04da6f1a6282e99c5348d408a941cbace281b960c"
+          },
+          {
+            "mixPreSha256": "ac599196d72bcc5f178335031d1047c05ff00cf6cccfdedd0d3dee8e597a3621",
+            "baselineSha256": "b5fe1551e595404bcc56ef8aff9eea7bbda2c6cbfdd5245c81b1abc7e67bfcff",
+            "duckedSha256": "fa2bf2e02fe6187b4636aba24125581e17b75cdaf26bdc40070544d81ffd0eea",
+            "normalizedSha256": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+            "finalSha256": "71b34619e4705ffbd96b28a41a28595a28f9b89a9d7650f93d77f56b52a84358",
+            "firstPassSha256": "1edb4963ad5cca55983815dce1c7dd993568a024a2193119963d66121d248369",
+            "secondPassSha256": "23516e7ea38af81a62f64298d20ed2ae96874c0977798678dbbe33b1324e5050",
+            "manifestSha256": "68b3c5b7a549fd1b3533c4d04da6f1a6282e99c5348d408a941cbace281b960c"
+          }
+        ]
+      },
+      "resultContentHash": "7ab581ef9f00de51ea4c9c2d86b69b49c5b40032ca6c4211e518383664bb91fc"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-009",
+      "sources": [
+        {
+          "sourceId": "subtitle-real-boundary",
+          "sourceHarness": "packages/video-ffmpeg/ffmpeg-subtitle-burner.smoke.test.ts",
+          "fragmentContentHash": "d4c4117494328dd04308e00743c650434c6f570259de2561cbdbcea15b52867e"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SUBTITLE_BURN",
+        "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+        "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+        "objectStorageKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/master.mp4",
+        "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+        "idempotencyKey": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+      },
+      "authorityBefore": {
+        "family": "SUBTITLE_BURN",
+        "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+        "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+        "objectStorageKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/master.mp4",
+        "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+        "idempotencyKey": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+      },
+      "authorityAfter": {
+        "family": "SUBTITLE_BURN",
+        "identity": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76",
+        "contentHash": "e56f9713a60d5ac47fefb4921b6f720a43a588b7160a4a97cca915c8d03ede26",
+        "objectStorageKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/master.mp4",
+        "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+        "idempotencyKey": "subtitle-burn.v1:c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76"
+      },
+      "fault": {
+        "type": "PROCESS_CRASH_AND_UNKNOWN_ACK",
+        "observed": "CRASH_AFTER_EXACT_FFMPEG_BEFORE_PROMOTION_THEN_PUT_ACK_LOST_AFTER_COMMIT"
+      },
+      "result": {
+        "kind": "PROCESS",
+        "observed": "REAL_BURN_REEXECUTED_EXACT_PAIR_RECONCILED_AS_REUSED",
+        "classification": "RECONCILIATION_REQUIRED"
+      },
+      "reconciliationOperations": [
+        "HEAD_MEDIA_EXACT",
+        "HEAD_MANIFEST_EXACT",
+        "GET_EXACT_PAIR"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 2,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "NO_DURABLE_AFTER_PROCESS_CRASH",
+        "afterReconciliation": "UNKNOWN_ACK_EXACT_PAIR_PROVED",
+        "afterRetry": "VERIFIED_PAIR_REUSED"
+      },
+      "observations": {
+        "processCalls": 2,
+        "firstTerminalOutcome": "REUSED",
+        "retryOutcome": "REUSED",
+        "objectCount": 2,
+        "outputBytes": 24151,
+        "manifestObjectKey": "workspaces/v1/86039b3efff8c26d3db3a540162c78b65126167b78f91a163db46ebac901526e/subtitle-burns/v1/c1629b1597a2b4169c36ed02824e4c7450d3a0cf2bbdfb2bbafd87f4b6d82a76/subtitle-burn-manifest.json",
+        "fontChecksum": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+      },
+      "resultContentHash": "42ef5953545ab78c8646292ba4ab3d5f0a0c5a06522322b0832a4166c3396b17"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-010",
+      "sources": [
+        {
+          "sourceId": "ffprobe-real-timeout",
+          "sourceHarness": "packages/video-ffmpeg/ffprobe-quality-inspector.smoke.test.ts",
+          "fragmentContentHash": "b420f3ed572887da3f3de850d9438c01ee53391a9b1f4f80b01b4f8fc0dfa02a"
+        }
+      ],
+      "requestAuthority": {
+        "family": "QUALITY_REPORT",
+        "identity": "ffprobe-quality-report.v1:a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+        "contentHash": "a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+        "objectStorageKey": null,
+        "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+        "idempotencyKey": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb:fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0:555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+      },
+      "authorityBefore": {
+        "family": "QUALITY_REPORT",
+        "identity": "ffprobe-quality-report.v1:a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+        "contentHash": "a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+        "objectStorageKey": null,
+        "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+        "idempotencyKey": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb:fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0:555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+      },
+      "authorityAfter": {
+        "family": "QUALITY_REPORT",
+        "identity": "ffprobe-quality-report.v1:a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+        "contentHash": "a2d8ec7962dcafef3593c90e9c53a0dd4a6ae6d025e127adb023d41903759a83",
+        "objectStorageKey": null,
+        "checksum": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+        "idempotencyKey": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb:fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0:555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+      },
+      "fault": {
+        "type": "PROCESS_TIMEOUT",
+        "observed": "REAL_FFPROBE_TIMEOUT_AT_1_MS"
+      },
+      "result": {
+        "kind": "PROCESS",
+        "observed": "TIMEOUT_NOT_PASS_THEN_SAME_MEDIA_REPORT_PASS",
+        "classification": "TRANSIENT"
+      },
+      "reconciliationOperations": [
+        "MEDIA_SHA256_RECHECK",
+        "SAME_REQUEST_RETRY",
+        "QUALITY_REPORT_BUILD"
+      ],
+      "counters": {
+        "putAttempts": 0,
+        "committedWrites": 0,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 0
+      },
+      "states": {
+        "afterFault": "NO_QUALITY_PASS",
+        "afterReconciliation": "MEDIA_UNCHANGED",
+        "afterRetry": "QUALITY_REPORT_PASS"
+      },
+      "observations": {
+        "timeoutMs": 1,
+        "timeoutCode": "FFPROBE_QUALITY_PROCESS_TIMEOUT",
+        "retryObservationHash": "faa2a134ea351c8b52794773cbe2f344bebcd6c086cdabc8d4ea45866360b33e",
+        "mediaMutationCount": 0,
+        "verdictAfterEachFailure": "NOT_PASS",
+        "retryVerdict": "PASS",
+        "mediaBytes": 24151
+      },
+      "resultContentHash": "44fa45c4347975adaa693fd0f9d8200ffaa7080f6643f5f2da79cad974c23a90"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-011",
+      "sources": [
+        {
+          "sourceId": "artifact-manifest-rehydrate",
+          "sourceHarness": "packages/application/tests/artifact-manifest.test.ts",
+          "fragmentContentHash": "46ec9a00ef38cbd4d28b0a26e3b0acaeba886ff84f982f01abf497db91221e4d"
+        }
+      ],
+      "requestAuthority": {
+        "family": "ARTIFACT_MANIFEST",
+        "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+        "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+        "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+        "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+        "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+      },
+      "authorityBefore": {
+        "family": "ARTIFACT_MANIFEST",
+        "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+        "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+        "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+        "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+        "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+      },
+      "authorityAfter": {
+        "family": "ARTIFACT_MANIFEST",
+        "identity": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594",
+        "contentHash": "79a32d0a030adf813c8afbe847e097d60794eae46b7204e4fbed31a902c01c65",
+        "objectStorageKey": "workspaces/v1/d2f9205371cbda3fe4285cc9a5dcff49073f07b95284fc61a3dfc685b1cbc68b/artifact-manifests/v1/bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594/artifact-manifest.json",
+        "checksum": "29e2d264eb33c7d39336b4bccdb64c93efde32537822425178a15faf81c82a38",
+        "idempotencyKey": "artifact-manifest.v1:bb5f617c3ad598b25a7c35e0e09a1b0297d42f0ddcadac402269bd460fed7594"
+      },
+      "fault": {
+        "type": "UNKNOWN_ACK_OBJECT_PRESENT",
+        "observed": "PUT_THROW_AFTER_COMMIT"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "EXACT_MANIFEST_RECONCILED_AND_REUSED",
+        "classification": "RECONCILIATION_REQUIRED"
+      },
+      "reconciliationOperations": [
+        "HEAD_EXACT",
+        "GET_EXACT",
+        "CANONICAL_REHYDRATION"
+      ],
+      "counters": {
+        "putAttempts": 1,
+        "committedWrites": 1,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "ACK_UNKNOWN_OBJECT_PRESENT",
+        "afterReconciliation": "EXACT_MANIFEST_PROVED",
+        "afterRetry": "REUSED_WITHOUT_RENDER_OR_MUX"
+      },
+      "observations": {
+        "firstOutcome": "REUSED",
+        "retryOutcome": "REUSED",
+        "newRenderCalls": 0,
+        "newMuxCalls": 0
+      },
+      "resultContentHash": "eecd2b3f70cc4a4c37351383b1a286975bb55e268311b9f049dd58c63f1c2174"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-012",
+      "sources": [
+        {
+          "sourceId": "segment-enospc",
+          "sourceHarness": "packages/application/tests/segment-cache.test.ts",
+          "fragmentContentHash": "2db39e5774c6e6d9b34d6c439f5f5482c14ae2cd145a351f735c8a7d40454d1d"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityBefore": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "authorityAfter": {
+        "family": "SEGMENT_CACHE",
+        "identity": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685",
+        "contentHash": "e589a5860a9c8748ddddd0cc0335d2a9acc84b1142ee20cecb4321cca81bcbca",
+        "objectStorageKey": "workspaces/validation-workspace/channels/validation-channel/segment-cache/v1/0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685/segment.mp4",
+        "checksum": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8",
+        "idempotencyKey": "segment-cache.v1:0cca3903c6cf0ca1b3ed5ad5836d0388268248ee3162451de5e76a943b4db685"
+      },
+      "fault": {
+        "type": "ENOSPC",
+        "observed": "RENDER_FAILED_BEFORE_PROMOTION"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "SAME_IDENTITY_RETRY_CREATED_VERIFIED_PAIR",
+        "classification": "TRANSIENT"
+      },
+      "reconciliationOperations": [
+        "HEAD_MEDIA_ABSENT",
+        "HEAD_MANIFEST_ABSENT"
+      ],
+      "counters": {
+        "putAttempts": 2,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 1,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "NO_DURABLE_OBJECT",
+        "afterReconciliation": "ABSENCE_PROVED",
+        "afterRetry": "VERIFIED_READY"
+      },
+      "observations": {
+        "realDiskFilled": false,
+        "recoveryScratchKept": true,
+        "objectCountAfterFault": 0,
+        "objectCountAfterRetry": 2
+      },
+      "resultContentHash": "e29dafd08c2c7c34bed5468926d2e16d22d2745ef0d0da9762182755c180a46d"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-013",
+      "sources": [
+        {
+          "sourceId": "subtitle-overlap-lost-ack",
+          "sourceHarness": "packages/application/tests/subtitle-burning.test.ts",
+          "fragmentContentHash": "c88a5bde180052a1898d8844e78d9d526e34bb471e233547846185bfb44350c1"
+        }
+      ],
+      "requestAuthority": {
+        "family": "SUBTITLE_BURN",
+        "identity": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0",
+        "contentHash": "10b69b898dc89946c50fb78e85ed32105ed1800359ca15bead04f3dd15b5e1b0",
+        "objectStorageKey": "workspaces/v1/caf24ad7d3aef290b9f5b98390eb8d16205b23b98d7439deab4817bcc569aa32/subtitle-burns/v1/dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0/master.mp4",
+        "checksum": "0f2fc2e81fe6e05c33418b2c1aaa2203f84da2c60b2b94456fca5e9406a93505",
+        "idempotencyKey": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0"
+      },
+      "authorityBefore": {
+        "family": "SUBTITLE_BURN",
+        "identity": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0",
+        "contentHash": "10b69b898dc89946c50fb78e85ed32105ed1800359ca15bead04f3dd15b5e1b0",
+        "objectStorageKey": "workspaces/v1/caf24ad7d3aef290b9f5b98390eb8d16205b23b98d7439deab4817bcc569aa32/subtitle-burns/v1/dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0/master.mp4",
+        "checksum": "0f2fc2e81fe6e05c33418b2c1aaa2203f84da2c60b2b94456fca5e9406a93505",
+        "idempotencyKey": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0"
+      },
+      "authorityAfter": {
+        "family": "SUBTITLE_BURN",
+        "identity": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0",
+        "contentHash": "10b69b898dc89946c50fb78e85ed32105ed1800359ca15bead04f3dd15b5e1b0",
+        "objectStorageKey": "workspaces/v1/caf24ad7d3aef290b9f5b98390eb8d16205b23b98d7439deab4817bcc569aa32/subtitle-burns/v1/dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0/master.mp4",
+        "checksum": "0f2fc2e81fe6e05c33418b2c1aaa2203f84da2c60b2b94456fca5e9406a93505",
+        "idempotencyKey": "subtitle-burn.v1:dbf7567ce1d16b3f322f03b5be783e2ef71ee33cda665acf38125cb302ec29c0"
+      },
+      "fault": {
+        "type": "CONCURRENT_RETRIES_WITH_LOST_ACK",
+        "observed": "TWO_INDEPENDENT_RENDERERS_OVERLAPPED_ONE_ACK_UNKNOWN"
+      },
+      "result": {
+        "kind": "STORAGE",
+        "observed": "AT_MOST_ONE_EXPLICIT_CREATED_ALL_OTHERS_REUSED",
+        "classification": "NONE"
+      },
+      "reconciliationOperations": [
+        "HEAD_AFTER_UNKNOWN_ACK",
+        "GET_EXACT_PAIR"
+      ],
+      "counters": {
+        "putAttempts": 4,
+        "committedWrites": 2,
+        "reuseOrReconciliationCount": 3,
+        "overwriteCount": 0,
+        "durableCardinality": 1
+      },
+      "states": {
+        "afterFault": "ONE_ACK_UNKNOWN",
+        "afterReconciliation": "EXACT_PAIR_PROVED",
+        "afterRetry": "BOTH_TERMINAL_WITHOUT_DUPLICATE"
+      },
+      "observations": {
+        "attemptsActuallyOverlapped": true,
+        "producerOutcomes": [
+          "CREATED",
+          "REUSED"
+        ],
+        "createdClaims": 1,
+        "rendererCalls": 2,
+        "durableObjectCount": 2
+      },
+      "resultContentHash": "3b8b78a9b6f2f7d9400101e7ca70d32914d54b5859f69e38ca0a8dcd7be00d5c"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-014",
+      "sources": [
+        {
+          "sourceId": "scratch-recovery",
+          "sourceHarness": "packages/application/tests/render-scratch-garbage-collector.test.ts",
+          "fragmentContentHash": "6056ff855170bd053fec193cb1783f83d3c937028c2bb062f618c0c2627da7ab"
+        }
+      ],
+      "requestAuthority": {
+        "family": "RECOVERY_SCRATCH",
+        "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+        "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+        "objectStorageKey": null,
+        "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+      },
+      "authorityBefore": {
+        "family": "RECOVERY_SCRATCH",
+        "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+        "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+        "objectStorageKey": null,
+        "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+      },
+      "authorityAfter": {
+        "family": "RECOVERY_SCRATCH",
+        "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+        "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+        "objectStorageKey": null,
+        "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+      },
+      "fault": {
+        "type": "INTERRUPTED_RECOVERY",
+        "observed": "RETRY_AND_RECONCILIATION_FLAGS_PRESENT"
+      },
+      "result": {
+        "kind": "GC",
+        "observed": "ALL_RECOVERY_AUTHORITIES_KEPT",
+        "classification": "NONE"
+      },
+      "reconciliationOperations": [
+        "POSTGRESQL_AUTHORITY_READ",
+        "SCRATCH_SNAPSHOT_POLICY_EVALUATION"
+      ],
+      "counters": {
+        "putAttempts": 0,
+        "committedWrites": 0,
+        "reuseOrReconciliationCount": 5,
+        "overwriteCount": 0,
+        "durableCardinality": 0
+      },
+      "states": {
+        "afterFault": "RECOVERY_AUTHORITY_PRESENT",
+        "afterReconciliation": "KEEP_DECISIONS_PROVED",
+        "afterRetry": "SCRATCH_RETAINED"
+      },
+      "observations": {
+        "decisions": {
+          "process-active": "KEEP_ACTIVE",
+          "authority-incomplete": "KEEP_UNCERTAIN",
+          "promotion-uncertain": "KEEP_UNCERTAIN",
+          "reconciliation-required": "KEEP_RETRY_REQUIRED",
+          "retry-required": "KEEP_RETRY_REQUIRED"
+        },
+        "protectedItemCount": 5,
+        "deleteCount": 0,
+        "reportHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7"
+      },
+      "resultContentHash": "eadf0f74e20c447a4b30ac1b0512d08a9a565ae5a8032d7aecb45da5c3b84dda"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-015",
+      "sources": [
+        {
+          "sourceId": "gc-recovery",
+          "sourceHarness": "packages/application/tests/render-scratch-garbage-collector.test.ts",
+          "fragmentContentHash": "4431ea85209a0394e32db00dfd4f3f9258455f587ae8d5a186100bf6c2f02d61"
+        }
+      ],
+      "requestAuthority": {
+        "family": "RECOVERY_SCRATCH",
+        "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+        "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+        "objectStorageKey": null,
+        "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+      },
+      "authorityBefore": {
+        "family": "RECOVERY_SCRATCH",
+        "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+        "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+        "objectStorageKey": null,
+        "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+      },
+      "authorityAfter": {
+        "family": "RECOVERY_SCRATCH",
+        "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+        "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+        "objectStorageKey": null,
+        "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+      },
+      "fault": {
+        "type": "GC_DURING_RECOVERY",
+        "observed": "ACTIVE_UNCERTAIN_INCOMPLETE_AUTHORITIES_PRESENT"
+      },
+      "result": {
+        "kind": "GC",
+        "observed": "ALL_RECOVERY_AUTHORITIES_KEPT",
+        "classification": "NONE"
+      },
+      "reconciliationOperations": [
+        "POSTGRESQL_AUTHORITY_READ",
+        "SCRATCH_SNAPSHOT_POLICY_EVALUATION"
+      ],
+      "counters": {
+        "putAttempts": 0,
+        "committedWrites": 0,
+        "reuseOrReconciliationCount": 5,
+        "overwriteCount": 0,
+        "durableCardinality": 0
+      },
+      "states": {
+        "afterFault": "RECOVERY_AUTHORITY_PRESENT",
+        "afterReconciliation": "KEEP_DECISIONS_PROVED",
+        "afterRetry": "SCRATCH_RETAINED"
+      },
+      "observations": {
+        "decisions": {
+          "process-active": "KEEP_ACTIVE",
+          "authority-incomplete": "KEEP_UNCERTAIN",
+          "promotion-uncertain": "KEEP_UNCERTAIN",
+          "reconciliation-required": "KEEP_RETRY_REQUIRED",
+          "retry-required": "KEEP_RETRY_REQUIRED"
+        },
+        "protectedItemCount": 5,
+        "deleteCount": 0,
+        "reportHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7"
+      },
+      "resultContentHash": "cb54bcaa7bc337e3f4b43152552756851900bcb315024c00ffd3230698f5132b"
+    },
+    {
+      "schemaVersion": "s9-scenario-result.v1",
+      "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+      "scenarioId": "S9-009-016",
+      "sources": [
+        {
+          "sourceId": "final-replay",
+          "sourceHarness": "scripts/generate-s9-009-evidence.mts",
+          "fragmentContentHash": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5"
+        }
+      ],
+      "requestAuthority": {
+        "family": "COMPLETE_AUTHORITY_GRAPH",
+        "identity": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "contentHash": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "objectStorageKey": null,
+        "checksum": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+        "idempotencyKey": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272"
+      },
+      "authorityBefore": {
+        "family": "COMPLETE_AUTHORITY_GRAPH",
+        "identity": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "contentHash": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "objectStorageKey": null,
+        "checksum": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+        "idempotencyKey": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272"
+      },
+      "authorityAfter": {
+        "family": "COMPLETE_AUTHORITY_GRAPH",
+        "identity": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "contentHash": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "objectStorageKey": null,
+        "checksum": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+        "idempotencyKey": "s9-authority-graph.v1:25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272"
+      },
+      "fault": {
+        "type": "FINAL_REPLAY",
+        "observed": "FIFTEEN_RAW_SCENARIO_RESULTS_REHYDRATED"
+      },
+      "result": {
+        "kind": "AGGREGATE",
+        "observed": "COUNTS_AND_IDENTITIES_COMPUTED_FROM_RAW_RESULTS",
+        "classification": "NONE"
+      },
+      "reconciliationOperations": [
+        "VERIFY_FRAGMENT_HASHES",
+        "VERIFY_MATRIX_BINDING",
+        "GROUP_ACTUAL_AUTHORITIES",
+        "COMPUTE_DURABLE_COUNTS"
+      ],
+      "counters": {
+        "putAttempts": 23,
+        "committedWrites": 20,
+        "reuseOrReconciliationCount": 26,
+        "overwriteCount": 0,
+        "durableCardinality": 6
+      },
+      "states": {
+        "afterFault": "RAW_RESULTS_COLLECTED",
+        "afterReconciliation": "ALL_BINDINGS_REHYDRATED",
+        "afterRetry": "PASS_WITHIN_TESTED_BOUNDARIES"
+      },
+      "observations": {
+        "aggregateInputHash": "1426a024118c495b65b9968dafe6b783d6fc45a0b07c2d24ceb3e30232dbbed5",
+        "authorityGraphBefore": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "authorityGraphAfter": "25393e1985e7c24c9847236460f2a8eeb9ce4b90187c07e63989f5c0923fe272",
+        "identityComparisonCount": 15,
+        "measuredDurableIdentityCount": 6,
+        "duplicateMasters": 0,
+        "duplicateDurableArtifacts": 0,
+        "allScenariosTerminallyProved": true
+      },
+      "resultContentHash": "d87400f6174aa757a6435ae9f0ac3e14c73bb0c707599bddbd70227d3c13162a"
+    }
+  ],
+  "ledgerContentHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6"
+}

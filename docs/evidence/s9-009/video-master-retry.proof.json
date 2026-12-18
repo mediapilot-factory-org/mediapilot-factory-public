@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "s9-video-master-retry-proof.v1",
+  "scenarioId": "S9-009-007",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "e415097cb687ffd8d5aea1a962969b600a30925df193cd096455cb69b2df245e",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "video-master-real-kill",
+        "sourceHarness": "packages/video-ffmpeg/ffmpeg-video-concatenator.smoke.test.ts",
+        "fragmentContentHash": "56ce06674b1d052fdd52e5896d515a2dc15691a3a9b9cc369c822890d28a3e13"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "VIDEO_MASTER",
+    "identity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+    "contentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0",
+    "objectStorageKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+    "checksum": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+    "idempotencyKey": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9"
+  },
+  "authorityBefore": {
+    "family": "VIDEO_MASTER",
+    "identity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+    "contentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0",
+    "objectStorageKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+    "checksum": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+    "idempotencyKey": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9"
+  },
+  "authorityAfter": {
+    "family": "VIDEO_MASTER",
+    "identity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+    "contentHash": "7dcf30362220888615de43e8b2317188d868e818331d6473424ab3f8e25aaad0",
+    "objectStorageKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master.mp4",
+    "checksum": "90a3052ac9d4c4d73467c14c1a23f22dccc730cf61aa6d846e9d07e9f47f9baa",
+    "idempotencyKey": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9"
+  },
+  "fault": {
+    "type": "PROCESS_KILL",
+    "observed": "DOCKER_CONTAINER_SIGKILL_DURING_CONCAT"
+  },
+  "processOrStorageResult": {
+    "kind": "PROCESS",
+    "observed": "PROCESS_FAILED_NO_MASTER_THEN_SAME_IDENTITY_RECOVERED",
+    "classification": "TRANSIENT"
+  },
+  "reconciliationOperations": [
+    "HEAD_MEDIA_ABSENT",
+    "HEAD_MANIFEST_ABSENT",
+    "RETRY_CONCAT",
+    "GET_EXACT_PAIR"
+  ],
+  "counters": {
+    "putAttempts": 2,
+    "committedWrites": 2,
+    "reuseOrReconciliationCount": 1,
+    "overwriteCount": 0,
+    "durableCardinality": 1
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "NO_MASTER_OBJECT",
+    "afterReconciliation": "ABSENCE_PROVED",
+    "afterRetry": "VERIFIED_MASTER_REUSED"
+  },
+  "observations": {
+    "injectedSignal": "SIGKILL",
+    "processKilled": true,
+    "objectCountAfterFault": 0,
+    "objectCountAfterRetry": 2,
+    "mediaBytes": 11582,
+    "manifestObjectKey": "workspaces/v1/87d45c2dc3b6f36a37a741d672e6e8489a83da8f1e9f223a8703164321f1c077/video-masters/v1/6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9/master-manifest.json",
+    "renderPlanFreezeHash": "0918107eb15138f42a332ce94c636c7c64b699fc01351da73b886726e1416a44",
+    "orphanRuntimeContainers": 0
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0
+}

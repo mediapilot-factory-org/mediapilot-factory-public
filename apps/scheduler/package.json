@@ -1,0 +1,42 @@
+{
+  "name": "@mediapilot/scheduler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MediaPilot Factory Scheduler and Outbox Relay",
+  "type": "module",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "youtube:analytics": "node dist/cli/youtube-analytics.js",
+    "youtube:quota": "node dist/cli/youtube-quota.js",
+    "youtube:upload-private": "node dist/cli/youtube-private-upload.js",
+    "check": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts tests/**/*.test.ts",
+    "test:admission-redis-outage": "tsx --test --test-concurrency=1 tests/step-job-admission.redis-outage.integration.test.ts",
+    "test:scale": "tsx --test --test-concurrency=1 tests/scale-readiness.integration.test.ts",
+    "test:telemetry-redis": "tsx --test --test-concurrency=1 tests/runtime-telemetry-sampler.redis.integration.test.ts"
+  },
+  "dependencies": {
+    "@mediapilot/application": "workspace:*",
+    "@mediapilot/audio-ffmpeg": "workspace:*",
+    "@mediapilot/contracts": "workspace:*",
+    "@mediapilot/db": "workspace:*",
+    "@mediapilot/golden-evaluator": "workspace:*",
+    "@mediapilot/llm-openai": "workspace:*",
+    "@mediapilot/object-storage-s3": "workspace:*",
+    "@mediapilot/video-ffmpeg": "workspace:*",
+    "@mediapilot/voice-google": "workspace:*",
+    "@resvg/resvg-js": "2.6.2",
+    "bullmq": "5.79.3"
+  },
+  "devDependencies": {
+    "@mediapilot/domain": "workspace:*",
+    "@types/node": "24.13.3",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3"
+  }
+}

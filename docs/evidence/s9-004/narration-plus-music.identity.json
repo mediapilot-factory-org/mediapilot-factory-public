@@ -1,0 +1,358 @@
+{
+  "schemaVersion": "audio-mix-identity.v1",
+  "workspaceId": "mix-workspace",
+  "channelProfileId": "mix-channel",
+  "renderPlanId": "mix-plan",
+  "mode": "NARRATION_WITH_MUSIC",
+  "renderPlanEvidence": {
+    "freezeIdentity": "332933cb5faaebc73069dbc0fc1eab17b236653ca776c1b2a0a85b24f9e7182f",
+    "freezeContentHash": "0aa6b5b5fd7f52085249ef6427d9fc0990d5c83d55c89c45df5cc645aaf84230",
+    "sourceRenderPlanContentHash": "6a5e5b3f838b2aa954a24505be68281403793ac7ec2c9e5dde40798ffb9e9d4d",
+    "frozenRenderPlanContentHash": "fb8742384fe003630a56441480ac6798c850ba6f302f69a8d9d2165a81437d7e",
+    "validationReportContentHash": "5980a9eb862c6ff46450b16df5ad04e903614171838a1bea647de001fb09ba6c"
+  },
+  "videoMaster": {
+    "identity": "video-master.v1:fc5bf18f4ad82c8a21240f31dec850e5c3a774cd52089272a5274495bf727fd9",
+    "manifestContentHash": "bd320a1abe4a37c31b65b2714d00c96d38c2defe2210daa16dc457ae369e6da3",
+    "outputSha256": "ca254d66233791d10269aebfbbfad8dee5647cdb765963249ed1f8301978c813",
+    "outputBytes": 9805,
+    "durationMs": 3000,
+    "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "narration": {
+    "generationId": "mix-audio-generation",
+    "generationKey": "audio-generation-key",
+    "generationVersion": 1,
+    "generationStatus": "READY",
+    "manifestSchemaVersion": "audio-master-manifest-v2",
+    "manifestSha256": "a4215aacd31ec30243353097b56875251bcc39ab3025ae20d02936418642fa44",
+    "artifactId": "mix-audio-artifact",
+    "artifactObjectKey": "workspaces/mix-workspace/audio/mix-audio-artifact.wav",
+    "artifactSha256": "8a4e68b910bdfa7a12fbda734292ff8e33e3dfb9ae84968373eed485b364b758",
+    "artifactBytes": 144044,
+    "durationMs": 3000,
+    "assessmentId": "mix-input-assessment",
+    "assessmentHash": "745232548ef04fd4eadb2fb37c127ea3e51f5aaeef00b1ad5ff670052f73356b",
+    "assessmentStatus": "READY",
+    "assessmentDecision": "WARNING",
+    "qualityManifestSha256": "01b63f68d3b62452a15958f860eea69aeb16bb72823762f2081ebf1d822ff947",
+    "qualityPolicyId": "audio-quality-narration",
+    "qualityPolicyVersion": "1.0.0",
+    "qualityPolicyHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53"
+  },
+  "music": {
+    "assetVersion": {
+      "schemaVersion": "audio-mix-music-asset-version.v1",
+      "assetVersionId": "music-v1",
+      "asset": {
+        "id": "music",
+        "workspaceId": "mix-workspace",
+        "assetType": "MUSIC",
+        "title": "Licensed music",
+        "metadata": {
+          "objectKey": "workspaces/mix-workspace/assets/music.wav",
+          "mimeType": "audio/wav",
+          "sizeBytes": 48044,
+          "sha256": "46e885dea6dbe97d9560e7d8b8decb317f806a8a0b50f5d9bafd003e50242420",
+          "dimensions": null,
+          "durationMs": 1000
+        },
+        "provenance": {
+          "source": {
+            "status": "KNOWN",
+            "value": "licensed-library"
+          },
+          "sourceUrl": {
+            "status": "NOT_APPLICABLE",
+            "value": null
+          },
+          "sourceIdentifier": {
+            "status": "KNOWN",
+            "value": "music-1"
+          },
+          "occurredAt": {
+            "status": "KNOWN",
+            "value": "2026-08-01T00:00:00.000Z"
+          },
+          "author": {
+            "status": "KNOWN",
+            "value": "Composer"
+          }
+        },
+        "createdAt": "2026-08-02T00:00:00.000Z"
+      },
+      "contentHash": "f1f90da578af66f94a877f67ea75278c10851a32a909063b5109a793991c9db1"
+    },
+    "rightsDecision": {
+      "schemaVersion": "rights-decision.v1",
+      "decisionId": "music-rights",
+      "assetId": "music",
+      "assetVersionId": "music-v1",
+      "assetSha256": "46e885dea6dbe97d9560e7d8b8decb317f806a8a0b50f5d9bafd003e50242420",
+      "workspaceId": "mix-workspace",
+      "channelProfileId": "mix-channel",
+      "usePurpose": "PUBLICATION",
+      "useContext": {
+        "platform": "YOUTUBE",
+        "territory": "WORLDWIDE",
+        "transformations": [
+          "AUDIO_MIX",
+          "DUCKING",
+          "GAIN",
+          "LOOP",
+          "NORMALIZE",
+          "TRIM"
+        ],
+        "attributionApplied": false
+      },
+      "decision": "ALLOW",
+      "reasons": [
+        {
+          "code": "RIGHTS_ALLOWED",
+          "explanation": "A valid, scoped ALLOW decision exists for this exact AssetVersion and use."
+        },
+        {
+          "code": "RIGHTS_WORKSPACE_RULE_APPLIED",
+          "explanation": "The validated Workspace SourceProfile supplied the baseline rule."
+        }
+      ],
+      "policyId": "rights-policy",
+      "policyVersion": "1.0.0",
+      "policyHash": "c2c6d11dac26eef73d002a9a4575d049d3485d9585eb090fa753fcda4bb8b9bb",
+      "provenanceSnapshot": {
+        "source": "KNOWN",
+        "sourceUrl": "NOT_APPLICABLE",
+        "sourceIdentifier": "KNOWN",
+        "occurredAt": "KNOWN",
+        "author": "KNOWN"
+      },
+      "sourceProfileRefs": [
+        {
+          "profileId": "music-profile",
+          "profileVersion": "1.0.0",
+          "profileHash": "d696af5cff413868ca3b8a5d51df4b4399a568f6de16782f4fea95e666a9bfcf",
+          "scope": "WORKSPACE"
+        }
+      ],
+      "evidenceIds": [
+        "license"
+      ],
+      "evidenceRefs": [
+        {
+          "evidenceId": "license",
+          "evidenceKind": "LICENSE_MANIFEST",
+          "contentHash": "cc1d3b0234846714b0aeda6cc34b057b4305bb83dd447fb88f816efeb59a4e96",
+          "status": "VERIFIED",
+          "verifiedAt": "2026-08-03T00:00:00.000Z",
+          "validFrom": "2026-08-03T00:00:01.000Z",
+          "validUntil": "2026-09-01T00:00:00.000Z"
+        }
+      ],
+      "parentDecisionIds": [],
+      "parentDecisionRefs": [],
+      "restrictions": [],
+      "decidedByType": "POLICY",
+      "decidedById": "rights-policy",
+      "humanDecisionRef": null,
+      "evaluatedAt": "2026-08-06T10:00:00.000Z",
+      "validFrom": "2026-08-06T10:00:00.000Z",
+      "validUntil": "2026-09-01T00:00:00.000Z",
+      "decisionHash": "9aa2b0ff6f22409ee24698c5bc1217eadb460af9cdfef2e9a6cc37b303337808"
+    },
+    "authorizedAt": "2026-08-06T10:00:00.000Z"
+  },
+  "mixPolicy": {
+    "schemaVersion": "audio-mix-policy.v1",
+    "policyVersion": "mediapilot.audio-mix.v2",
+    "status": "PUBLISHED",
+    "modes": {
+      "musicPresence": "OPTIONAL_EXPLICIT_EVIDENCE",
+      "narrationOnly": "NORMALIZE_AND_REMEASURE",
+      "narrationWithMusic": "DUCK_MIX_NORMALIZE_AND_REMEASURE"
+    },
+    "acceptedInputs": {
+      "narrationMimeTypes": [
+        "audio/wav"
+      ],
+      "narrationEncoding": "WAV_PCM_S16LE",
+      "musicMimeTypes": [
+        "audio/wav"
+      ]
+    },
+    "output": {
+      "encoding": "WAV_PCM_S16LE",
+      "sampleRateHertz": 24000,
+      "channels": 1,
+      "bitsPerSample": 16,
+      "channelLayout": "mono",
+      "qualityPolicyId": "audio-quality-narration",
+      "qualityPolicyVersion": "1.0.0",
+      "qualityPolicyContentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53"
+    },
+    "music": {
+      "gainDb": -20,
+      "fadeScope": "MUSIC_STEM",
+      "fadeInMs": 250,
+      "fadeOutMs": 500,
+      "durationStrategy": "LOOP_THEN_TRIM_EXACT",
+      "shorterThanTarget": "LOOP_FROM_START",
+      "equalToTarget": "TRIM_EXACT",
+      "longerThanTarget": "TRIM_END",
+      "padding": "FORBIDDEN"
+    },
+    "ducking": {
+      "algorithm": "FFMPEG_SIDECHAINCOMPRESS",
+      "sidechain": "NARRATION",
+      "target": "MUSIC_STEM",
+      "threshold": 0.02,
+      "ratio": 8,
+      "attackMs": 20,
+      "releaseMs": 250,
+      "detectorWindowMs": 20,
+      "narrationActiveThresholdDbfs": -35,
+      "stableWindowMs": 100,
+      "minimumAttenuationDb": 6,
+      "maximumObservedAttackMs": 100,
+      "maximumObservedReleaseMs": 500,
+      "returnToleranceDb": 2,
+      "compressorTailStrategy": "ZERO_EXTEND_FILTER_LATENCY_THEN_TRIM_EXACT"
+    },
+    "normalization": {
+      "strategy": "TWO_PASS_EBU_R128_AFTER_MIX",
+      "analysis": "FFMPEG_AUDIO_QUALITY_PROCESSOR",
+      "finalConversion": "PCM_S16LE_MONO_24000HZ"
+    },
+    "duration": {
+      "source": "VERIFIED_RENDER_PLAN_VIDEO_MASTER",
+      "musicAlignment": "START_AT_ZERO",
+      "toleranceMs": 1
+    },
+    "silence": {
+      "entirelySilent": "FORBIDDEN",
+      "maximumLeadingMs": 500,
+      "maximumTrailingMs": 500,
+      "maximumInternalMs": 1000
+    },
+    "qualityAcceptance": {
+      "decisions": [
+        "PASS",
+        "WARNING"
+      ],
+      "maximumClippedSampleCount": 0,
+      "minimumLoudnessRangeLu": 0,
+      "maximumLoudnessRangeLu": 14,
+      "normalizationIntegratedToleranceLu": 1,
+      "normalizationTruePeakToleranceDb": 1,
+      "normalizationLoudnessRangeToleranceLu": 1
+    },
+    "rights": {
+      "usePurpose": "PUBLICATION",
+      "platform": "YOUTUBE",
+      "territory": "WORLDWIDE",
+      "transformations": [
+        "AUDIO_MIX",
+        "DUCKING",
+        "GAIN",
+        "LOOP",
+        "NORMALIZE",
+        "TRIM"
+      ],
+      "attributionApplied": false
+    },
+    "bounds": {
+      "maximumInputBytes": 134217728,
+      "maximumOutputBytes": 134217728,
+      "maximumManifestBytes": 4194304,
+      "processTimeoutMs": 120000,
+      "maximumCapturedOutputBytes": 65536,
+      "globalConcurrency": 1
+    },
+    "contentHash": "4d681bd350a268163193e9d07654c9ea9ca2fe9d42e76ec4b99779e7566cb555"
+  },
+  "qualityPolicy": {
+    "schemaVersion": "audio-quality-policy.v1",
+    "policyId": "audio-quality-narration",
+    "policyVersion": "1.0.0",
+    "status": "PUBLISHED",
+    "expectedFormat": {
+      "encoding": "WAV_PCM_S16LE",
+      "sampleRateHertz": 24000,
+      "channels": 1,
+      "bitsPerSample": 16
+    },
+    "loudness": {
+      "measurementStandard": "ITU-R_BS_1770_4_EBU_R128",
+      "integratedTargetLufs": -23,
+      "integratedToleranceLu": 1,
+      "maximumTruePeakDbtp": -1,
+      "loudnessRangeTargetLu": 7
+    },
+    "silence": {
+      "thresholdDbfs": -50,
+      "minimumWindowMs": 100,
+      "leadingWarningAboveMs": 500,
+      "leadingFailAboveMs": 1000,
+      "trailingWarningAboveMs": 500,
+      "trailingFailAboveMs": 1000,
+      "internalWarningAboveMs": 1000,
+      "internalFailAboveMs": 1500,
+      "maximumPersistedInternalSilences": 16
+    },
+    "duration": {
+      "formatClass": "STANDARD",
+      "minimumDesiredMs": 510000,
+      "targetMs": 555000,
+      "maximumDesiredMs": 600000,
+      "maximumNormalizationDeltaMs": 1,
+      "maximumNormalizationFrameDelta": 24
+    },
+    "clipping": {
+      "maximumFullScaleSampleCount": 0
+    },
+    "limits": {
+      "maximumRuleResults": 32
+    },
+    "provenance": {
+      "sourceTicket": "S6-006",
+      "sourceIssueNumber": 59,
+      "adr": "ADR-026",
+      "addendum": "VOLUME-2-ADDENDUM-002-S6-006-AUDIO-QUALITY",
+      "ssmlMaximumBreakMs": 1000
+    },
+    "publishedAt": "2026-07-30T12:00:00.000Z",
+    "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53"
+  },
+  "runtime": {
+    "schemaVersion": "video-ffmpeg-runtime-proof.v1",
+    "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+    "ffmpegVersion": "8.1",
+    "ffprobeVersion": "8.1",
+    "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "imageDigest": "57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "platform": "linux",
+    "architecture": "amd64",
+    "capabilities": [
+      "encoder:libx264",
+      "filter:crop",
+      "filter:format",
+      "filter:scale",
+      "filter:zoompan",
+      "format:lavfi",
+      "protocol:file"
+    ],
+    "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+    "reportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "targetDurationMs": 3000,
+  "outputFormat": {
+    "encoding": "WAV_PCM_S16LE",
+    "sampleRateHertz": 24000,
+    "channels": 1,
+    "bitsPerSample": 16,
+    "channelLayout": "mono",
+    "qualityPolicyId": "audio-quality-narration",
+    "qualityPolicyVersion": "1.0.0",
+    "qualityPolicyContentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53"
+  },
+  "identity": "audio-mix.v1:fb11b0779298efb2c5ed7a4b0982723bbcb97f133bc974905b550edaf64a10df"
+}

@@ -1,0 +1,1 @@
+{"expected":{"classification":"PERMANENT","code":"SEGMENT_CACHE_OBJECT_DIVERGENT"},"mutations":["requestContentHash","media.frameCount","media.durationMs","media.width","runtimeReportHash","mediaBytes"],"proofTest":"canonical self-hashed manifest attacks and forged media bytes fail permanently","schemaVersion":"s9-002-manifest-adversarial.v1"}

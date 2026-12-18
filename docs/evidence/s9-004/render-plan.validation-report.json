@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "render-plan-validation-report.v1",
+  "validatorId": "mediapilot.render-plan-validation",
+  "validatorVersion": "1",
+  "validatorHash": "1fde413a98b8528270d38883598937c860829d18597b642b6aeafa8e6dbab130",
+  "workspaceId": "mix-workspace",
+  "channelProfileId": "mix-channel",
+  "storyId": "mix-story",
+  "renderPlanId": "mix-plan",
+  "productionRunId": "mix-run",
+  "renderPlanVersionNumber": 1,
+  "freezeIdentity": "332933cb5faaebc73069dbc0fc1eab17b236653ca776c1b2a0a85b24f9e7182f",
+  "freezeContentHash": "0aa6b5b5fd7f52085249ef6427d9fc0990d5c83d55c89c45df5cc645aaf84230",
+  "sourceRenderPlanContentHash": "6a5e5b3f838b2aa954a24505be68281403793ac7ec2c9e5dde40798ffb9e9d4d",
+  "frozenRenderPlanContentHash": "fb8742384fe003630a56441480ac6798c850ba6f302f69a8d9d2165a81437d7e",
+  "varietyReportContentHash": "a63cda6153d66577e437b8c0e74240f08429ba11aaea00793ce75991bb403c80",
+  "verdict": "PASS",
+  "findings": [],
+  "summary": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "contentHash": "5980a9eb862c6ff46450b16df5ad04e903614171838a1bea647de001fb09ba6c"
+}

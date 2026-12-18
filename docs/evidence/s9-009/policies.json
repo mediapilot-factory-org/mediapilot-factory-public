@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "s9-policy-set.v2",
+  "policies": {
+    "audioMix": {
+      "contentHash": "4d681bd350a268163193e9d07654c9ea9ca2fe9d42e76ec4b99779e7566cb555",
+      "policyVersion": "mediapilot.audio-mix.v2",
+      "schemaVersion": "audio-mix-policy.v1"
+    },
+    "audioQuality": {
+      "contentHash": "0236a320353dc76e82c92c81d1204c1cd6bae2ee41a956acfa6ecc4b1ffb5d53",
+      "policyId": "audio-quality-narration",
+      "policyVersion": "1.0.0",
+      "schemaVersion": "audio-quality-policy.v1"
+    },
+    "ffprobeQuality": {
+      "contentHash": "fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0",
+      "policyId": "mediapilot.subtitle-burn-quality.v1",
+      "policyVersion": "1",
+      "schemaVersion": "ffprobe-quality-policy.v1"
+    },
+    "segmentRender": {
+      "contentHash": "1522af47072a1fd75bb3191dc1d3989e45d5c6c529d638045dd9f2cbe25edf7f",
+      "policyVersion": "mediapilot.segment-render.v1",
+      "schemaVersion": "segment-render-policy.v1"
+    },
+    "subtitleRender": {
+      "contentHash": "f7027cc2998b54f51fcd8c2e273b60c3a31f7992a42873b8e66e89aa7413e0fd",
+      "policyVersion": "mediapilot.subtitle-render.v1",
+      "schemaVersion": "subtitle-render-policy.v1"
+    },
+    "variety": {
+      "contentHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+      "policyVersion": "1.0.0",
+      "schemaVersion": "variety-policy.v1"
+    },
+    "videoConcat": {
+      "contentHash": "e556b260edca59bca603f97529b2ade9324eb4ffafcae0b85bf9bcb5979f3386",
+      "policyVersion": "mediapilot.video-concat.v1",
+      "schemaVersion": "video-concat-policy.v1"
+    },
+    "videoRenderProfile": {
+      "contentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+      "profileVersion": "mediapilot.youtube-1080p-silent.v1",
+      "schemaVersion": "video-render-profile.v1"
+    }
+  },
+  "reference": "docs/evidence/s9-007/artifact-manifest.json"
+}

@@ -1,0 +1,55 @@
+{
+  "timingId": "s9-005-timing",
+  "workspaceId": "s9-005-workspace",
+  "generationId": "s9-005-audio",
+  "artifactId": "s9-005-audio-artifact",
+  "scriptVersionId": "s9-005-script",
+  "schemaVersion": "narrative-timing-v1",
+  "mapperVersion": "narrative-timing-mapper-v1",
+  "estimationAlgorithmVersion": "segment-estimate-codepoints-pauses-largest-remainder-v1",
+  "ssmlBuilderVersion": "audio-master-ssml-v2",
+  "provenance": "SEGMENT_ESTIMATE",
+  "audioDurationMs": 3000,
+  "unitCount": 3,
+  "status": "READY",
+  "units": [
+    {
+      "scriptUnitId": "unit-1",
+      "position": 1,
+      "unitType": "HOOK",
+      "markName": "nt-v1-p000001-1111111111111111",
+      "startMs": 0,
+      "endMs": 1000,
+      "durationMs": 1000,
+      "provenance": "SEGMENT_ESTIMATE",
+      "providerTimeMs": null
+    },
+    {
+      "scriptUnitId": "unit-2",
+      "position": 2,
+      "unitType": "FACT",
+      "markName": "nt-v1-p000002-2222222222222222",
+      "startMs": 1000,
+      "endMs": 2000,
+      "durationMs": 1000,
+      "provenance": "SEGMENT_ESTIMATE",
+      "providerTimeMs": null
+    },
+    {
+      "scriptUnitId": "unit-3",
+      "position": 3,
+      "unitType": "OUTRO",
+      "markName": "nt-v1-p000003-3333333333333333",
+      "startMs": 2000,
+      "endMs": 3000,
+      "durationMs": 1000,
+      "provenance": "SEGMENT_ESTIMATE",
+      "providerTimeMs": null
+    }
+  ],
+  "createdAt": "2026-08-09T10:00:02.000Z",
+  "readyAt": "2026-08-09T10:00:03.000Z",
+  "invalidAt": null,
+  "invalidCode": null,
+  "timingHash": "07bdf96e86d061784eada9c4e01d07e5566c7348a975f4dfdf38bf9fb3dc0b4c"
+}

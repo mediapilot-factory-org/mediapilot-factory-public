@@ -1,0 +1,95 @@
+{
+  "id": "s9-005-script",
+  "storyId": "s9-005-story",
+  "versionNumber": 1,
+  "formatKey": "standard",
+  "promptVersionId": "prompt-v1",
+  "providerRunId": null,
+  "language": "fr",
+  "storyVersion": 1,
+  "factsVersion": 1,
+  "outputSchemaId": "script-output-v1",
+  "inputHash": "1111111111111111111111111111111111111111111111111111111111111111",
+  "outputHash": "6a31e59b51db9e94f35faa30d956adfb11e0dca83a5cc09679b525a7ea4800bc",
+  "structuredOutput": {
+    "titleCandidate": "Titre",
+    "hook": "Introduction zone haute.",
+    "sections": [
+      {
+        "heading": "Corps",
+        "narration": "Corps lisible zone sûre.",
+        "factIds": [
+          "fact-1"
+        ],
+        "visualIntent": "Visuel"
+      }
+    ],
+    "conclusion": "Conclusion zone finale.",
+    "metadata": {
+      "wordCount": 7,
+      "estimatedDurationSeconds": 4
+    },
+    "warnings": []
+  },
+  "titleCandidate": "Titre",
+  "scriptText": "Introduction zone haute.\n\nCorps lisible zone sûre.\n\nConclusion zone finale.",
+  "wordCount": 7,
+  "estimatedDurationMs": 4000,
+  "factMap": {
+    "version": 1,
+    "units": [
+      {
+        "position": 1,
+        "factIds": []
+      },
+      {
+        "position": 2,
+        "factIds": [
+          "fact-1"
+        ]
+      },
+      {
+        "position": 3,
+        "factIds": []
+      }
+    ]
+  },
+  "status": "APPROVED",
+  "approvedBy": "reviewer",
+  "approvedAt": "2026-08-09T10:00:01.000Z",
+  "createdAt": "2026-08-09T10:00:00.000Z",
+  "units": [
+    {
+      "id": "unit-1",
+      "scriptVersionId": "s9-005-script",
+      "position": 1,
+      "unitType": "HOOK",
+      "text": "Introduction zone haute.",
+      "visualIntent": "Hook",
+      "factIds": [],
+      "estimatedDurationMs": 1334
+    },
+    {
+      "id": "unit-2",
+      "scriptVersionId": "s9-005-script",
+      "position": 2,
+      "unitType": "FACT",
+      "text": "Corps lisible zone sûre.",
+      "visualIntent": "Visuel",
+      "factIds": [
+        "fact-1"
+      ],
+      "estimatedDurationMs": 1333
+    },
+    {
+      "id": "unit-3",
+      "scriptVersionId": "s9-005-script",
+      "position": 3,
+      "unitType": "OUTRO",
+      "text": "Conclusion zone finale.",
+      "visualIntent": "Outro",
+      "factIds": [],
+      "estimatedDurationMs": 1333
+    }
+  ]
+}

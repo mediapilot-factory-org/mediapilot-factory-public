@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "ffprobe-quality-report.v1",
+  "workspaceId": "s9-005-workspace",
+  "mediaSha256": "035e0ef540fbe6af3f3ca409f36a400b897999a5b9dc29b53193d70c715978bb",
+  "mediaBytes": 24151,
+  "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30",
+  "policy": {
+    "schemaVersion": "ffprobe-quality-policy.v1",
+    "policyId": "mediapilot.s9-006-real-media-requires-audio.v1",
+    "policyVersion": "1",
+    "allowedContainers": [
+      "mp4"
+    ],
+    "videoStreamCount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "video": {
+      "codecs": [
+        "h264"
+      ],
+      "profiles": [
+        "High"
+      ],
+      "pixelFormats": [
+        "yuv420p"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "timeBase": "1/90000"
+    },
+    "audioStreamCount": {
+      "minimum": 1,
+      "maximum": 1
+    },
+    "subtitleStreamCount": {
+      "minimum": 0,
+      "maximum": 0
+    },
+    "duration": {
+      "expectedMs": 3000,
+      "toleranceMs": 0
+    },
+    "contentHash": "cbd4945d2dcde1e2ea2bd177e70a9a71740d87fefd37717ebaf96050387a13b0"
+  },
+  "observations": {
+    "schemaVersion": "ffprobe-media-observations.v1",
+    "container": "mp4",
+    "durationMs": 3000,
+    "videoStreamCount": 1,
+    "audioStreamCount": 0,
+    "subtitleStreamCount": 0,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "pixelFormat": "yuv420p",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "timeBase": "1/90000"
+    }
+  },
+  "gates": [
+    {
+      "gateKey": "MEDIA_CONTAINER",
+      "gateVersion": "v1",
+      "expected": "mp4",
+      "observed": "mp4",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_STREAM_COUNT",
+      "gateVersion": "v1",
+      "expected": "1-1",
+      "observed": "1",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_CODEC",
+      "gateVersion": "v1",
+      "expected": "h264",
+      "observed": "h264",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_PROFILE",
+      "gateVersion": "v1",
+      "expected": "High",
+      "observed": "High",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_PIXEL_FORMAT",
+      "gateVersion": "v1",
+      "expected": "yuv420p",
+      "observed": "yuv420p",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_RESOLUTION",
+      "gateVersion": "v1",
+      "expected": "1920x1080",
+      "observed": "1920x1080",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_FRAME_RATE",
+      "gateVersion": "v1",
+      "expected": "30/1",
+      "observed": "30/1",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "VIDEO_TIME_BASE",
+      "gateVersion": "v1",
+      "expected": "1/90000",
+      "observed": "1/90000",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "MEDIA_DURATION",
+      "gateVersion": "v1",
+      "expected": "3000±0",
+      "observed": "3000",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    },
+    {
+      "gateKey": "AUDIO_STREAM_COUNT",
+      "gateVersion": "v1",
+      "expected": "1-1",
+      "observed": "0",
+      "verdict": "FAIL",
+      "explanationCode": "QUALITY_GATE_AUDIO_STREAM_COUNT_MISMATCH"
+    },
+    {
+      "gateKey": "SUBTITLE_STREAM_COUNT",
+      "gateVersion": "v1",
+      "expected": "0-0",
+      "observed": "0",
+      "verdict": "PASS",
+      "explanationCode": "QUALITY_GATE_PASS"
+    }
+  ],
+  "verdict": "FAIL",
+  "contentHash": "e55f3387694d4d63ce907257ecdc6917ed777d52bf006d0774bd6ab74b04a76b"
+}

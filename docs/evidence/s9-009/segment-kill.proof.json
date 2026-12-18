@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "s9-segment-kill-proof.v1",
+  "scenarioId": "S9-009-001",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "a693c5294b1ca4a98c8e39beb21546977b2e30c2dc06dd7061e5f5c0ace04f6d",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "segment-real-kill",
+        "sourceHarness": "packages/video-ffmpeg/ffmpeg-segment-renderer.smoke.test.ts",
+        "fragmentContentHash": "247bc397343cb016d45a74c14fa470626836740c2c6caf42ffd889f811e35c37"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "SEGMENT_PROCESS",
+    "identity": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f",
+    "contentHash": "37609806019de2a3aa6fa6a81f9da8a0ae15a0787414cb1f257193b65ca38bd8",
+    "objectStorageKey": null,
+    "checksum": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+    "idempotencyKey": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f"
+  },
+  "authorityBefore": {
+    "family": "SEGMENT_PROCESS",
+    "identity": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f",
+    "contentHash": "37609806019de2a3aa6fa6a81f9da8a0ae15a0787414cb1f257193b65ca38bd8",
+    "objectStorageKey": null,
+    "checksum": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+    "idempotencyKey": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f"
+  },
+  "authorityAfter": {
+    "family": "SEGMENT_PROCESS",
+    "identity": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f",
+    "contentHash": "37609806019de2a3aa6fa6a81f9da8a0ae15a0787414cb1f257193b65ca38bd8",
+    "objectStorageKey": null,
+    "checksum": "73e5153647f92b381f5dcfc6a5eee63eeae12685a8172ed3b62fce377fa425ac",
+    "idempotencyKey": "segment-render.v1:f773c561fa5fbfd1dfb9e0f2f98d53cbe3a1ebf2391da48986b5f6ddc5cb0b1f"
+  },
+  "fault": {
+    "type": "PROCESS_KILL",
+    "observed": "DOCKER_CONTAINER_SIGKILL_DURING_FFMPEG"
+  },
+  "processOrStorageResult": {
+    "kind": "PROCESS",
+    "observed": "PROCESS_FAILED_SCRATCH_CLEANED_SAME_REQUEST_RETRY_REPRODUCED",
+    "classification": "TRANSIENT"
+  },
+  "reconciliationOperations": [
+    "SCRATCH_LIST",
+    "RUNTIME_CONTAINER_LIST",
+    "SAME_REQUEST_RETRY"
+  ],
+  "counters": {
+    "putAttempts": 0,
+    "committedWrites": 0,
+    "reuseOrReconciliationCount": 1,
+    "overwriteCount": 0,
+    "durableCardinality": 0
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "NO_READY_RESULT",
+    "afterReconciliation": "SCRATCH_AND_RUNTIME_ABSENT",
+    "afterRetry": "EXACT_PROCESS_OUTPUT_REPRODUCED"
+  },
+  "observations": {
+    "injectedSignal": "SIGKILL",
+    "scratchEntriesAfterFault": [],
+    "orphanRuntimeContainers": 0,
+    "outputBytes": 4370,
+    "mediaFrameCount": 30
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0
+}

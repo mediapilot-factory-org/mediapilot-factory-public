@@ -1,0 +1,41 @@
+{
+  "name": "@mediapilot/golden-evaluator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./production": {
+      "types": "./dist/materialize-production-editorial-golden-evaluation.d.ts",
+      "import": "./dist/materialize-production-editorial-golden-evaluation.js"
+    }
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/**/*.test.ts",
+    "report:offline": "tsx src/generate-offline-report.ts",
+    "report:live": "tsx src/generate-live-report.ts"
+  },
+  "dependencies": {
+    "@mediapilot/application": "workspace:*",
+    "@mediapilot/db": "workspace:*",
+    "@mediapilot/domain": "workspace:*",
+    "@mediapilot/llm-openai": "workspace:*",
+    "@mediapilot/llm-zai": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "tsx": "4.23.1",
+    "typescript": "6.0.3"
+  }
+}

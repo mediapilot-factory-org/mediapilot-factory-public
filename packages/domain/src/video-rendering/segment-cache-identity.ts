@@ -1,0 +1,48 @@
+import { createHash } from "node:crypto";
+
+import { DomainError } from "../errors.js";
+
+export const segmentCacheIdentitySchemaVersion = "segment-cache-identity.v1" as const;
+
+export interface SegmentCacheIdentityV1 {
+  readonly schemaVersion: typeof segmentCacheIdentitySchemaVersion;
+  readonly workspaceId: string;
+  readonly channelProfileId: string;
+  readonly freezeIdentity: string;
+  readonly freezeContentHash: string;
+  /** Complete S9-001 request identity: guards this cache against omitted future request dimensions. */
+  readonly renderIdentity: string;
+  readonly validationReportContentHash: string;
+  readonly renderPlan: Readonly<{ readonly id: string; readonly version: number; readonly sourceContentHash: string; readonly frozenContentHash: string }>;
+  readonly scene: Readonly<{ readonly id: string; readonly position: number; readonly startMs: number; readonly endMs: number }>;
+  readonly source: Readonly<{ readonly kind: "ASSET"; readonly assetId: string; readonly assetVersionId: string; readonly assetSha256: string; readonly derivativeIdentity: string | null; readonly derivativeContentHash: string | null; readonly parentAssetVersionId: string | null; readonly parentAssetSha256: string | null }> | Readonly<{ readonly kind: "TEMPLATE_ONLY"; readonly reasonCode: "NO_ELIGIBLE_ASSET" }>;
+  readonly template: Readonly<{ readonly versionId: string; readonly version: string; readonly contentHash: string }>;
+  readonly renderProfile: Readonly<{ readonly version: string; readonly contentHash: string; readonly width: 1920; readonly height: 1080; readonly frameRate: "30/1"; readonly codec: "h264"; readonly codecProfile: "high"; readonly codecLevel: "4.0"; readonly pixelFormat: "yuv420p" }>;
+  readonly renderPolicy: Readonly<{ readonly version: string; readonly contentHash: string; readonly varietyVersion: string; readonly varietyHash: string; readonly varietyReportContentHash: string }>;
+  readonly runtime: Readonly<{ readonly version: string; readonly ffmpegVersion: string; readonly ffprobeVersion: string; readonly imageDigest: string; readonly reportHash: string; readonly capabilitiesHash: string }>;
+  readonly identity: string;
+}
+export interface CreateSegmentCacheIdentityV1Input extends Omit<SegmentCacheIdentityV1, "schemaVersion" | "identity"> {}
+type Canonical = null | boolean | number | string | readonly Canonical[] | { readonly [key: string]: Canonical };
+function invalid(message: string): never { throw new DomainError("SEGMENT_CACHE_IDENTITY_INVALID", message); }
+function compare(left: string, right: string): -1 | 0 | 1 { return left < right ? -1 : left > right ? 1 : 0; }
+function canonical(value: Canonical): string { if (value === null || typeof value === "boolean" || typeof value === "string") return JSON.stringify(value); if (typeof value === "number") return Number.isFinite(value) ? JSON.stringify(value) : invalid("Segment cache identity numbers must be finite."); if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`; return `{${Object.entries(value).sort(([a], [b]) => compare(a, b)).map(([key, child]) => `${JSON.stringify(key)}:${canonical(child)}`).join(",")}}`; }
+function hash(value: Canonical): string { return createHash("sha256").update(canonical(value), "utf8").digest("hex"); }
+function text(value: unknown, field: string, maximum = 256): string { if (typeof value !== "string" || value.length === 0 || value !== value.trim() || value.length > maximum || /[\u0000-\u001f\u007f]/u.test(value)) invalid(`${field} must be bounded canonical text.`); return value; }
+function sha256(value: unknown, field: string): string { return typeof value === "string" && /^[0-9a-f]{64}$/u.test(value) ? value : invalid(`${field} must be a lowercase SHA-256.`); }
+function integer(value: unknown, field: string, minimum = 1): number { return typeof value === "number" && Number.isSafeInteger(value) && value >= minimum ? value : invalid(`${field} must be a safe integer.`); }
+function freeze<T>(value: T): T { if (value !== null && typeof value === "object") { for (const child of Object.values(value)) freeze(child); Object.freeze(value); } return value; }
+export function computeSegmentCacheIdentityV1(value: Omit<SegmentCacheIdentityV1, "identity">): string { return `segment-cache.v1:${hash(value as unknown as Canonical)}`; }
+/** Produces the immutable cache namespace from all output-affecting segment inputs. */
+export function createSegmentCacheIdentityV1(input: CreateSegmentCacheIdentityV1Input): SegmentCacheIdentityV1 {
+  const workspaceId = text(input.workspaceId, "workspaceId"); const channelProfileId = text(input.channelProfileId, "channelProfileId"); const freezeIdentity = text(input.freezeIdentity, "freezeIdentity"); const freezeContentHash = sha256(input.freezeContentHash, "freezeContentHash"); const renderIdentity = text(input.renderIdentity, "renderIdentity"); const validationReportContentHash = sha256(input.validationReportContentHash, "validationReportContentHash");
+  const renderPlan = freeze({ id: text(input.renderPlan.id, "renderPlan.id"), version: integer(input.renderPlan.version, "renderPlan.version"), sourceContentHash: sha256(input.renderPlan.sourceContentHash, "renderPlan.sourceContentHash"), frozenContentHash: sha256(input.renderPlan.frozenContentHash, "renderPlan.frozenContentHash") });
+  const scene = freeze({ id: text(input.scene.id, "scene.id"), position: integer(input.scene.position, "scene.position"), startMs: integer(input.scene.startMs, "scene.startMs", 0), endMs: integer(input.scene.endMs, "scene.endMs") }); if (scene.endMs <= scene.startMs) invalid("scene endMs must be after startMs.");
+  const source = input.source.kind === "ASSET" ? freeze({ kind: "ASSET" as const, assetId: text(input.source.assetId, "source.assetId"), assetVersionId: text(input.source.assetVersionId, "source.assetVersionId"), assetSha256: sha256(input.source.assetSha256, "source.assetSha256"), derivativeIdentity: input.source.derivativeIdentity === null ? null : text(input.source.derivativeIdentity, "source.derivativeIdentity"), derivativeContentHash: input.source.derivativeContentHash === null ? null : sha256(input.source.derivativeContentHash, "source.derivativeContentHash"), parentAssetVersionId: input.source.parentAssetVersionId === null ? null : text(input.source.parentAssetVersionId, "source.parentAssetVersionId"), parentAssetSha256: input.source.parentAssetSha256 === null ? null : sha256(input.source.parentAssetSha256, "source.parentAssetSha256") }) : input.source.kind === "TEMPLATE_ONLY" && input.source.reasonCode === "NO_ELIGIBLE_ASSET" ? freeze({ kind: "TEMPLATE_ONLY" as const, reasonCode: "NO_ELIGIBLE_ASSET" as const }) : invalid("source is invalid.");
+  if (source.kind === "ASSET" && ![source.derivativeIdentity, source.derivativeContentHash, source.parentAssetVersionId, source.parentAssetSha256].every((value) => value === null) && ![source.derivativeIdentity, source.derivativeContentHash, source.parentAssetVersionId, source.parentAssetSha256].every((value) => value !== null)) invalid("Asset derivative parentage must be complete or absent.");
+  const template = freeze({ versionId: text(input.template.versionId, "template.versionId"), version: text(input.template.version, "template.version"), contentHash: sha256(input.template.contentHash, "template.contentHash") });
+  const renderProfile = freeze({ version: text(input.renderProfile.version, "renderProfile.version"), contentHash: sha256(input.renderProfile.contentHash, "renderProfile.contentHash"), width: input.renderProfile.width === 1920 ? 1920 as const : invalid("renderProfile.width is invalid."), height: input.renderProfile.height === 1080 ? 1080 as const : invalid("renderProfile.height is invalid."), frameRate: input.renderProfile.frameRate === "30/1" ? "30/1" as const : invalid("renderProfile.frameRate is invalid."), codec: input.renderProfile.codec === "h264" ? "h264" as const : invalid("renderProfile.codec is invalid."), codecProfile: input.renderProfile.codecProfile === "high" ? "high" as const : invalid("renderProfile.codecProfile is invalid."), codecLevel: input.renderProfile.codecLevel === "4.0" ? "4.0" as const : invalid("renderProfile.codecLevel is invalid."), pixelFormat: input.renderProfile.pixelFormat === "yuv420p" ? "yuv420p" as const : invalid("renderProfile.pixelFormat is invalid.") });
+  const renderPolicy = freeze({ version: text(input.renderPolicy.version, "renderPolicy.version"), contentHash: sha256(input.renderPolicy.contentHash, "renderPolicy.contentHash"), varietyVersion: text(input.renderPolicy.varietyVersion, "renderPolicy.varietyVersion"), varietyHash: sha256(input.renderPolicy.varietyHash, "renderPolicy.varietyHash"), varietyReportContentHash: sha256(input.renderPolicy.varietyReportContentHash, "renderPolicy.varietyReportContentHash") });
+  const runtime = freeze({ version: text(input.runtime.version, "runtime.version"), ffmpegVersion: text(input.runtime.ffmpegVersion, "runtime.ffmpegVersion"), ffprobeVersion: text(input.runtime.ffprobeVersion, "runtime.ffprobeVersion"), imageDigest: sha256(input.runtime.imageDigest, "runtime.imageDigest"), reportHash: sha256(input.runtime.reportHash, "runtime.reportHash"), capabilitiesHash: sha256(input.runtime.capabilitiesHash, "runtime.capabilitiesHash") });
+  const payload = freeze({ schemaVersion: segmentCacheIdentitySchemaVersion, workspaceId, channelProfileId, freezeIdentity, freezeContentHash, renderIdentity, validationReportContentHash, renderPlan, scene, source, template, renderProfile, renderPolicy, runtime }); return freeze({ ...payload, identity: computeSegmentCacheIdentityV1(payload) });
+}

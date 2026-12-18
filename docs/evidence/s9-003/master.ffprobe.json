@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "video-master-ffprobe-evidence.v1",
+  "masterIdentity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+  "media": {
+    "codecName": "h264",
+    "profile": "High",
+    "level": 40,
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000",
+    "frameCount": 90,
+    "durationMs": 3000,
+    "audioStreamCount": 0,
+    "startTimeMs": 0,
+    "timeline": {
+      "schemaVersion": "video-master-timeline-proof.v1",
+      "timeBase": "1/90000",
+      "packetCount": 90,
+      "firstDtsTicks": -6000,
+      "lastDtsTicks": 261000,
+      "packetDtsMonotonic": true,
+      "frameDurationTicks": 3000,
+      "frameCount": 90,
+      "firstFrame": {
+        "index": 0,
+        "timestampTicks": 0,
+        "durationTicks": 3000
+      },
+      "lastFrame": {
+        "index": 89,
+        "timestampTicks": 267000,
+        "durationTicks": 3000
+      },
+      "presentationContinuous": true,
+      "boundaries": [
+        {
+          "afterScenePosition": 1,
+          "expectedCumulativeFrame": 30,
+          "expectedTimestampTicks": 90000,
+          "observedFrameBefore": {
+            "index": 29,
+            "timestampTicks": 87000,
+            "durationTicks": 3000
+          },
+          "observedFrameAfter": {
+            "index": 30,
+            "timestampTicks": 90000,
+            "durationTicks": 3000
+          },
+          "deviationTicks": 0,
+          "verdict": "PASS"
+        },
+        {
+          "afterScenePosition": 2,
+          "expectedCumulativeFrame": 60,
+          "expectedTimestampTicks": 180000,
+          "observedFrameBefore": {
+            "index": 59,
+            "timestampTicks": 177000,
+            "durationTicks": 3000
+          },
+          "observedFrameAfter": {
+            "index": 60,
+            "timestampTicks": 180000,
+            "durationTicks": 3000
+          },
+          "deviationTicks": 0,
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  "runtimeReportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "video-concat-boundary-report.v1",
+  "masterIdentity": "video-master.v1:6b414e11dd1ed25aed85eedeb4110adb07319867ffc02e5d5a5a1461fc0dccd9",
+  "verdict": "PASS",
+  "expectedTotalFrames": 90,
+  "observedTotalFrames": 90,
+  "expectedDurationMs": 3000,
+  "observedDurationMs": 3000,
+  "firstPresentationFrame": {
+    "index": 0,
+    "timestampTicks": 0,
+    "durationTicks": 3000
+  },
+  "lastPresentationFrame": {
+    "index": 89,
+    "timestampTicks": 267000,
+    "durationTicks": 3000
+  },
+  "packetDts": {
+    "packetCount": 90,
+    "firstTicks": -6000,
+    "lastTicks": 261000,
+    "monotonic": true
+  },
+  "boundaries": [
+    {
+      "afterScenePosition": 1,
+      "expectedCumulativeFrame": 30,
+      "expectedTimestampTicks": 90000,
+      "observedFrameBefore": {
+        "index": 29,
+        "timestampTicks": 87000,
+        "durationTicks": 3000
+      },
+      "observedFrameAfter": {
+        "index": 30,
+        "timestampTicks": 90000,
+        "durationTicks": 3000
+      },
+      "deviationTicks": 0,
+      "verdict": "PASS"
+    },
+    {
+      "afterScenePosition": 2,
+      "expectedCumulativeFrame": 60,
+      "expectedTimestampTicks": 180000,
+      "observedFrameBefore": {
+        "index": 59,
+        "timestampTicks": 177000,
+        "durationTicks": 3000
+      },
+      "observedFrameAfter": {
+        "index": 60,
+        "timestampTicks": 180000,
+        "durationTicks": 3000
+      },
+      "deviationTicks": 0,
+      "verdict": "PASS"
+    }
+  ]
+}

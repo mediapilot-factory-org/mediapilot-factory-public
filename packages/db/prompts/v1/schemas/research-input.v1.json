@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mediapilot://prompts/research/input/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "story",
+    "facts",
+    "authorizedSources"
+  ],
+  "properties": {
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "angle",
+        "promise",
+        "whyNow",
+        "viewerValue"
+      ],
+      "properties": {
+        "angle": { "type": "string", "minLength": 1 },
+        "promise": { "type": "string", "minLength": 1 },
+        "whyNow": { "type": "string", "minLength": 1 },
+        "viewerValue": { "type": "string", "minLength": 1 }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "sourceIds"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "sourceIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "authorizedSources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "marketSignals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "Editorial signals only; never factual evidence.",
+        "additionalProperties": false,
+        "required": ["id", "kind", "observation"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "const": "MARKET_SIGNAL" },
+          "observation": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

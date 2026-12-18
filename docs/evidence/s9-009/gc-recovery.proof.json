@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "s9-gc-recovery-proof.v1",
+  "scenarioId": "S9-009-015",
+  "matrixContentHash": "56fc61ef120c0f2a343cc079bf02ace6898d336c94ec7a86ecec35de037a7d9f",
+  "rawResultLedgerHash": "ef7d521cec911b252985e35218024a3c8d098b097f02fe99f48d6047153398f6",
+  "rawResultContentHash": "cb54bcaa7bc337e3f4b43152552756851900bcb315024c00ffd3230698f5132b",
+  "execution": {
+    "bounded": true,
+    "faultInjection": "CONTROLLED_TEST_ONLY",
+    "sources": [
+      {
+        "sourceId": "gc-recovery",
+        "sourceHarness": "packages/application/tests/render-scratch-garbage-collector.test.ts",
+        "fragmentContentHash": "4431ea85209a0394e32db00dfd4f3f9258455f587ae8d5a186100bf6c2f02d61"
+      }
+    ]
+  },
+  "requestAuthority": {
+    "family": "RECOVERY_SCRATCH",
+    "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+    "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+    "objectStorageKey": null,
+    "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+  },
+  "authorityBefore": {
+    "family": "RECOVERY_SCRATCH",
+    "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+    "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+    "objectStorageKey": null,
+    "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+  },
+  "authorityAfter": {
+    "family": "RECOVERY_SCRATCH",
+    "identity": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae",
+    "contentHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7",
+    "objectStorageKey": null,
+    "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "idempotencyKey": "render-scratch-candidate.v1:c51093ebc96fe3123f868d6de9289c34a0985b439df24b238232cc321132a4ae"
+  },
+  "fault": {
+    "type": "GC_DURING_RECOVERY",
+    "observed": "ACTIVE_UNCERTAIN_INCOMPLETE_AUTHORITIES_PRESENT"
+  },
+  "processOrStorageResult": {
+    "kind": "GC",
+    "observed": "ALL_RECOVERY_AUTHORITIES_KEPT",
+    "classification": "NONE"
+  },
+  "reconciliationOperations": [
+    "POSTGRESQL_AUTHORITY_READ",
+    "SCRATCH_SNAPSHOT_POLICY_EVALUATION"
+  ],
+  "counters": {
+    "putAttempts": 0,
+    "committedWrites": 0,
+    "reuseOrReconciliationCount": 5,
+    "overwriteCount": 0,
+    "durableCardinality": 0
+  },
+  "stateBefore": "IDENTITY_FIXED_NO_NEW_TERMINAL_EFFECT",
+  "stateAfterFault": "NO_UNVERIFIED_READY_EFFECT",
+  "stateAfterReconciliation": "EXACT_OR_ABSENT_PROVED_BEFORE_WRITE",
+  "stateAfterRetry": "ONE_VERIFIED_TERMINAL_EFFECT",
+  "measuredStates": {
+    "afterFault": "RECOVERY_AUTHORITY_PRESENT",
+    "afterReconciliation": "KEEP_DECISIONS_PROVED",
+    "afterRetry": "SCRATCH_RETAINED"
+  },
+  "observations": {
+    "decisions": {
+      "process-active": "KEEP_ACTIVE",
+      "authority-incomplete": "KEEP_UNCERTAIN",
+      "promotion-uncertain": "KEEP_UNCERTAIN",
+      "reconciliation-required": "KEEP_RETRY_REQUIRED",
+      "retry-required": "KEEP_RETRY_REQUIRED"
+    },
+    "protectedItemCount": 5,
+    "deleteCount": 0,
+    "reportHash": "4d9afec4e35f5ca841d1d81b5a5a31bb84db47427e89e61cb1be4b6c31429be7"
+  },
+  "duplicateDurableArtifacts": 0,
+  "duplicateMasters": 0,
+  "decisions": {
+    "retryRequired": "KEEP",
+    "reconciliationRequired": "KEEP",
+    "processOrWriteActive": "KEEP",
+    "uncertainPromotion": "KEEP",
+    "incompleteAuthority": "KEEP"
+  },
+  "recoveryScratchDeleteCount": 0
+}

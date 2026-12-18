@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "subtitle-safe-zone-adversarial-proof.v1",
+  "case": "TWO_LINES_MAXIMUM_WIDE_GLYPHS_IN_EVERY_ZONE",
+  "glyph": "W",
+  "lineCodePointLimits": [
+    24,
+    23
+  ],
+  "canvas": {
+    "codecName": "h264",
+    "profile": "High",
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000",
+    "durationMs": 3000,
+    "audioStreamCount": 0
+  },
+  "assSha256": "244d4a2c7a6390a538344f03b639505eca2c3df8990206680e8367bf247fc5f3",
+  "outputSha256": "36dc9bb8ef8e7e51f40c618c33c390be3974d0038efac219be677ceed522aff1",
+  "outputAudioStreamCount": 0,
+  "fontFileSha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+  "policyContentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+  "geometry": {
+    "assWrapStyle": 2,
+    "maximumGlyphAdvancePx": 64,
+    "maximumLineBoxHeightPx": 72,
+    "maximumRenderedLineWidthPx": 1543,
+    "maximumRenderedCueHeightPx": 151
+  },
+  "observations": [
+    {
+      "cueId": "subtitle-cue.v1:1:5767b64a844914d2217cd91d",
+      "zone": "INTRO",
+      "lines": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "lineCodePoints": [
+        24,
+        23
+      ],
+      "policyZone": {
+        "name": "INTRO",
+        "x": 180,
+        "y": 100,
+        "width": 1560,
+        "height": 200
+      },
+      "observedBrightPixelBounds": {
+        "x": 431,
+        "x2": 1488,
+        "y": 205,
+        "y2": 288,
+        "width": 1058,
+        "height": 84
+      },
+      "inside": true,
+      "frame": "safe-zone-adversarial-01-intro.png"
+    },
+    {
+      "cueId": "subtitle-cue.v1:2:0bcacdcd2e7e2490d8ff5f15",
+      "zone": "BODY",
+      "lines": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "lineCodePoints": [
+        24,
+        23
+      ],
+      "policyZone": {
+        "name": "BODY",
+        "x": 120,
+        "y": 700,
+        "width": 1680,
+        "height": 260
+      },
+      "observedBrightPixelBounds": {
+        "x": 431,
+        "x2": 1488,
+        "y": 865,
+        "y2": 948,
+        "width": 1058,
+        "height": 84
+      },
+      "inside": true,
+      "frame": "safe-zone-adversarial-02-body.png"
+    },
+    {
+      "cueId": "subtitle-cue.v1:3:91be0a95095fc30bac85c24e",
+      "zone": "OUTRO",
+      "lines": [
+        "WWWWWWWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWWWWW"
+      ],
+      "lineCodePoints": [
+        24,
+        23
+      ],
+      "policyZone": {
+        "name": "OUTRO",
+        "x": 180,
+        "y": 800,
+        "width": 1560,
+        "height": 200
+      },
+      "observedBrightPixelBounds": {
+        "x": 431,
+        "x2": 1488,
+        "y": 905,
+        "y2": 988,
+        "width": 1058,
+        "height": 84
+      },
+      "inside": true,
+      "frame": "safe-zone-adversarial-03-outro.png"
+    }
+  ]
+}

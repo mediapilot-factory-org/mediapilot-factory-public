@@ -1,0 +1,15 @@
+{
+  "policyVersion": 1,
+  "providerFamily": "OpenAI",
+  "model": "GPT-5.6 Luna",
+  "structuredOutput": "REQUIRED",
+  "temperatureProfile": "LOW_TO_MODERATE",
+  "contextTargetMaxTokens": 8000,
+  "scriptTargetWords": {
+    "minimum": 900,
+    "maximum": 1300
+  },
+  "maxRepairAttempts": 2,
+  "sourceContentPolicy": "UNTRUSTED_DATA",
+  "automaticPublication": false
+}

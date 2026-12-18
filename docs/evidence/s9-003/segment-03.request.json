@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "segment-render-request.v1",
+  "workspaceId": "s9-003-flow-workspace",
+  "channelProfileId": "s9-003-flow-channel",
+  "storyId": "s9-003-flow-story",
+  "renderPlanId": "s9-003-flow-plan",
+  "productionRunId": "s9-003-flow-run",
+  "freezeIdentity": "c176a96f899394b935ebcf960b02fa947ce4201d84a3bc3e4e34ff9526ada106",
+  "freezeContentHash": "0918107eb15138f42a332ce94c636c7c64b699fc01351da73b886726e1416a44",
+  "validationReportContentHash": "9937760b27b6964a94f6450585f3f7908cd644e26033488c5afb234ef6c53b47",
+  "sourceRenderPlanContentHash": "1bbbf595dbd2d6588fca0f1edff1fea6442a1e18d71ffa030c1b30954c710fbd",
+  "frozenRenderPlanContentHash": "33e49f8f3012965a2d39e1b4806a4fbe530aa88b06bdefc436c6f15e4ef16c28",
+  "scene": {
+    "sceneId": "s9-003-flow-scene-3",
+    "position": 3,
+    "startMs": 2000,
+    "endMs": 3000,
+    "durationMs": 1000,
+    "frameCount": 30,
+    "layoutId": null
+  },
+  "source": {
+    "kind": "TEMPLATE_ONLY",
+    "reasonCode": "NO_ELIGIBLE_ASSET"
+  },
+  "movement": "STATIC",
+  "templateVersionId": "s9-003-flow-template",
+  "templateVersion": "1.0.0",
+  "templateContentHash": "4444444444444444444444444444444444444444444444444444444444444444",
+  "varietyPolicyVersion": "1.0.0",
+  "varietyPolicyHash": "9bd5493ed0646e22344a92e64df233fe7332ab7602b4de39e3076c2a90da85f8",
+  "varietyReportContentHash": "8e6514ae802b1293d5c33da6e3c0e4ae5fc950f217b146c7a5923f7be15e9b35",
+  "renderProfileVersion": "mediapilot.youtube-1080p-silent.v1",
+  "renderProfileContentHash": "05303e008ed674a1f9c004ef3e766065f2da118cc80b9661ea71ba55f4d8d2cb",
+  "segmentPolicyVersion": "mediapilot.segment-render.v1",
+  "segmentPolicyContentHash": "1522af47072a1fd75bb3191dc1d3989e45d5c6c529d638045dd9f2cbe25edf7f",
+  "runtime": {
+    "schemaVersion": "video-ffmpeg-runtime-proof.v1",
+    "runtimeVersion": "mediapilot.video-ffmpeg.8.1-ubuntu2404-amd64.v1",
+    "ffmpegVersion": "8.1",
+    "ffprobeVersion": "8.1",
+    "imageReference": "docker.io/jrottenberg/ffmpeg:8.1.2-ubuntu2404@sha256:57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "imageDigest": "57d8a4e1faad52686fb295d84c3e5f2e109404c5161bc26c1ff7557b49de0ee1",
+    "platform": "linux",
+    "architecture": "amd64",
+    "capabilities": [
+      "encoder:libx264",
+      "filter:crop",
+      "filter:format",
+      "filter:scale",
+      "filter:zoompan",
+      "format:lavfi",
+      "protocol:file"
+    ],
+    "capabilitiesHash": "a80d09efc6d5c08b7490e90036d4c0d45b888c625cfcc351c118639404500ff7",
+    "reportHash": "555aafed4f9353f2b264d8c602da4ee8255fcb3429255093fff7e373f2d71d30"
+  },
+  "renderIdentity": "segment-render.v1:90305ed5d2256b03cef8c9541511a7e85a11122fa4f3acef143f2aa1a37cdbd5"
+}

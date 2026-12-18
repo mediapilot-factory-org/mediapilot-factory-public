@@ -1,0 +1,55 @@
+{
+  "timingId": "1cfb9cce-0c0f-816e-af0e-9ff65def864f",
+  "workspaceId": "s9-007-workspace",
+  "generationId": "be98d26e-0dd0-8f55-8f77-e439b752840c",
+  "artifactId": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+  "scriptVersionId": "s9-007-script",
+  "schemaVersion": "narrative-timing-v1",
+  "mapperVersion": "narrative-timing-mapper-v1",
+  "estimationAlgorithmVersion": "segment-estimate-codepoints-pauses-largest-remainder-v1",
+  "ssmlBuilderVersion": "audio-master-ssml-v2",
+  "provenance": "PROVIDER_MARKS",
+  "audioDurationMs": 3000,
+  "unitCount": 3,
+  "timingHash": "86ddda775db2c1e8940fad7c6bf1eede304dc254d92191f6cc082041a16db4c5",
+  "status": "READY",
+  "units": [
+    {
+      "scriptUnitId": "s9-007-script-unit-1",
+      "position": 1,
+      "unitType": "HOOK",
+      "markName": "nt-v1-p000001-98dc46f2bdf0a4d6",
+      "startMs": 0,
+      "endMs": 1000,
+      "durationMs": 1000,
+      "provenance": "PROVIDER_MARKS",
+      "providerTimeMs": 0
+    },
+    {
+      "scriptUnitId": "s9-007-script-unit-2",
+      "position": 2,
+      "unitType": "FACT",
+      "markName": "nt-v1-p000002-288818f409c9aadd",
+      "startMs": 1000,
+      "endMs": 2000,
+      "durationMs": 1000,
+      "provenance": "PROVIDER_MARKS",
+      "providerTimeMs": 1000
+    },
+    {
+      "scriptUnitId": "s9-007-script-unit-3",
+      "position": 3,
+      "unitType": "OUTRO",
+      "markName": "nt-v1-p000003-56b0cf2c75eac006",
+      "startMs": 2000,
+      "endMs": 3000,
+      "durationMs": 1000,
+      "provenance": "PROVIDER_MARKS",
+      "providerTimeMs": 2000
+    }
+  ],
+  "createdAt": "2026-08-09T12:00:00.000Z",
+  "readyAt": "2026-08-09T12:00:00.000Z",
+  "invalidAt": null,
+  "invalidCode": null
+}

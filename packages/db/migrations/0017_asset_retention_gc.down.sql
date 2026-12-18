@@ -1,0 +1,9 @@
+DROP TABLE asset_gc_candidates;
+DROP TABLE asset_gc_runs;
+DROP TABLE asset_gc_holds;
+DROP TABLE asset_gc_objects;
+DROP FUNCTION enforce_asset_gc_object_update_0017();
+DROP FUNCTION enforce_asset_gc_hold_update_0017();
+DROP FUNCTION enforce_asset_gc_run_update_0017();
+DROP FUNCTION enforce_asset_gc_candidate_update_0017();
+DROP FUNCTION reject_asset_gc_delete_0017();

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "render-plan-validation-report.v1",
+  "validatorId": "mediapilot.render-plan-validation",
+  "validatorVersion": "1",
+  "validatorHash": "1fde413a98b8528270d38883598937c860829d18597b642b6aeafa8e6dbab130",
+  "workspaceId": "s9-007-workspace",
+  "channelProfileId": "s9-007-channel",
+  "storyId": "s9-007-story",
+  "renderPlanId": "s9-007-render-plan",
+  "productionRunId": "s9-007-run",
+  "renderPlanVersionNumber": 1,
+  "freezeIdentity": "66bdbda320a2dd4dd62053dd521ea6eaa994821e8b69fae559f2109a67d019c4",
+  "freezeContentHash": "cc4be669cb5ca3d68093011fd207e667b41b91fe83c60f883abe828334a82a27",
+  "sourceRenderPlanContentHash": "e65b61b59a19b50da88c6bf55fb5a45f0fa64976ff77c759113e61b502632321",
+  "frozenRenderPlanContentHash": "18be77ef2d860ee1a0dc33006985d0e9b8530e0cef4e28db5755cea2649a0ea7",
+  "varietyReportContentHash": "d87f0f3e54bdf31f52765affcb47e6cc2b807d1b08521f7bef89d3b13e50444a",
+  "verdict": "PASS",
+  "findings": [],
+  "summary": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "contentHash": "7125e9f31a57b63c9e42e862ea90a85be9019baff0eee87e55d43c5fc05ee240"
+}

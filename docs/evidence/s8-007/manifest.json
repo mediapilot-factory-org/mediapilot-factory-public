@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "s8-007-render-plan-validation-evidence.v1",
+  "scenarios": [
+    {
+      "scenarioId": "01-multi-slot-pass",
+      "freezeFile": "01-multi-slot-pass.freeze.json",
+      "reportFile": "01-multi-slot-pass.report.json",
+      "expectedVerdict": "PASS",
+      "freezeIdentity": "3f0531b6d9258dca42544c2f5878d961498718f6bcb3b642f06349f22fe8928a",
+      "freezeContentHash": "0ff5f5a7e1a3e2880b9fdb0747f17f3aa59b0c21285cd894c041861870b6b1db",
+      "validationReportContentHash": "539418a40d55f30ab721e2e8e3c4721b53f77a7f0549b5e5c4da26da51c4e5b2",
+      "expectedWarnings": 0,
+      "expectedErrors": 0,
+      "expectedFindingCodes": []
+    },
+    {
+      "scenarioId": "02-template-only-pass",
+      "freezeFile": "02-template-only-pass.freeze.json",
+      "reportFile": "02-template-only-pass.report.json",
+      "expectedVerdict": "PASS",
+      "freezeIdentity": "bc8fcddaca762630fdf932a91eeb850f187a036ce5a1afc8db862225abc183f4",
+      "freezeContentHash": "1d74294d93bdc534af68c7ca43e9cc2d23212254b14f5659b524758563522ff1",
+      "validationReportContentHash": "e176894083dd3c239afb18e8b2150e57884f7ab03bd578aa3eeb861fe992ca24",
+      "expectedWarnings": 0,
+      "expectedErrors": 0,
+      "expectedFindingCodes": []
+    },
+    {
+      "scenarioId": "03-invalid-fail",
+      "freezeFile": "03-invalid-fail.freeze.json",
+      "reportFile": "03-invalid-fail.report.json",
+      "expectedVerdict": "FAIL",
+      "freezeIdentity": "3f0531b6d9258dca42544c2f5878d961498718f6bcb3b642f06349f22fe8928a",
+      "freezeContentHash": "0ff5f5a7e1a3e2880b9fdb0747f17f3aa59b0c21285cd894c041861870b6b1db",
+      "validationReportContentHash": "9951e2a9c72e398e0894ce44cac65cd90dc499fa5040edace25ca0b952ce79e1",
+      "expectedWarnings": 0,
+      "expectedErrors": 8,
+      "expectedFindingCodes": [
+        "ASSET_DERIVATIVE_INVALID",
+        "FREEZE_EVIDENCE_INVALID",
+        "NARRATIVE_TIMING_GAP",
+        "RIGHTS_DECISION_NOT_ALLOWED",
+        "SCENE_COVERAGE_INVALID",
+        "SCENE_COVERAGE_INVALID",
+        "SELECTION_FALLBACK_INVALID",
+        "VARIETY_BLOCK"
+      ]
+    }
+  ]
+}

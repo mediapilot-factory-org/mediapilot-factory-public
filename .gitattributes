@@ -1,0 +1,33 @@
+docs/evidence/s8-007/** text eol=lf
+docs/evidence/s9-001/** text eol=lf
+docs/evidence/s9-001/*.mp4 -text
+docs/evidence/s9-001/*.png -text
+docs/evidence/s9-003/** text eol=lf
+docs/evidence/s9-003/*.mp4 -text
+docs/evidence/s9-004/** text eol=lf
+docs/evidence/s9-004/*.mp4 -text
+docs/evidence/s9-004/*.wav -text
+docs/evidence/s9-005/** text eol=lf
+docs/evidence/s9-005/*.mp4 -text
+docs/evidence/s9-005/*.png -text
+docs/evidence/s9-007/** text eol=lf
+docs/evidence/s9-007/*.mp4 -text
+docs/evidence/s9-007/*.wav -text
+docs/evidence/s9-exit/** text eol=lf
+docs/evidence/s9-exit/*.mp4 -text
+docs/evidence/s9-exit/*.png -text
+scripts/video-ffmpeg-runtime.sh text eol=lf
+scripts/video-ffprobe-runtime.sh text eol=lf
+scripts/video-font-checksum-runtime.sh text eol=lf
+scripts/video-fontconfig-runtime.sh text eol=lf
+scripts/video-runtime-docker.sh text eol=lf
+
+# Linux entrypoints and workflow configuration are checked out with LF.
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+docs/evidence/s9-002/** text eol=lf
+*.patch text eol=lf
+packages/db/migrations/*.sql text eol=lf

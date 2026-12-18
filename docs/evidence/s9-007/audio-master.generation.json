@@ -1,0 +1,16 @@
+{
+  "id": "be98d26e-0dd0-8f55-8f77-e439b752840c",
+  "workspaceId": "s9-007-workspace",
+  "artifactId": "d86a5b98-4257-883a-8f25-b9ef5f0b1bac",
+  "generationKey": "amg-v1-f84b0f1925df7b36243b336898aa755dcc7961940f3529abeb22863f59cef20c",
+  "stepRunId": "s9-007-audio-master-step",
+  "correlationId": "s9-007-correlation",
+  "attemptNumber": 1,
+  "status": "READY",
+  "leaseOwner": null,
+  "leaseExpiresAt": null,
+  "version": 3,
+  "invalidCode": null,
+  "manifestSha256": "71f72978bbe4bfe52fe732c2962f6c971b9fcb3149e6aa74b0d8885c4de57cb9",
+  "readyAt": "2026-08-09T12:00:00.000Z"
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ffprobe-quality-policy.v1",
+  "policyId": "mediapilot.subtitle-burn-quality.v1",
+  "policyVersion": "1",
+  "allowedContainers": [
+    "mp4"
+  ],
+  "videoStreamCount": {
+    "minimum": 1,
+    "maximum": 1
+  },
+  "video": {
+    "codecs": [
+      "h264"
+    ],
+    "profiles": [
+      "High"
+    ],
+    "pixelFormats": [
+      "yuv420p"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "timeBase": "1/90000"
+  },
+  "audioStreamCount": {
+    "minimum": 0,
+    "maximum": 0
+  },
+  "subtitleStreamCount": {
+    "minimum": 0,
+    "maximum": 0
+  },
+  "duration": {
+    "expectedMs": 3000,
+    "toleranceMs": 0
+  },
+  "contentHash": "fbaa2f184d0bb8c6bd4a4f9ae2b248abf29c380eeed9de3225d22999e6a96ca0"
+}

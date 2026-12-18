@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import test from "node:test";
+
+import { rehydrateS9FaultInjectionMatrixV1, s9FaultInjectionMatrixV1 } from "@mediapilot/domain";
+
+type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json };
+const root = resolve(import.meta.dirname, "../../../docs/evidence/s9-009");
+const parse = async (name: string): Promise<any> => JSON.parse(await readFile(resolve(root, name), "utf8"));
+const canonical = (value: Json): string => value === null || typeof value !== "object" ? JSON.stringify(value) : Array.isArray(value) ? `[${value.map(canonical).join(",")}]` : `{${Object.entries(value).sort(([left], [right]) => left.localeCompare(right)).map(([key, child]) => `${JSON.stringify(key)}:${canonical(child)}`).join(",")}}`;
+const hash = (value: string): string => createHash("sha256").update(value).digest("hex");
+
+test("R2 independently binds matrix, actual raw results, proofs and the ledger hash", async () => {
+  const matrix = rehydrateS9FaultInjectionMatrixV1(await parse("fault-matrix.json")); assert.deepEqual(matrix, s9FaultInjectionMatrixV1);
+  const ledger = await parse("raw-results.json"); const { ledgerContentHash, ...ledgerBody } = ledger; assert.equal(ledgerContentHash, hash(canonical(ledgerBody as Json))); assert.equal(ledger.matrixContentHash, matrix.contentHash); assert.deepEqual(ledger.results.map((result: any) => result.scenarioId), matrix.scenarios.map((scenario) => scenario.scenarioId));
+  for (const [index, scenario] of matrix.scenarios.entries()) { const result = ledger.results[index]!; const { resultContentHash, ...resultBody } = result; assert.equal(resultContentHash, hash(canonical(resultBody as Json)), scenario.scenarioId); assert.equal(result.matrixContentHash, matrix.contentHash); assert.deepEqual(result.requestAuthority, result.authorityBefore); assert(result.sources.length >= 1); assert.equal(new Set(result.sources.map((source: any) => source.sourceId)).size, result.sources.length); assert(result.sources.every((source: any) => /^[0-9a-f]{64}$/u.test(source.fragmentContentHash))); const proof = await parse(scenario.proofFile); assert.equal(proof.rawResultLedgerHash, ledgerContentHash); assert.equal(proof.rawResultContentHash, resultContentHash); assert.deepEqual(proof.execution.sources, result.sources); assert.deepEqual(proof.requestAuthority, result.requestAuthority); assert.deepEqual(proof.authorityBefore, result.authorityBefore); assert.deepEqual(proof.authorityAfter, result.authorityAfter); assert.deepEqual(proof.counters, result.counters); assert.deepEqual(proof.measuredStates, result.states); assert.deepEqual(proof.observations, result.observations); }
+});
+
+test("R2 identity comparison is rebuilt from distinct before/after scenario measurements", async () => {
+  const ledger = await parse("raw-results.json"); const actual = ledger.results.slice(0, 15); const comparison = await parse("identity-comparison.json");
+  const rebuilt = actual.map((result: any) => ({ scenarioId: result.scenarioId, family: result.requestAuthority.family, before: result.authorityBefore, after: result.authorityAfter, observedCounters: result.counters, allNormativeFieldsEqual: canonical(result.authorityBefore) === canonical(result.authorityAfter), rawResultContentHash: result.resultContentHash })); assert.deepEqual(comparison.scenarioIdentities, rebuilt); assert(rebuilt.every((row: any) => row.allNormativeFieldsEqual)); assert(rebuilt.some((row: any) => row.before.objectStorageKey === null && row.observedCounters.committedWrites === 0));
+});
+
+test("R2 recomputes durable and duplicate counts from observed stores without forged writes", async () => {
+  const ledger = await parse("raw-results.json"); const actual = ledger.results.slice(0, 15); const counts = await parse("durable-counts.json"); assert.deepEqual(counts.measurements, actual.map((result: any) => ({ scenarioId: result.scenarioId, family: result.requestAuthority.family, identity: result.requestAuthority.identity, ...result.counters, rawResultContentHash: result.resultContentHash })));
+  const groups = new Map<string, any[]>(); for (const result of actual.filter((value: any) => value.counters.durableCardinality > 0)) { const key = `${result.requestAuthority.family}\u0000${result.requestAuthority.identity}`; groups.set(key, [...(groups.get(key) ?? []), result]); }
+  const rebuilt = [...groups.values()].map((items) => { const first = items[0]!; const maximumDurableCardinality = Math.max(...items.map((item) => item.counters.durableCardinality)); return { family: first.requestAuthority.family, identity: first.requestAuthority.identity, objectStorageKey: first.requestAuthority.objectStorageKey, scenarioIds: items.map((item) => item.scenarioId), maximumDurableCardinality, committedWritesObservedAcrossIsolatedRuns: items.reduce((sum, item) => sum + item.counters.committedWrites, 0), overwriteCount: items.reduce((sum, item) => sum + item.counters.overwriteCount, 0), duplicateCount: Math.max(0, maximumDurableCardinality - 1) }; }).sort((left, right) => `${left.family}:${left.identity}`.localeCompare(`${right.family}:${right.identity}`)); assert.deepEqual(counts.measuredIdentities, rebuilt); assert.equal(counts.duplicateDurableArtifacts, rebuilt.reduce((sum, item) => sum + item.duplicateCount, 0)); assert.equal(counts.duplicateMasters, rebuilt.filter((item) => item.family === "VIDEO_MASTER").reduce((sum, item) => sum + item.duplicateCount, 0)); assert.equal(counts.duplicateDurableArtifacts, 0); assert.equal(counts.duplicateMasters, 0); assert(rebuilt.every((item) => item.overwriteCount === 0));
+});
+
+test("R2 proves actual UNKNOWN acknowledgements, real media faults, concurrency and GC observations", async () => {
+  const { results } = await parse("raw-results.json"); const byId = (id: string) => results.find((value: any) => value.scenarioId === id);
+  for (const id of ["S9-009-003", "S9-009-008", "S9-009-009"]) { const result = byId(id); assert.match(result.fault.observed, /PUT_THROW_AFTER_COMMIT|PUT_ACK_LOST_AFTER_COMMIT/u); assert.notEqual(result.observations.firstTerminalOutcome, "CREATED", id); assert.equal(result.counters.overwriteCount, 0, id); }
+  const overlap = byId("S9-009-013"); assert.equal(overlap.observations.attemptsActuallyOverlapped, true); assert.deepEqual(overlap.observations.producerOutcomes, ["CREATED", "REUSED"]); assert(overlap.observations.createdClaims <= 1); assert.equal(overlap.counters.durableCardinality, 1); assert.equal(overlap.counters.overwriteCount, 0);
+  assert.match(byId("S9-009-001").fault.observed, /SIGKILL/u); assert.match(byId("S9-009-007").fault.observed, /SIGKILL/u); assert.deepEqual(byId("S9-009-006").observations.corruptionDetectedBy, ["SHA256", "MANIFEST", "FFPROBE"]); assert.equal(byId("S9-009-010").observations.timeoutMs, 1); assert.equal(byId("S9-009-010").observations.retryVerdict, "PASS"); assert.equal(byId("S9-009-012").fault.type, "ENOSPC");
+  const gc = byId("S9-009-015"); assert.equal(gc.observations.deleteCount, 0); assert.deepEqual(gc.observations.decisions, { "retry-required": "KEEP_RETRY_REQUIRED", "reconciliation-required": "KEEP_RETRY_REQUIRED", "process-active": "KEEP_ACTIVE", "promotion-uncertain": "KEEP_UNCERTAIN", "authority-incomplete": "KEEP_UNCERTAIN" }); const final = byId("S9-009-016"); assert.equal(final.observations.duplicateMasters, 0); assert.equal(final.observations.duplicateDurableArtifacts, 0); assert.equal(final.observations.allScenariosTerminallyProved, true); assert.equal(final.states.afterRetry, "PASS_WITHIN_TESTED_BOUNDARIES");
+});

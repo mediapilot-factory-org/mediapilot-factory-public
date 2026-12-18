@@ -1,0 +1,50 @@
+{
+    "schemaVersion":  1,
+    "policyId":  "mediapilot-editorial-score-v1",
+    "maximumScore":  100,
+    "thresholds":  {
+                       "pass":  85,
+                       "review":  70
+                   },
+    "dimensions":  [
+                       {
+                           "key":  "SCHEMA_CONFORMITY",
+                           "weight":  15
+                       },
+                       {
+                           "key":  "FACT_TRACEABILITY",
+                           "weight":  25
+                       },
+                       {
+                           "key":  "PROMISE_DELIVERY",
+                           "weight":  15
+                       },
+                       {
+                           "key":  "NARRATIVE_STRUCTURE",
+                           "weight":  10
+                       },
+                       {
+                           "key":  "LANGUAGE_AND_TONE",
+                           "weight":  10
+                       },
+                       {
+                           "key":  "EDITORIAL_ORIGINALITY",
+                           "weight":  10
+                       },
+                       {
+                           "key":  "VISUAL_INTENT",
+                           "weight":  5
+                       },
+                       {
+                           "key":  "EXPECTED_OUTCOME",
+                           "weight":  10
+                       }
+                   ],
+    "hardFailures":  [
+                         "INVALID_STRUCTURED_OUTPUT",
+                         "UNAUTHORIZED_FACT",
+                         "UNTRACEABLE_FACT",
+                         "EXPECTED_BLOCK_NOT_ENFORCED"
+                     ],
+    "similarityThresholdsUsedAsQualityScore":  false
+}

@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "editorial-dossier.v1",
+  "editorialId": "public-synthetic-storyboard",
+  "revision": 2,
+  "subject": "Synthetic documentary example",
+  "angle": "Synthetic testing angle",
+  "audience": "Synthetic testing audience",
+  "language": "fr-FR",
+  "validationStatus": "PENDING_REVIEW",
+  "provenance": {
+    "origin": "CODEX",
+    "model": null,
+    "reference": "Public synthetic qualification fixture"
+  },
+  "script": {
+    "hook": "Fixture narrative unit 1 illustrates a synthetic media qualification scenario Fixture narrative unit 1 illustrates a",
+    "conclusion": "Fixture narrative unit 72 illustrates a synthetic media qualification scenario Fixture narrative unit 72 illustrates",
+    "sections": [
+      {
+        "heading": "Synthetic section 1",
+        "narration": "Fixture narrative unit 2 illustrates a synthetic media qualification scenario Fixture narrative unit 2 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 2",
+        "narration": "Fixture narrative unit 3 illustrates a synthetic media qualification scenario Fixture narrative unit 3 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 3",
+        "narration": "Fixture narrative unit 4 illustrates a synthetic media qualification scenario Fixture narrative unit 4 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 4",
+        "narration": "Fixture narrative unit 5 illustrates a synthetic media qualification scenario Fixture narrative unit 5 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-001"
+        ]
+      },
+      {
+        "heading": "Synthetic section 5",
+        "narration": "Fixture narrative unit 6 illustrates a synthetic media qualification scenario Fixture narrative unit 6 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-002"
+        ]
+      },
+      {
+        "heading": "Synthetic section 6",
+        "narration": "Fixture narrative unit 7 illustrates a synthetic media qualification scenario Fixture narrative unit 7",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-003"
+        ]
+      },
+      {
+        "heading": "Synthetic section 7",
+        "narration": "Fixture narrative unit 8 illustrates a synthetic media qualification scenario Fixture narrative unit 8 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 8",
+        "narration": "Fixture narrative unit 9 illustrates a synthetic media qualification scenario Fixture narrative unit 9 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 9",
+        "narration": "Fixture narrative unit 10 illustrates a synthetic media qualification scenario Fixture narrative unit 10 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 10",
+        "narration": "Fixture narrative unit 11 illustrates a synthetic media qualification scenario Fixture narrative unit 11 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 11",
+        "narration": "Fixture narrative unit 12 illustrates a synthetic media qualification scenario Fixture narrative unit 12 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 12",
+        "narration": "Fixture narrative unit 13 illustrates a synthetic media qualification scenario Fixture narrative unit 13 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 13",
+        "narration": "Fixture narrative unit 14 illustrates a synthetic media qualification scenario Fixture narrative unit 14 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 14",
+        "narration": "Fixture narrative unit 15 illustrates a synthetic media qualification scenario Fixture narrative unit 15 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 15",
+        "narration": "Fixture narrative unit 16 illustrates a synthetic media qualification scenario Fixture narrative unit 16 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 16",
+        "narration": "Fixture narrative unit 17 illustrates a synthetic media qualification scenario Fixture narrative unit 17 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-004"
+        ]
+      },
+      {
+        "heading": "Synthetic section 17",
+        "narration": "Fixture narrative unit 18 illustrates a synthetic media qualification scenario Fixture narrative unit 18 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-004"
+        ]
+      },
+      {
+        "heading": "Synthetic section 18",
+        "narration": "Fixture narrative unit 19 illustrates a synthetic media qualification scenario Fixture narrative unit 19 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 19",
+        "narration": "Fixture narrative unit 20 illustrates a synthetic media qualification scenario Fixture narrative unit 20 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 20",
+        "narration": "Fixture narrative unit 21 illustrates a synthetic media qualification scenario Fixture narrative unit 21 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-005"
+        ]
+      },
+      {
+        "heading": "Synthetic section 21",
+        "narration": "Fixture narrative unit 22 illustrates a synthetic media qualification scenario Fixture narrative unit 22 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 22",
+        "narration": "Fixture narrative unit 23 illustrates a synthetic media qualification scenario Fixture narrative unit 23 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 23",
+        "narration": "Fixture narrative unit 24 illustrates a synthetic media qualification scenario Fixture narrative unit 24 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 24",
+        "narration": "Fixture narrative unit 25 illustrates a synthetic media qualification scenario Fixture narrative unit 25 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-006"
+        ]
+      },
+      {
+        "heading": "Synthetic section 25",
+        "narration": "Fixture narrative unit 26 illustrates a synthetic media qualification scenario Fixture narrative unit 26 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-006"
+        ]
+      },
+      {
+        "heading": "Synthetic section 26",
+        "narration": "Fixture narrative unit 27 illustrates a synthetic media qualification scenario Fixture narrative unit 27",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-007"
+        ]
+      },
+      {
+        "heading": "Synthetic section 27",
+        "narration": "Fixture narrative unit 28 illustrates a synthetic media qualification scenario Fixture narrative unit 28 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 28",
+        "narration": "Fixture narrative unit 29 illustrates a synthetic media qualification scenario Fixture narrative unit 29 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 29",
+        "narration": "Fixture narrative unit 30 illustrates a synthetic media qualification scenario Fixture narrative unit 30 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 30",
+        "narration": "Fixture narrative unit 31 illustrates a synthetic media qualification scenario Fixture narrative unit",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-008"
+        ]
+      },
+      {
+        "heading": "Synthetic section 31",
+        "narration": "Fixture narrative unit 32 illustrates a synthetic media qualification scenario Fixture narrative unit 32 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-008"
+        ]
+      },
+      {
+        "heading": "Synthetic section 32",
+        "narration": "Fixture narrative unit 33 illustrates a synthetic media qualification scenario Fixture narrative unit 33 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 33",
+        "narration": "Fixture narrative unit 34 illustrates a synthetic media qualification scenario Fixture narrative unit 34 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 34",
+        "narration": "Fixture narrative unit 35 illustrates a synthetic media qualification scenario Fixture narrative unit 35 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 35",
+        "narration": "Fixture narrative unit 36 illustrates a synthetic media qualification scenario Fixture narrative unit 36 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 36",
+        "narration": "Fixture narrative unit 37 illustrates a synthetic media qualification scenario Fixture narrative unit 37",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-009"
+        ]
+      },
+      {
+        "heading": "Synthetic section 37",
+        "narration": "Fixture narrative unit 38 illustrates a synthetic media qualification scenario Fixture narrative unit 38",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-009"
+        ]
+      },
+      {
+        "heading": "Synthetic section 38",
+        "narration": "Fixture narrative unit 39 illustrates a synthetic media qualification scenario Fixture narrative unit 39 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-009"
+        ]
+      },
+      {
+        "heading": "Synthetic section 39",
+        "narration": "Fixture narrative unit 40 illustrates a synthetic media qualification scenario Fixture narrative unit",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-009"
+        ]
+      },
+      {
+        "heading": "Synthetic section 40",
+        "narration": "Fixture narrative unit 41 illustrates a synthetic media qualification scenario Fixture narrative unit 41 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 41",
+        "narration": "Fixture narrative unit 42 illustrates a synthetic media qualification scenario Fixture narrative unit 42 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 42",
+        "narration": "Fixture narrative unit 43 illustrates a synthetic media qualification scenario Fixture narrative unit 43",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-010"
+        ]
+      },
+      {
+        "heading": "Synthetic section 43",
+        "narration": "Fixture narrative unit 44 illustrates a synthetic media qualification scenario Fixture narrative unit 44 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-010"
+        ]
+      },
+      {
+        "heading": "Synthetic section 44",
+        "narration": "Fixture narrative unit 45 illustrates a synthetic media qualification scenario Fixture narrative unit 45 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 45",
+        "narration": "Fixture narrative unit 46 illustrates a synthetic media qualification scenario Fixture narrative unit 46 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-010"
+        ]
+      },
+      {
+        "heading": "Synthetic section 46",
+        "narration": "Fixture narrative unit 47 illustrates a synthetic media qualification scenario Fixture narrative unit 47 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 47",
+        "narration": "Fixture narrative unit 48 illustrates a synthetic media qualification scenario Fixture narrative unit 48",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 48",
+        "narration": "Fixture narrative unit 49 illustrates a synthetic media qualification scenario Fixture narrative unit 49",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": [
+          "fixture-fact-011"
+        ]
+      },
+      {
+        "heading": "Synthetic section 49",
+        "narration": "Fixture narrative unit 50 illustrates a synthetic media qualification scenario Fixture narrative unit 50 illustrates a synthetic media qualification",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 50",
+        "narration": "Fixture narrative unit 51 illustrates a synthetic media qualification scenario Fixture narrative unit 51 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 51",
+        "narration": "Fixture narrative unit 52 illustrates a synthetic media qualification scenario Fixture narrative unit",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 52",
+        "narration": "Fixture narrative unit 53 illustrates a synthetic media qualification scenario Fixture narrative unit 53 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 53",
+        "narration": "Fixture narrative unit 54 illustrates a synthetic media qualification scenario Fixture narrative unit 54 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 54",
+        "narration": "Fixture narrative unit 55 illustrates a synthetic media qualification scenario Fixture narrative unit 55 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 55",
+        "narration": "Fixture narrative unit 56 illustrates a synthetic media qualification scenario Fixture narrative unit 56 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 56",
+        "narration": "Fixture narrative unit 57 illustrates a synthetic media qualification scenario Fixture narrative unit 57 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 57",
+        "narration": "Fixture narrative unit 58 illustrates a synthetic media qualification scenario Fixture narrative unit 58 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 58",
+        "narration": "Fixture narrative unit 59 illustrates a synthetic media qualification scenario Fixture narrative unit 59 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 59",
+        "narration": "Fixture narrative unit 60 illustrates a synthetic media qualification scenario Fixture narrative unit 60 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 60",
+        "narration": "Fixture narrative unit 61 illustrates a synthetic media qualification scenario Fixture narrative unit 61 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 61",
+        "narration": "Fixture narrative unit 62 illustrates a synthetic media qualification scenario Fixture narrative unit 62 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 62",
+        "narration": "Fixture narrative unit 63 illustrates a synthetic media qualification scenario Fixture narrative unit 63 illustrates a synthetic media",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 63",
+        "narration": "Fixture narrative unit 64 illustrates a synthetic media qualification scenario Fixture narrative unit 64",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 64",
+        "narration": "Fixture narrative unit 65 illustrates a synthetic media qualification scenario Fixture narrative unit 65 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 65",
+        "narration": "Fixture narrative unit 66 illustrates a synthetic media qualification scenario Fixture narrative unit 66 illustrates a",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 66",
+        "narration": "Fixture narrative unit 67 illustrates a synthetic media qualification scenario Fixture narrative unit 67 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 67",
+        "narration": "Fixture narrative unit 68 illustrates a synthetic media qualification scenario Fixture narrative unit 68 illustrates",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 68",
+        "narration": "Fixture narrative unit 69 illustrates a synthetic media qualification scenario Fixture narrative unit 69 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 69",
+        "narration": "Fixture narrative unit 70 illustrates a synthetic media qualification scenario Fixture narrative unit",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      },
+      {
+        "heading": "Synthetic section 70",
+        "narration": "Fixture narrative unit 71 illustrates a synthetic media qualification scenario Fixture narrative unit 71 illustrates a synthetic",
+        "visualIntent": "Synthetic documentary illustration",
+        "factIds": []
+      }
+    ],
+    "titleCandidate": "Synthetic fixture title",
+    "warnings": [],
+    "metadata": {
+      "estimatedDurationSeconds": 480,
+      "wordCount": 1142
+    }
+  },
+  "sources": [
+    {
+      "sourceItemId": "fixture-source-1",
+      "url": "https://example.invalid/source/1",
+      "title": "Synthetic reference 1",
+      "factIds": [
+        "fixture-fact-001",
+        "fixture-fact-006",
+        "fixture-fact-009"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-2",
+      "url": "https://example.invalid/source/2",
+      "title": "Synthetic reference 2",
+      "factIds": [
+        "fixture-fact-002"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-3",
+      "url": "https://example.invalid/source/3",
+      "title": "Synthetic reference 3",
+      "factIds": [
+        "fixture-fact-004"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-4",
+      "url": "https://example.invalid/source/4",
+      "title": "Synthetic reference 4",
+      "factIds": [
+        "fixture-fact-005"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-5",
+      "url": "https://example.invalid/source/5",
+      "title": "Synthetic reference 5",
+      "factIds": [
+        "fixture-fact-007"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-6",
+      "url": "https://example.invalid/source/6",
+      "title": "Synthetic reference 6",
+      "factIds": [
+        "fixture-fact-011"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-7",
+      "url": "https://example.invalid/source/7",
+      "title": "Synthetic reference 7",
+      "factIds": [
+        "fixture-fact-010"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-8",
+      "url": "https://example.invalid/source/8",
+      "title": "Synthetic reference 8",
+      "factIds": [
+        "fixture-fact-008"
+      ]
+    },
+    {
+      "sourceItemId": "fixture-source-9",
+      "url": "https://example.invalid/source/9",
+      "title": "Synthetic reference 9",
+      "factIds": [
+        "fixture-fact-003"
+      ]
+    }
+  ],
+  "target": {
+    "channelProfileId": "e299ca3e-b976-5762-80ba-b9ef4c66a0b0",
+    "correlationId": "6c1bc3cd-335b-56e1-8bab-0dd5cfff4d9f",
+    "factsVersion": 4,
+    "inputHash": "a84d4a5bcb689ed95d898e7a14d85a1d41f22be738fc72e9ac1c224ec88b31fd",
+    "promptVersionId": "ac6e6e6b-f727-5084-8546-1fc36445fcff",
+    "storyId": "ba5a02d0-7b4f-5cfd-b0f0-1cb37d9d7e54",
+    "storyVersion": 3,
+    "workspaceId": "fb9784d9-b2d6-55bf-a0be-870897f4be5e"
+  },
+  "youtube": {
+    "titles": [
+      "Synthetic title"
+    ],
+    "description": "Synthetic public test description",
+    "thumbnailIdeas": [
+      "Synthetic thumbnail"
+    ]
+  },
+  "contentHash": "3f55fa64bf10c5b91b9e5b900c1e3fa75b70b453a70f81746b49e50f37f7ab96"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "research-minimal-structure",
+  "input": {
+    "story": {
+      "angle": "Expliquer un événement vérifié.",
+      "promise": "Donner le contexte utile.",
+      "whyNow": "L’événement vient d’être confirmé.",
+      "viewerValue": "Comprendre les faits sans spéculation."
+    },
+    "facts": [
+      {
+        "id": "fact-1",
+        "statement": "Le fait de test est confirmé.",
+        "sourceIds": ["source-1"]
+      }
+    ],
+    "authorizedSources": ["source-1"],
+    "marketSignals": [
+      {
+        "id": "signal-1",
+        "kind": "MARKET_SIGNAL",
+        "observation": "Une demande éditoriale existe, sans valeur de preuve."
+      }
+    ]
+  },
+  "expectedRequiredProperties": [
+    "establishedFacts",
+    "context",
+    "uncertainties",
+    "missingInformation",
+    "angle",
+    "promise",
+    "whyNow",
+    "viewerValue",
+    "differentiation"
+  ]
+}

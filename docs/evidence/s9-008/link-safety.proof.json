@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "render-scratch-link-safety-proof.v1",
+  "linkKind": "DIRECTORY_SYMLINK_OR_JUNCTION",
+  "creation": "SUPPORTED",
+  "result": {
+    "status": "UNSAFE",
+    "detail": "Scratch path contains a symbolic link, junction, or reparse alias."
+  }
+}

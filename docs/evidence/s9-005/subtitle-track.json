@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "subtitle-track.v1",
+  "workspaceId": "s9-005-workspace",
+  "channelProfileId": "s9-005-channel",
+  "storyId": "s9-005-story",
+  "scriptVersionId": "s9-005-script",
+  "scriptVersionHash": "6a31e59b51db9e94f35faa30d956adfb11e0dca83a5cc09679b525a7ea4800bc",
+  "narrativeTimingId": "s9-005-timing",
+  "narrativeTimingHash": "07bdf96e86d061784eada9c4e01d07e5566c7348a975f4dfdf38bf9fb3dc0b4c",
+  "templateVersionId": "s9-005-template",
+  "templateVersion": "1.0.0",
+  "templateVersionHash": "1642b1b30d6025e633fb205457dafd353b111d71fbaae66933bc90d2beb3e47a",
+  "safeZones": [
+    {
+      "name": "INTRO",
+      "x": 180,
+      "y": 100,
+      "width": 1560,
+      "height": 200
+    },
+    {
+      "name": "BODY",
+      "x": 120,
+      "y": 700,
+      "width": 1680,
+      "height": 260
+    },
+    {
+      "name": "OUTRO",
+      "x": 180,
+      "y": 800,
+      "width": 1560,
+      "height": 200
+    }
+  ],
+  "cues": [
+    {
+      "cueId": "subtitle-cue.v1:1:782a0a5a371b94cc22def2ba",
+      "position": 1,
+      "sourceScriptUnitIds": [
+        "unit-1"
+      ],
+      "startMs": 0,
+      "endMs": 1000,
+      "lines": [
+        "Introduction zone haute."
+      ],
+      "zone": "INTRO"
+    },
+    {
+      "cueId": "subtitle-cue.v1:2:c965a9e03476cacd97451ab4",
+      "position": 2,
+      "sourceScriptUnitIds": [
+        "unit-2"
+      ],
+      "startMs": 1000,
+      "endMs": 2000,
+      "lines": [
+        "Corps lisible zone sûre."
+      ],
+      "zone": "BODY"
+    },
+    {
+      "cueId": "subtitle-cue.v1:3:a9ef2bdc6f54e2e4de7f1fca",
+      "position": 3,
+      "sourceScriptUnitIds": [
+        "unit-3"
+      ],
+      "startMs": 2000,
+      "endMs": 3000,
+      "lines": [
+        "Conclusion zone finale."
+      ],
+      "zone": "OUTRO"
+    }
+  ],
+  "policyContentHash": "fd75d4dc722bca7dd4026f34a6b320771fb046271cf4f9c8af8a1697a913ded3",
+  "contentHash": "afd68015699dfcdf2354d7480acc01b2675b8c3ce877f345adaa1c5af0931a58"
+}

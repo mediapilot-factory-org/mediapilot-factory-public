@@ -1,0 +1,3 @@
+# S9-EXIT three rendered RenderPlan proof
+
+The historical S8 authority audit remains separate in `s8-corpus-authority.json`: two immutable PASS cases and the exact original FAIL. The actual exit proof is `three-rendered-plans.json`, containing the exact S9-001 static and movement freezes plus the S9-EXIT third freeze. Every scene of all three plans is freshly rendered through `RenderSegment -> FfmpegSegmentRenderer`, every complete master is assembled through `ConcatenateVideoMaster -> FfmpegVideoConcatenator`, and every master receives real pinned-runtime ffprobe quality inspection. The third plan additionally retains independent Run A and Run B byte equality. No historical corpus is rewritten.
