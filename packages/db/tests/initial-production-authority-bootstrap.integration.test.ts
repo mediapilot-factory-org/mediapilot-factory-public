@@ -164,9 +164,9 @@ test("initial production authority bootstrap is atomic, serialized, exact and se
     pool = createDatabasePool({ connectionString: url, maxConnections: 4 });
 
     const migrationLedger = await pool.query<{ name: string; checksum: string }>("SELECT name,checksum FROM schema_migrations ORDER BY name");
-    assert.equal(migrationLedger.rowCount, 66);
+    assert.equal(migrationLedger.rowCount, 67);
     const detailsMigration = migrationLedger.rows.at(-1);
-    assert.deepEqual(migrationLedger.rows.slice(-10).map((row) => row.name), [
+    assert.deepEqual(migrationLedger.rows.slice(-11).map((row) => row.name), [
       "0057_production_start_successors",
       "0058_editorial_dossier_revisions",
       "0059_youtube_oauth_audit_expiry",
