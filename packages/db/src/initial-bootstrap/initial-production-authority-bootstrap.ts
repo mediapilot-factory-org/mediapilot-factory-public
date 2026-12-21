@@ -193,6 +193,24 @@ const bootstrapTableCounts: Readonly<Record<string, number>> = Object.freeze({
   workspaces: 1,
 });
 
+export const academyRuntimeMigrationNames=Object.freeze([
+  "0074_academy_codex_verified_admission",
+  "0075_academy_official_exam_admission",
+  "0076_academy_vps_attestation_provider",
+  "0077_academy_audiovisual_exam_admission",
+  "0078_academy_collective_exam_admission",
+] as const);
+
+/** The existing lineage may contain additional private migrations. Only the
+ * exact Academy authorities are relevant to enabling its scheduler route. */
+export function assertAcademyRuntimeMigrationLedger(rows:readonly {name:string;checksum:string}[]):void {
+  const found=new Map(rows.map(row=>[row.name,row.checksum]));
+  if(found.size!==rows.length || academyRuntimeMigrationNames.some(name=>{
+    const checksum=found.get(name);
+    return checksum!==requiredMigrationChecksums[name] && checksum!==canonicalLfMigrationChecksums[name];
+  }))throw new Error("ACADEMY_RUNTIME_MIGRATION_LEDGER_INVALID");
+}
+
 export type InitialProductionTemplateContent = Pick<
   CreateTemplateVersionV1Input,
   | "templateVersion"
