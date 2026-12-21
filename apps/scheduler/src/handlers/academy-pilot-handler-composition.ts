@@ -21,11 +21,11 @@ export interface CandidateAcademyPilotRuntimeInput {
   readonly authority: SpecialistStepAuthority;
   readonly executor: SpecialistExecutor;
   readonly examAuthority?: SpecialistStepAuthority;
+  readonly privateUpload?: StepJobHandlerRegistration;
 }
 
 /** Compose exact M0 registrations into the existing worker registry.
- * NOT called by the production server: migration 0069 must stay closed
- * until admission, progression, executor quota and attestation qualify.
+ * The server may opt in only with the separately qualified authority.
  * Neither construction nor resolution invokes a provider or queues a job.
  */
 export function createCandidateAcademyPilotStepRegistry(
@@ -34,6 +34,10 @@ export function createCandidateAcademyPilotStepRegistry(
 ): StepJobHandlerRegistry {
   // Retain the full strict production allowlist; never replace or relax it.
   assertCompletePreS11StepHandlerRegistry(production);
+  if(input.privateUpload && (input.privateUpload.jobType!=="platform.upload" ||
+      input.privateUpload.stepKey!=="platform.upload" || typeof input.privateUpload.handler?.execute!=="function")) {
+    throw new Error("ACADEMY_PRIVATE_UPLOAD_REGISTRATION_INVALID");
+  }
   const academy: readonly StepJobHandlerRegistration[] =
     academyPilotWorkflowV1.graph.steps.map(step => {
       const pilot = new AttestedSpecialistStepHandler(
@@ -46,7 +50,7 @@ export function createCandidateAcademyPilotStepRegistry(
           job.stepRun.inputRef?.schemaVersion === "academy-exam-step-input.v1" ? exam.execute(job) : pilot.execute(job),
       } : pilot});
     });
-  return new StepJobHandlerRegistry([...production,...academy]);
+  return new StepJobHandlerRegistry([...production,...(input.privateUpload?[input.privateUpload]:[]),...academy]);
 }
 
 /** Explicit qualification composition using the common worker and signed
@@ -59,6 +63,7 @@ export function createCodexCloudAcademyPilotStepRegistry(
     readonly publicKey: string;
     readonly repositorySha: string;
     readonly vpsPublicKey?: string;
+    readonly privateUpload?: StepJobHandlerRegistration;
   },
 ) {
   const verifier = new CodexCloudAttestationVerifier(input.publicKey,input.repositorySha);
@@ -66,7 +71,8 @@ export function createCodexCloudAcademyPilotStepRegistry(
   const executor = new PostgresCodexCloudSpecialistExecutor(input.pool,verifier,input.repositorySha);
   const examAuthority = new PostgresAcademyExamRepository(input.pool,verifier);
   if (!input.vpsPublicKey) {
-    return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,examAuthority}),authority,examAuthority};
+    return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,examAuthority,
+      ...(input.privateUpload?{privateUpload:input.privateUpload}:{})}),authority,examAuthority};
   }
   if (createPublicKey(input.publicKey).export({format:"der",type:"spki"}).equals(
     createPublicKey(input.vpsPublicKey).export({format:"der",type:"spki"}))) {
@@ -89,6 +95,7 @@ export function createCodexCloudAcademyPilotStepRegistry(
   const registry=createCandidateAcademyPilotStepRegistry(production,{
     pool:input.pool,authority:routeAuthority(authority,vpsAuthority),executor:routedExecutor,
     examAuthority:routeAuthority(examAuthority,vpsExamAuthority),
+    ...(input.privateUpload?{privateUpload:input.privateUpload}:{}),
   });
   return {registry,authority,examAuthority,vpsAuthority,vpsExamAuthority,
     transactionAuthority:new PostgresCodexAcademyTransactionAuthority(authority,vpsAuthority)};
