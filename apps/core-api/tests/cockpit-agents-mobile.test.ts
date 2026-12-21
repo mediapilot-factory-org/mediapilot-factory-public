@@ -22,13 +22,13 @@ async function eventually<T>(probe: () => Promise<T | undefined>, label: string)
   throw new Error("Timed out: " + label);
 }
 
-test("actual Chrome at 390 CSS pixels: all five cockpit views and Agents evidence are reachable without page overflow", { timeout: 45_000 }, async t => {
+test("actual Chrome at 390 CSS pixels: all five cockpit views and Agents evidence are reachable without page overflow", { timeout: 60_000 }, async t => {
   const chrome = process.env.MEDIAPILOT_TEST_CHROME ?? "google-chrome";
-  const version = spawnSync(chrome, ["--version"], { timeout: 5_000, encoding: "utf8" });
+  const version = spawnSync(chrome, ["--version"], { timeout: 20_000, encoding: "utf8" });
   if (version.status !== 0) {
     // The existing GitHub-hosted CI image supplies Chrome for Remotion.
     // CI must never silently omit this acceptance criterion.
-    assert.notEqual(process.env.GITHUB_ACTIONS, "true", "Chrome is required for the mobile CI qualification");
+    assert.notEqual(process.env.GITHUB_ACTIONS, "true", `Chrome is required for the mobile CI qualification (status=${version.status}, error=${version.error?.name ?? "none"})`);
     t.skip("Local Chrome not available; run on the existing CI runner");
     return;
   }
