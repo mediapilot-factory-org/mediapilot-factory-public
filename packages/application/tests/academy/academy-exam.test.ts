@@ -84,3 +84,18 @@ test("audiovisual examinations preserve separate mandate and independent reviewe
   assert.throws(()=>prepareAcademyExam(justice.request,{...justice.authority,executors:justice.authority.executors.slice(0,2)},now),/AUTHORITY/);
   assert.throws(()=>prepareAcademyExam(orphee.request,{...orphee.authority,executors:orphee.authority.executors.map((executor,index)=>index===1?{...executor,roleId:"OSCAR"}:executor)},now),/EXECUTOR/);
 });
+test("collective examinations admit only the exact mandate-specific pedagogical reviewers", () => {
+  const expected = {
+    CLIO:["CLIO","OSCAR"], HERODOTE:["HERODOTE","OSCAR"], STELLA:["STELLA","JUSTICE"],
+    HERMES:["HERMES","JUSTICE"], HEPHAISTOS:["HEPHAISTOS","JUSTICE"], IRIS:["IRIS","OSCAR","EDITORIAL_EVALUATOR"],
+    MARCUS:["MARCUS","ATHENA","OPERATIONS_EVALUATOR"], APOLLO:["APOLLO","ATHENA"],
+    ATHENA:["ATHENA","GOVERNANCE_EVALUATOR","OPERATIONS_EVALUATOR"],
+  } as const;
+  for(const [role,reviewers] of Object.entries(expected)) for(const variant of ["A","B"]) {
+    const examId=`${role}-${variant}` as AcademyExamId;
+    const {request,authority}=fixture(examId);
+    assert.deepEqual(prepareAcademyExam(request,authority,now).steps.map(step=>step.inputRef.roleId),reviewers);
+    assert.throws(()=>prepareAcademyExam(request,{...authority,executors:authority.executors.map((executor,index)=>index===1?{...executor,roleId:authority.executors[0]!.roleId}:executor)},now),/EXECUTOR/);
+  }
+  assert.throws(()=>academyExamRoles("OWNER-A" as AcademyExamId),/EXAM_ID/);
+});
