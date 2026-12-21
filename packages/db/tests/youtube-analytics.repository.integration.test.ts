@@ -37,6 +37,7 @@ test.after(async()=>{await pool.end();await admin('DROP DATABASE "'+name+'"');})
 test("0047 rollback/re-upgrade preserves prior data and immutable migration checksums",async()=>{
  const before=(await pool.query("SELECT to_jsonb(w) AS row FROM workspaces w ORDER BY id")).rows;
  const ledger=(await pool.query("SELECT * FROM schema_migrations WHERE name<'0047_youtube_analytics' ORDER BY name")).rows;
+ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0063z_piper_internal_voice_receipts");
@@ -57,7 +58,7 @@ test("0047 rollback/re-upgrade preserves prior data and immutable migration chec
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0048_youtube_quota");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0047_youtube_analytics");
  assert.equal((await pool.query("SELECT to_regclass('analytics_snapshots') AS name")).rows[0].name,null);
- assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0047_youtube_analytics","0048_youtube_quota","0049_youtube_authorized_data_erasure","0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+ assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0047_youtube_analytics","0048_youtube_quota","0049_youtube_authorized_data_erasure","0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
  assert.deepEqual((await pool.query("SELECT to_jsonb(w) AS row FROM workspaces w ORDER BY id")).rows,before);
  assert.deepEqual((await pool.query("SELECT * FROM schema_migrations WHERE name<'0047_youtube_analytics' ORDER BY name")).rows,ledger);
 });
@@ -192,6 +193,7 @@ test("SQL rejects a foreign analytics binding and rollback refuses to erase capt
  assert.ok(s);
  await assert.rejects(pool.query(`INSERT INTO analytics_snapshots SELECT (jsonb_populate_record(NULL::analytics_snapshots,$1::jsonb)).*`,
  [JSON.stringify({...s,id:randomUUID(),workspace_id:randomUUID(),collection_id:randomUUID()})]));
+ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0063z_piper_internal_voice_receipts");
@@ -299,6 +301,7 @@ test("G03 owner withdrawal erases Google copies, retains internal attempt and pe
  const priorSnapshots=(await pool.query("SELECT to_jsonb(s) AS data FROM analytics_snapshots s ORDER BY id")).rows;
  assert.ok(prior.length>0);assert.ok(priorSnapshots.length>0);
  for(let cycle=0;cycle<2;cycle++){
+  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0063z_piper_internal_voice_receipts");
@@ -316,7 +319,7 @@ test("G03 owner withdrawal erases Google copies, retains internal attempt and pe
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0051_google_readiness_budget");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0050_youtube_approved_upload_v2");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0049_youtube_authorized_data_erasure");
-  assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0049_youtube_authorized_data_erasure","0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+  assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0049_youtube_authorized_data_erasure","0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
   assert.deepEqual((await pool.query("SELECT id,external_video_id FROM publications ORDER BY id")).rows,prior);
   assert.deepEqual((await pool.query("SELECT to_jsonb(s) AS data FROM analytics_snapshots s ORDER BY id")).rows,priorSnapshots);
   assert.equal((await pool.query("SELECT count(*) FROM youtube_analytics_authorizations")).rows[0].count,"0");
@@ -366,6 +369,7 @@ test("G03 owner withdrawal erases Google copies, retains internal attempt and pe
  assert.equal((await pool.query("SELECT status FROM platform_connections WHERE id=$1",[history.connectionId])).rows[0].status,"ACTIVE");
  assert.equal((await pool.query("SELECT count(*) FROM youtube_data_erasure_requests")).rows[0].count,"0");
  assert.equal((await pool.query("SELECT count(*) FROM youtube_analytics_collections WHERE google_data_erased_at IS NOT NULL")).rows[0].count,"0");
+ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0063z_piper_internal_voice_receipts");

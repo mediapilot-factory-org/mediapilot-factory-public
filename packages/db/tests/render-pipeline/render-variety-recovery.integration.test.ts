@@ -398,6 +398,7 @@ test("real PostgreSQL recovery preserves source, rejects bad scope, is idempoten
     const emptyPrivacy=[{google_data_erased_at:null,google_data_erasure_request_id:null}];
     assert.deepEqual(await privacyColumns(),emptyPrivacy);
     const before=await unchanged();
+    assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0074_academy_codex_verified_admission");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0069_specialist_workflow_scope");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0068_supertonic_f1_voice_receipts");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0063z_piper_internal_voice_receipts");
@@ -434,7 +435,7 @@ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBa
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0032_render_video_recovery");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0031_render_variety_recovery");
     assert.deepEqual(await unchanged(),before);
-    assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0031_render_variety_recovery","0032_render_video_recovery","0033_render_video_continuation","0034_render_video_subtitle_continuation", "0035_s10bis019_final_manual_retry_budget","0036_s10bis019_warning_acceptance_retry_budget", "0037_s10bis019_subtitle_timeout_retry_budget", "0038_s10bis019_subtitle_stderr_retry_budget", "0039_s10bis019_subtitle_fontselect_retry_budget", "0040_template_only_rights_evidence", "0041_s10bis019_quality_retry_after_rights_schema", "0042_platform_connections_oauth_tokens", "0043_youtube_channel_verification", "0044_youtube_resumable_upload_sessions", "0045_publication_attempts", "0046_youtube_video_details", "0047_youtube_analytics", "0048_youtube_quota", "0049_youtube_authorized_data_erasure", "0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+    assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0031_render_variety_recovery","0032_render_video_recovery","0033_render_video_continuation","0034_render_video_subtitle_continuation", "0035_s10bis019_final_manual_retry_budget","0036_s10bis019_warning_acceptance_retry_budget", "0037_s10bis019_subtitle_timeout_retry_budget", "0038_s10bis019_subtitle_stderr_retry_budget", "0039_s10bis019_subtitle_fontselect_retry_budget", "0040_template_only_rights_evidence", "0041_s10bis019_quality_retry_after_rights_schema", "0042_platform_connections_oauth_tokens", "0043_youtube_channel_verification", "0044_youtube_resumable_upload_sessions", "0045_publication_attempts", "0046_youtube_video_details", "0047_youtube_analytics", "0048_youtube_quota", "0049_youtube_authorized_data_erasure", "0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
     assert.deepEqual(await unchanged(),before);
     assert.deepEqual(await privacyColumns(),emptyPrivacy);
     const rawAuthority=await new PostgresRenderPipelineAuthorityReader(pool).findForVarietyRecovery({workflowRunId:ids.workflow,stepRunId:ids.buildStep});
@@ -473,6 +474,7 @@ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBa
     await assert.rejects(pool.query("UPDATE render_variety_recoveries SET evidence_hash=$2 WHERE build_step_run_id=$1",[ids.buildStep,"0".repeat(64)]),/immutable/i);
     await assert.rejects(pool.query("DELETE FROM render_variety_recoveries WHERE build_step_run_id=$1",[ids.buildStep]),/immutable/i);
     await assert.rejects(pool.query("TRUNCATE render_variety_recoveries"),/immutable/i);
+    assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0074_academy_codex_verified_admission");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0069_specialist_workflow_scope");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0068_supertonic_f1_voice_receipts");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0063z_piper_internal_voice_receipts");
@@ -582,6 +584,7 @@ test("PostgreSQL pedagogical review preserves all source images, requires indivi
   }
   const [first,second]=await Promise.all([repository.authorize({...request,now:new Date()}),repository.authorize({...request,now:new Date()})]);
   assert.deepEqual(first,second);assert.deepEqual(first.downgradedSceneIds,[]);assert.equal(first.derivedReport.contentHash,first.originalReport.contentHash);assert.equal(first.derivedReport.decision,"BLOCK");
+  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0063z_piper_internal_voice_receipts");
@@ -593,7 +596,7 @@ test("PostgreSQL pedagogical review preserves all source images, requires indivi
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0057_production_start_successors");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0056_thumbnail_profile_versions");
   await assert.rejects(runMigrations({connectionString,direction:"down"}),/pedagogical review authority/);
-  assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+  assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
   const retried=await new PostgresWorkflowDeadLetterRepository(pool).retry({workspaceId:request.workspaceId,workflowRunId:ids.workflow,stepRunId:ids.buildStep,expectedVersion:version,requestedBy:request.requestedBy,correlationId:ids.correlation,reason:"Reprise après revue groupée durable"});
   assert.equal(retried.outcome,"RETRIED");
   const job=(await pool.query("SELECT job_id FROM job_attempts WHERE step_run_id=$1 AND attempt_number=2",[ids.buildStep])).rows[0];
@@ -607,6 +610,7 @@ test("PostgreSQL pedagogical review preserves all source images, requires indivi
   assert.equal(freeze.assets.length,2);
   const stored=(await pool.query("SELECT snapshot,octet_length(snapshot::text) bytes FROM render_plan_freeze_snapshots WHERE render_plan_id=$1",[freeze.renderPlanId])).rows[0];
   assert.equal(stored.snapshot.evidenceEncoding,"deflate-raw-json.v1");assert.ok(stored.bytes<=1048576);
+  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0063z_piper_internal_voice_receipts");
@@ -618,7 +622,7 @@ test("PostgreSQL pedagogical review preserves all source images, requires indivi
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0057_production_start_successors");
   assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0056_thumbnail_profile_versions");
   await assert.rejects(runMigrations({connectionString,direction:"down"}),/pedagogical freeze evidence/);
-  assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+  assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
 
   const latest=(await reviews.read(scope))!;
   await reviews.decide(scope,{commandId:crypto.randomUUID(),proposalId:prepared.set.proposals[0]!.id,dossierHash:prepared.set.dossierHash,storyboardHash:prepared.set.storyboardHash,expectedHead:latest.head,decision:"REJECT",reason:"Nouvelle décision après le freeze historique"},{actorId:request.requestedBy,correlationId:request.correlationId});

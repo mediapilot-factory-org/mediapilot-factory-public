@@ -167,6 +167,7 @@ test.before(async () => {
 
 test.after(async () => {
   await pool.end();
+  assert.equal((await runMigrations({ connectionString: databaseUrl, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({ connectionString: databaseUrl, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
   assert.equal((await runMigrations({ connectionString: databaseUrl, direction: "down" })).rolledBack, "0068_supertonic_f1_voice_receipts");
   assert.equal((await runMigrations({ connectionString: databaseUrl, direction: "down" })).rolledBack, "0063z_piper_internal_voice_receipts");
@@ -261,7 +262,7 @@ assert.equal((await runMigrations({ connectionString: databaseUrl, direction: "d
     "0041_s10bis019_quality_retry_after_rights_schema",
     "0042_platform_connections_oauth_tokens",
     "0043_youtube_channel_verification",
-    "0044_youtube_resumable_upload_sessions", "0045_publication_attempts", "0046_youtube_video_details", "0047_youtube_analytics", "0048_youtube_quota", "0049_youtube_authorized_data_erasure", "0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope",
+    "0044_youtube_resumable_upload_sessions", "0045_publication_attempts", "0046_youtube_video_details", "0047_youtube_analytics", "0048_youtube_quota", "0049_youtube_authorized_data_erasure", "0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission",
   ]);
 });
 

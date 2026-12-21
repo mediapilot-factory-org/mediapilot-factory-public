@@ -137,6 +137,7 @@ test("C3 migration refuses rollback with drafts and can reapply without altering
   const privateTestMigration = "0063_channel_private_test_receipts";
   const piperMigration = "0063z_piper_internal_voice_receipts";
   await clearDrafts();
+  assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0068_supertonic_f1_voice_receipts");
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, piperMigration);
@@ -154,7 +155,7 @@ test("C3 migration refuses rollback with drafts and can reapply without altering
   const before = (await readLegacy()).rows;
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, migration);
   assert.deepEqual((await readLegacy()).rows, before);
-  assert.deepEqual((await runMigrations({ connectionString, direction: "up" })).applied, [migration, privateTestMigration, piperMigration, "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+  assert.deepEqual((await runMigrations({ connectionString, direction: "up" })).applied, [migration, privateTestMigration, piperMigration, "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
   assert.deepEqual((await readLegacy()).rows, before);
   assert.equal(await repository.get(scope), null);
   await clearDrafts();
@@ -274,11 +275,12 @@ test("C3 private qualification binds a confirmed one-shot test before activation
   await assert.rejects(authorized.withAccess(ordinaryScope, simulate), denied);
   assert.equal(await clean.claim(), null);
   const piperMigration = "0063z_piper_internal_voice_receipts";
+  assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0068_supertonic_f1_voice_receipts");
   assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, piperMigration);
   await assert.rejects(runMigrations({ connectionString, direction: "down" }), /receipts prevent rollback/i);
-  assert.deepEqual((await runMigrations({ connectionString, direction: "up" })).applied, [piperMigration, "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope"]);
+  assert.deepEqual((await runMigrations({ connectionString, direction: "up" })).applied, [piperMigration, "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
 });
 
 test("C3 publishes the saved strategy and supplied launch template exactly once, in one OWNER transaction", async () => {
