@@ -30,9 +30,11 @@ test("official exam Core admission, real job claims, independent assessments and
   try {
     await runMigrations({connectionString:url.toString(),direction:"up"});
     assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0076_academy_vps_attestation_provider");
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
       "0075_academy_official_exam_admission");
     assert.deepEqual((await runMigrations({connectionString:url.toString(),direction:"up"})).applied,
-      ["0075_academy_official_exam_admission"]);
+      ["0075_academy_official_exam_admission","0076_academy_vps_attestation_provider"]);
     const request: AcademyExamRequest={requestId:randomUUID(),workspaceId:randomUUID(),channelProfileId:randomUUID(),
       requestedBy:randomUUID(),correlationId:randomUUID(),examId:"OSCAR-A",packetSha256:sha("synthetic exam packet")};
     await pool.query("INSERT INTO workspaces(id,name,slug,status,default_timezone) VALUES($1,'Exam fixture',$2,'ACTIVE','Europe/Paris')",
@@ -120,6 +122,8 @@ test("official exam Core admission, real job claims, independent assessments and
     }
     assert.equal((await pool.query("SELECT status FROM workflow_runs WHERE id=$1",[request.requestId])).rows[0]?.status,"SUCCEEDED");
     assert.equal((await pool.query("SELECT count(*)::int AS n FROM job_attempts WHERE step_run_id=ANY($1::uuid[])",[plan.steps.map(s=>s.id)])).rows[0]?.n,3);
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0076_academy_vps_attestation_provider");
     await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove official examination authority/);
   } finally {await pool.end();await admin.query(`DROP DATABASE "${database}"`);await admin.end();}
 });

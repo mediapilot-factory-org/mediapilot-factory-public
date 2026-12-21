@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   academyPilotWorkflowV1, academyPilotInputVersion, academyPilotMandateVersion, academyPilotRequestFingerprint,
-  computeWorkflowContentHash, CodexCloudAttestationVerifier, codexCloudAdmissionChallenge, codexCloudExecutorId,
+  computeWorkflowContentHash, CodexCloudAttestationVerifier, codexCloudAdmissionChallenge, codexExecutorId,
   type AcademyPilotAdmissionAuthority, type AcademyPilotAdmissionRequest, type CodexCloudAdmissionEvidence,
 } from "@mediapilot/application";
 import { createDatabasePool } from "../src/database.js";
@@ -16,7 +16,7 @@ if (!url || process.env.MEDIAPILOT_DB_TESTS !== "1" || !new URL(url).pathname.en
   throw new Error("Academy authority integration requires a disposable _test database.");
 }
 
-test("0074 admits an exact signed authority on the real schema and still rejects unqualified inserts", async () => {
+for (const provider of ["codex-cloud", "codex-vps"] as const) test(`${provider} admits an exact signed authority on the real schema and still rejects unqualified inserts`, async () => {
   const pool = createDatabasePool({connectionString:url,maxConnections:1});
   const client = await pool.connect();
   try {
@@ -42,8 +42,8 @@ test("0074 admits an exact signed authority on the real schema and still rejects
     const sha="a".repeat(40);
     const threads=[randomUUID(),randomUUID()];
     const executors = (["PENELOPE","OSCAR"] as const).map((roleId,index)=>{
-      const executorId=codexCloudExecutorId(threads[index]!);
-      return {roleId,executorId,authorizationRef:"codex-cloud:"+codexCloudAdmissionChallenge(request,roleId,executorId,sha),
+      const executorId=codexExecutorId(provider,threads[index]!);
+      return {roleId,executorId,authorizationRef:provider+":"+codexCloudAdmissionChallenge(request,roleId,executorId,sha),
         billingMode:"INCLUDED_QUOTA" as const, quotaAvailable:true as const, additionalBudgetMicros:0 as const,paidFallbackAllowed:false as const};
     });
     const authority:AcademyPilotAdmissionAuthority={
@@ -56,19 +56,19 @@ test("0074 admits an exact signed authority on the real schema and still rejects
     // These are synthetic cryptographic fixtures. They test the admission
     // boundary; operational qualification requires actual provider records.
     const evidence:CodexCloudAdmissionEvidence={
-      schemaVersion:"codex-cloud.academy-admission.v1",authority,proofs:executors.map((executor,i)=>({
+      schemaVersion:`${provider}.academy-admission.v1`,authority,proofs:executors.map((executor,i)=>({
         threadId:threads[i]!,turnId:randomUUID(),commandId:randomUUID(),repositorySha:sha,
         challengeSha256:codexCloudAdmissionChallenge(request,executor.roleId,executor.executorId,sha),
         commandOutputSha256:createHash("sha256").update("fixture-"+i).digest("hex"),completedAt:now.toISOString(),
       })),quotaObservedAt:now.toISOString(),expiresAt,
     };
     const {publicKey,privateKey}=generateKeyPairSync("ed25519");
-    const adapter=new PostgresCodexCloudAcademyAuthority(pool,new CodexCloudAttestationVerifier(publicKey,sha));
+    const adapter=new PostgresCodexCloudAcademyAuthority(pool,new CodexCloudAttestationVerifier(publicKey,sha,provider));
     const payload=Buffer.from(JSON.stringify(evidence));
     const insertEvidence=(signature:string)=>client.query(
       `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
-        VALUES(gen_random_uuid(),$1,'SYSTEM','codex-cloud-attestor','ACADEMY_M0_CODEX_AUTHORIZED','WORKFLOW_RUN',$2,$3,$4::jsonb)`,
-      [request.workspaceId,request.requestId,request.correlationId,{evidence:{payload:payload.toString("base64"),signature}}]);
+        VALUES(gen_random_uuid(),$1,'SYSTEM',$5,'ACADEMY_M0_CODEX_AUTHORIZED','WORKFLOW_RUN',$2,$3,$4::jsonb)`,
+      [request.workspaceId,request.requestId,request.correlationId,{evidence:{payload:payload.toString("base64"),signature}},`${provider}-attestor`]);
     await client.query("SAVEPOINT invalid_signature");
     await insertEvidence(Buffer.alloc(64).toString("base64"));
     await assert.rejects(admitAcademyPilotWithinTransaction(client,adapter,request),/AUTHORITY_MISMATCH/);

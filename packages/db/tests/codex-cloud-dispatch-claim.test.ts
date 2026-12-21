@@ -4,17 +4,18 @@ import test from "node:test";
 import { CodexCloudAttestationVerifier, codexCloudExecutionChallenge, type SpecialistStepBinding } from "@mediapilot/application";
 import type { Pool } from "pg";
 import { PostgresCodexCloudDispatchRepository, PostgresCodexCloudSpecialistExecutor } from "../src/workflow/postgres-codex-cloud-specialist-executor.js";
+import { PostgresCodexAcademyTransactionAuthority } from "../src/workflow/postgres-codex-cloud-academy-authority.js";
 
 const repositorySha="a".repeat(40);
 function dispatch() {
   const binding:SpecialistStepBinding={
     missionId:randomUUID(),stepRunId:randomUUID(),workflowRunId:randomUUID(),
     workspaceId:randomUUID(),channelId:randomUUID(),attemptId:randomUUID(),claimVersion:2,
-    leaseOwner:"fixture-worker",roleId:"PENELOPE",executorId:"fixture:executor",
+    leaseOwner:"fixture-worker",roleId:"PENELOPE",executorId:"codex-cloud:fixture-executor",
     mandateVersion:"mp-agent-mandates-v1",inputVersion:"pilot-m0-v1",
   };
   return {id:randomUUID(),workspace_id:binding.workspaceId,correlation_id:randomUUID(),
-    after_summary:{binding,repositorySha,challengeSha256:codexCloudExecutionChallenge(binding,repositorySha)}};
+    after_summary:{schemaVersion:"codex-cloud.dispatch.v1",binding,repositorySha,challengeSha256:codexCloudExecutionChallenge(binding,repositorySha)}};
 }
 
 test("a dispatch selected on a stale snapshot is rechecked under its row lock and the next eligible one is claimed",async()=>{
@@ -34,9 +35,9 @@ test("a dispatch selected on a stale snapshot is rechecked under its row lock an
         return {rowCount:row?1:0,rows:row?[row]:[]};
       }
       if(sql.includes("SELECT 1 FROM audit_logs audit")){
-        checked.push(String(params[4]));
-        assert.equal(params[3],"codex-cloud-attestor");
-        return {rowCount:params[4]===stale.id?1:0,rows:params[4]===stale.id?[{}]:[]};
+        checked.push(String(params[3]));
+        assert.match(sql,/codex-cloud-attestor.*codex-vps-attestor/);
+        return {rowCount:params[3]===stale.id?1:0,rows:params[3]===stale.id?[{}]:[]};
       }
       if(sql.includes("SELECT workflow.correlation_id")){
         return {rowCount:1,rows:[{correlation_id:next.correlation_id,expires_at:new Date(Date.now()+60000),now:new Date()}]};
@@ -81,6 +82,40 @@ test("a receipt or claim that appeared since discovery is never reissued",async(
   };
   const pool={connect:async()=>client} as unknown as Pool;
   assert.equal(await new PostgresCodexCloudDispatchRepository(pool).claimNext(),null);
+});
+
+test("the Cloud dispatcher must not claim a VPS binding and a second provider grant is refused",async()=>{
+  const vps=dispatch();
+  vps.after_summary.binding={...vps.after_summary.binding,executorId:"codex-vps:fixture-executor"};
+  vps.after_summary.schemaVersion="codex-vps.dispatch.v1";
+  vps.after_summary.challengeSha256=codexCloudExecutionChallenge(vps.after_summary.binding,repositorySha);
+  let claimed=false;
+  const client={async query(sql:string,params:unknown[]=[]){
+    if(sql==="BEGIN ISOLATION LEVEL READ COMMITTED" || sql==="COMMIT")return {rowCount:null,rows:[]};
+    if(sql.includes("FOR UPDATE OF dispatch SKIP LOCKED")){
+      assert.match(sql,/left\(dispatch.after_summary#>>/);
+      assert.match(sql,/dispatch.after_summary->>'schemaVersion'=\$2/);
+      const row=!claimed&&params[0]==="codex-vps:"&&params[1]==="codex-vps.dispatch.v1"?vps:null;
+      return {rowCount:row?1:0,rows:row?[row]:[]};
+    }
+    if(sql.includes("SELECT 1 FROM audit_logs audit"))return {rowCount:0,rows:[]};
+    if(sql.includes("SELECT workflow.correlation_id"))return {rowCount:1,rows:[{correlation_id:vps.correlation_id,expires_at:new Date(Date.now()+60000),now:new Date()}]};
+    if(sql.includes("INSERT INTO audit_logs")){
+      assert.equal(params[1],"codex-vps-attestor");claimed=true;
+      return {rowCount:1,rows:[{id:randomUUID()}]};
+    }
+    throw new Error("Unexpected SQL");
+  },release(){}};
+  const pool={connect:async()=>client} as unknown as Pool;
+  const cloud=new PostgresCodexCloudDispatchRepository(pool),local=new PostgresCodexCloudDispatchRepository(pool,"codex-vps");
+  assert.equal(await cloud.claimNext(),null);
+  assert.equal((await local.claimNext())?.dispatchId,vps.id);
+  assert.equal(await local.claimNext(),null);assert.equal(await cloud.claimNext(),null);
+  const forbidden={async load(){throw Error("A conflicting provider must never be selected");}};
+  const router=new PostgresCodexAcademyTransactionAuthority(forbidden,forbidden);
+  const conflicting={query:async()=>({rowCount:2,rows:[{actor_id:"codex-cloud-attestor"},{actor_id:"codex-vps-attestor"}]})};
+  assert.equal(await router.load(conflicting as never,{requestId:randomUUID(),workspaceId:randomUUID(),
+    channelProfileId:randomUUID(),requestedBy:randomUUID(),correlationId:randomUUID(),fixtureCase:"A",inputSha256:"b".repeat(64)}),null);
 });
 test("receipt verification uses the database time of the receipt read, not the earlier claim",async()=>{
   const {binding}=dispatch().after_summary;

@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import {
   academyExamInputVersion, academyExamVersion, academyPilotStepQueue, academyExamFingerprint,
   decideAcademyExam, prepareAcademyExam, type AcademyExamPlan, type AcademyExamRequest,
-  type CodexCloudAttestationVerifier, type SignedCodexCloudEvidence, type CodexCloudExecutionEvidence,
+  type CodexCloudAttestationVerifier, type SignedCodexCloudEvidence, type CodexCloudExecutionEvidence, type CodexExecutionProvider,
   type SpecialistExecutionReceipt, type SpecialistStepAuthority, type SpecialistStepBinding,
   type StepHandlerInput,
 } from "@mediapilot/application";
@@ -10,11 +10,10 @@ import type { Pool, PoolClient } from "pg";
 
 type Client = Pick<PoolClient, "query">;
 type Step = AcademyExamPlan["steps"][number];
-const issuer = "codex-cloud-attestor";
 const denied = (reason: string): never => { throw new Error("ACADEMY_EXAM_TRANSACTION_DENIED:" + reason); };
 
-function grant(plan: AcademyExamPlan) {
-  return {schemaVersion: "codex-cloud.academy-exam-verified.v1", request: plan.request,
+function grant(plan: AcademyExamPlan, provider: CodexExecutionProvider) {
+  return {schemaVersion: provider + ".academy-exam-verified.v1", request: plan.request,
     fingerprint: plan.fingerprint, authorityRef: plan.authorityRef, expiresAt: plan.expiresAt,
     workflowContentHash: plan.workflowContentHash,
     steps: plan.steps.map(({id, stepKey, status, maxAttempts, inputRef}) => ({id, stepKey, status, maxAttempts, inputRef}))};
@@ -52,7 +51,7 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
       `SELECT after_summary->'evidence' AS evidence,created_at,clock_timestamp() AS now FROM audit_logs
        WHERE workspace_id=$1 AND resource_id=$2 AND correlation_id=$3 AND resource_type='WORKFLOW_RUN'
          AND actor_type='SYSTEM' AND actor_id=$4 AND action='ACADEMY_EXAM_CODEX_AUTHORIZED' LIMIT 2`,
-      [request.workspaceId, request.requestId, request.correlationId, issuer]);
+      [request.workspaceId, request.requestId, request.correlationId, this.verifier.issuer]);
     const row = evidence.rows[0];
     if (evidence.rowCount !== 1 || !row) return denied("AUTHORITY_MISSING");
     const authority = this.verifier.examAdmission(row.evidence, request, admission ? row.now : row.created_at);
@@ -62,8 +61,8 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
         `SELECT after_summary FROM audit_logs WHERE workspace_id=$1 AND resource_id=$2 AND correlation_id=$3
           AND resource_type='WORKFLOW_RUN' AND actor_type='SYSTEM' AND actor_id=$4
           AND action='ACADEMY_EXAM_CODEX_ADMISSION_VERIFIED' LIMIT 2`,
-        [request.workspaceId, request.requestId, request.correlationId, issuer]);
-      if (saved.rowCount !== 1 || !isDeepStrictEqual(saved.rows[0]?.after_summary, grant(plan))) return denied("GRANT_MISMATCH");
+        [request.workspaceId, request.requestId, request.correlationId, this.verifier.issuer]);
+      if (saved.rowCount !== 1 || !isDeepStrictEqual(saved.rows[0]?.after_summary, grant(plan,this.verifier.provider))) return denied("GRANT_MISMATCH");
     }
     return plan;
   }
@@ -105,7 +104,7 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
              AND audit.actor_type='USER' AND audit.actor_id=$6 AND audit.action='ACADEMY_EXAM_ADMITTED'
              AND audit.resource_type='WORKFLOW_RUN' AND audit.after_summary=$7::jsonb`,
           [request.requestId, request.workspaceId, request.channelProfileId, definitionId,
-            request.correlationId, request.requestedBy, grant(plan)]);
+            request.correlationId, request.requestedBy, grant(plan,this.verifier.provider)]);
         if (replay.rowCount !== 1) return denied("REPLAY_CONFLICT");
         const steps = await client.query<{id: string; input_ref: unknown}>(
           "SELECT id,input_ref FROM step_runs WHERE workflow_run_id=$1", [request.requestId]);
@@ -116,7 +115,7 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
       await client.query(
         `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
          VALUES(gen_random_uuid(),$1,'SYSTEM',$2,'ACADEMY_EXAM_CODEX_ADMISSION_VERIFIED','WORKFLOW_RUN',$3,$4,$5::jsonb)`,
-        [request.workspaceId, issuer, request.requestId, request.correlationId, grant(plan)]);
+        [request.workspaceId, this.verifier.issuer, request.requestId, request.correlationId, grant(plan,this.verifier.provider)]);
       await client.query(
         `INSERT INTO workflow_runs(id,workspace_id,workflow_definition_id,production_run_id,status,
            correlation_id,workflow_scope,mission_channel_profile_id)
@@ -131,7 +130,7 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
       await client.query(
         `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
          VALUES(gen_random_uuid(),$1,'USER',$2,'ACADEMY_EXAM_ADMITTED','WORKFLOW_RUN',$3,$4,$5::jsonb)`,
-        [request.workspaceId, request.requestedBy, request.requestId, request.correlationId, grant(plan)]);
+        [request.workspaceId, request.requestedBy, request.requestId, request.correlationId, grant(plan,this.verifier.provider)]);
       await client.query("UPDATE workflow_runs SET status='RUNNING',current_stage=$2,started_at=now(),version=version+1 WHERE id=$1",
         [request.requestId, plan.steps[0]!.stepKey]);
       return {created: true, workflowRunId: request.requestId};
@@ -146,7 +145,7 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
        WHERE audit.resource_id=$2 AND audit.resource_type='STEP_RUN' AND audit.actor_type='SYSTEM'
          AND audit.actor_id=$3 AND audit.action='ACADEMY_M0_CODEX_EXECUTED'
          AND audit.after_summary->>'attemptId'=$4 LIMIT 2`,
-      [binding.workflowRunId, binding.stepRunId, issuer, binding.attemptId]);
+      [binding.workflowRunId, binding.stepRunId, this.verifier.issuer, binding.attemptId]);
     const row = result.rows[0];
     if (result.rowCount !== 1 || !row || row.evidence.payload.length > 3 * 1024 * 1024) return denied("RECEIPT");
     const receipt = JSON.parse(Buffer.from(row.evidence.payload, "base64").toString("utf8")) as CodexCloudExecutionEvidence;
@@ -290,7 +289,8 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
         WHERE run.workflow_scope='SPECIALIST_MISSION' AND run.status='RUNNING' AND step.status='SUCCEEDED'
           AND definition.key='specialist-mission' AND definition.version_number IN (2,3)
           AND audit.actor_type='USER' AND audit.action='ACADEMY_EXAM_ADMITTED'
-        ORDER BY run.created_at,run.id LIMIT $1`, [batchSize]);
+          AND left(step.input_ref->>'executorId',length($2::text))=$2
+        ORDER BY run.created_at,run.id LIMIT $1`, [batchSize,this.verifier.provider+":"]);
     return result.rows.map(row => row.request);
   }
 }

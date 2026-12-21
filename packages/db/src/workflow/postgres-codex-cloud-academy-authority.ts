@@ -11,7 +11,23 @@ import { academyPilotStepInput, type AcademyPilotTransactionAuthority } from "./
 
 type Client = Pick<PoolClient, "query">;
 
-const issuer = "codex-cloud-attestor";
+/** Reuse the same admission and recovery transaction for both provider routes.
+ * The chosen provider is derived from the durable issuer record, not from a
+ * caller-supplied preference. Conflicting authorization records fail closed. */
+export class PostgresCodexAcademyTransactionAuthority implements AcademyPilotTransactionAuthority {
+  constructor(private readonly cloud: AcademyPilotTransactionAuthority,
+    private readonly vps: AcademyPilotTransactionAuthority) {}
+
+  async load(client: Client, request: AcademyPilotAdmissionRequest): Promise<AcademyPilotAdmissionAuthority | null> {
+    const result = await client.query<{actor_id: string}>(
+      `SELECT DISTINCT actor_id FROM audit_logs WHERE workspace_id=$1 AND resource_id=$2 AND correlation_id=$3
+        AND actor_type='SYSTEM' AND resource_type='WORKFLOW_RUN' AND action='ACADEMY_M0_CODEX_AUTHORIZED'
+        AND actor_id IN ('codex-cloud-attestor','codex-vps-attestor')`,
+      [request.workspaceId,request.requestId,request.correlationId]);
+    if(result.rowCount!==1) return null;
+    return (result.rows[0]?.actor_id==="codex-vps-attestor" ? this.vps : this.cloud).load(client,request);
+  }
+}
 
 /** A private authenticated connector writes independently signed attestations
  * to the existing Core audit journal. A model or HTTP request cannot supply
@@ -30,7 +46,7 @@ export class PostgresCodexCloudAcademyAuthority
          AND actor_type='SYSTEM' AND actor_id=$4 AND action='ACADEMY_M0_CODEX_AUTHORIZED'
          AND resource_type='WORKFLOW_RUN'
        ORDER BY created_at DESC,id DESC LIMIT 1`,
-      [request.workspaceId, request.requestId, request.correlationId, issuer]);
+      [request.workspaceId, request.requestId, request.correlationId, this.verifier.issuer]);
     const row = result.rows[0];
     return row && row.now instanceof Date ? this.verifier.admission(row.evidence,request,row.now) : null;
   }
@@ -43,7 +59,7 @@ export class PostgresCodexCloudAcademyAuthority
     if (!(now instanceof Date)) return null;
     const plan = prepareAcademyPilotAdmission(request,authority,now);
     const summary = {
-      schemaVersion: "codex-cloud.academy-verified.v1",
+      schemaVersion: this.verifier.provider + ".academy-verified.v1",
       request: plan.request, fingerprint: plan.fingerprint, authorityRef:plan.authorityRef,
       expiresAt: plan.expiresAt, workflowContentHash:plan.workflowContentHash,
       steps: plan.stepRuns.map(step=>({id:step.id, stepKey:step.stepKey, status:step.status,
@@ -54,14 +70,14 @@ export class PostgresCodexCloudAcademyAuthority
          AND correlation_id=$3 AND actor_type='SYSTEM' AND actor_id=$4
          AND action='ACADEMY_M0_CODEX_ADMISSION_VERIFIED' AND resource_type='WORKFLOW_RUN'
        FOR SHARE`,
-      [request.workspaceId,request.requestId,request.correlationId,issuer]);
+      [request.workspaceId,request.requestId,request.correlationId,this.verifier.issuer]);
     if (previous.rowCount !== 0) {
       return previous.rowCount === 1 && isDeepStrictEqual(previous.rows[0]?.after_summary,summary) ? authority : null;
     }
     await client.query(
       `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
        VALUES(gen_random_uuid(),$1,'SYSTEM',$2,'ACADEMY_M0_CODEX_ADMISSION_VERIFIED','WORKFLOW_RUN',$3,$4,$5::jsonb)`,
-      [request.workspaceId,issuer,request.requestId,request.correlationId,summary]);
+      [request.workspaceId,this.verifier.issuer,request.requestId,request.correlationId,summary]);
     return authority;
   }
 
@@ -118,7 +134,7 @@ export class PostgresCodexCloudAcademyAuthority
        WHERE audit.workspace_id=$2 AND audit.resource_id=$3 AND audit.resource_type='STEP_RUN'
          AND audit.actor_type='SYSTEM' AND audit.actor_id=$4 AND audit.action='ACADEMY_M0_CODEX_EXECUTED'
          AND audit.after_summary->>'attemptId'=$5 LIMIT 2`,
-      [binding.workflowRunId,binding.workspaceId,binding.stepRunId,issuer,binding.attemptId]);
+      [binding.workflowRunId,binding.workspaceId,binding.stepRunId,this.verifier.issuer,binding.attemptId]);
     const row = result.rows[0];
     return result.rowCount===1 && !!row && row.now instanceof Date && this.verifier.execution(row.evidence,binding,receipt,row.now);
   }

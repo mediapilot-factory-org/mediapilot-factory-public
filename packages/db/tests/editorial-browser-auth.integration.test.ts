@@ -71,6 +71,7 @@ test("role removal, blocked channel and changed scope fail without changing revi
 });
 test("0054 down/up preserves existing dossier evidence and refuses to remove nonempty authentication evidence",async()=>{
  const before=(await pool.query("SELECT * FROM editorial_review_sets")).rows;
+ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0076_academy_vps_attestation_provider");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
@@ -85,8 +86,9 @@ test("0054 down/up preserves existing dossier evidence and refuses to remove non
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0056_thumbnail_profile_versions");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0055_explicit_production_start");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0054_editorial_browser_auth");
- assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0054_editorial_browser_auth","0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);assert.deepEqual((await pool.query("SELECT * FROM editorial_review_sets")).rows,before);
+ assert.deepEqual((await runMigrations({connectionString,direction:"up"})).applied,["0054_editorial_browser_auth","0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission", "0076_academy_vps_attestation_provider"]);assert.deepEqual((await pool.query("SELECT * FROM editorial_review_sets")).rows,before);
  const s=session();assert.equal(await repository.createSession(s),true);
+ assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0076_academy_vps_attestation_provider");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
@@ -109,6 +111,7 @@ test("workspace sessions do not require a channel or review and cannot cross the
   await pool.query("INSERT INTO workspaces(id,name,slug,status,default_timezone) VALUES($1,'Cockpit test','cockpit-test','ACTIVE','Europe/Paris')", [workspaceId]);
   await pool.query("INSERT INTO workspace_memberships(workspace_id,user_id,role) VALUES($1,$2,'OWNER')", [workspaceId, binding.ownerId]);
 
+  assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0076_academy_vps_attestation_provider");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0075_academy_official_exam_admission");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0069_specialist_workflow_scope");
@@ -117,7 +120,7 @@ test("workspace sessions do not require a channel or review and cannot cross the
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0063_channel_private_test_receipts");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0061_channel_provisioning_drafts");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0060_cockpit_browser_auth");
-  assert.deepEqual((await runMigrations({connectionString, direction:"up"})).applied, ["0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
+  assert.deepEqual((await runMigrations({connectionString, direction:"up"})).applied, ["0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission", "0076_academy_vps_attestation_provider"]);
 
   const workspace = {workspaceId};
   const cockpit = new PostgresEditorialBrowserAuthRepository<WorkspaceBrowserScope>(pool, workspace);
@@ -138,6 +141,7 @@ test("workspace sessions do not require a channel or review and cannot cross the
   await pool.query("UPDATE users SET status='ACTIVE' WHERE id=$1", [binding.ownerId]);
   await cockpit.revokeSession(issued.tokenHash, workspaceBinding, now());
   assert.equal(await cockpit.findSession(issued.tokenHash, workspaceBinding, now()), null);
+  assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0076_academy_vps_attestation_provider");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0075_academy_official_exam_admission");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({connectionString, direction:"down"})).rolledBack, "0069_specialist_workflow_scope");

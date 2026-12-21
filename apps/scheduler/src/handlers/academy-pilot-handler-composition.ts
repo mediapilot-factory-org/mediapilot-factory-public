@@ -1,3 +1,4 @@
+import { createPublicKey } from "node:crypto";
 import {
   academyPilotWorkflowV1,
   AttestedSpecialistStepHandler,
@@ -6,7 +7,7 @@ import {
   type SpecialistStepAuthority,
 } from "@mediapilot/application";
 import { PostgresSpecialistStepAuthority, PostgresCodexCloudAcademyAuthority, PostgresCodexCloudSpecialistExecutor,
-  PostgresAcademyExamRepository } from "@mediapilot/db";
+  PostgresAcademyExamRepository, PostgresCodexAcademyTransactionAuthority } from "@mediapilot/db";
 import {
   StepJobHandlerRegistry,
   type StepJobHandlerRegistration,
@@ -57,11 +58,38 @@ export function createCodexCloudAcademyPilotStepRegistry(
     readonly pool: ConstructorParameters<typeof PostgresCodexCloudSpecialistExecutor>[0];
     readonly publicKey: string;
     readonly repositorySha: string;
+    readonly vpsPublicKey?: string;
   },
 ) {
   const verifier = new CodexCloudAttestationVerifier(input.publicKey,input.repositorySha);
   const authority = new PostgresCodexCloudAcademyAuthority(input.pool,verifier);
   const executor = new PostgresCodexCloudSpecialistExecutor(input.pool,verifier,input.repositorySha);
   const examAuthority = new PostgresAcademyExamRepository(input.pool,verifier);
-  return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,examAuthority}),authority,examAuthority};
+  if (!input.vpsPublicKey) {
+    return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,examAuthority}),authority,examAuthority};
+  }
+  if (createPublicKey(input.publicKey).export({format:"der",type:"spki"}).equals(
+    createPublicKey(input.vpsPublicKey).export({format:"der",type:"spki"}))) {
+    throw new Error("CODEX_PROVIDER_KEYS_MUST_BE_DISTINCT");
+  }
+  const vpsVerifier=new CodexCloudAttestationVerifier(input.vpsPublicKey,input.repositorySha,"codex-vps");
+  const vpsAuthority=new PostgresCodexCloudAcademyAuthority(input.pool,vpsVerifier);
+  const vpsExecutor=new PostgresCodexCloudSpecialistExecutor(input.pool,vpsVerifier,input.repositorySha);
+  const vpsExamAuthority=new PostgresAcademyExamRepository(input.pool,vpsVerifier);
+  const routeAuthority=(cloud:SpecialistStepAuthority,vps:SpecialistStepAuthority):SpecialistStepAuthority=>({
+    resolve: input => typeof input.stepRun.inputRef?.executorId==="string" &&
+      input.stepRun.inputRef.executorId.startsWith("codex-vps:") ? vps.resolve(input) : cloud.resolve(input),
+    verify: (binding,receipt) => vpsVerifier.acceptsExecutor(binding.executorId)
+      ? vps.verify(binding,receipt) : cloud.verify(binding,receipt),
+  });
+  const routedExecutor:SpecialistExecutor={
+    execute:(binding,signal)=>vpsVerifier.acceptsExecutor(binding.executorId)
+      ? vpsExecutor.execute(binding,signal):executor.execute(binding,signal),
+  };
+  const registry=createCandidateAcademyPilotStepRegistry(production,{
+    pool:input.pool,authority:routeAuthority(authority,vpsAuthority),executor:routedExecutor,
+    examAuthority:routeAuthority(examAuthority,vpsExamAuthority),
+  });
+  return {registry,authority,examAuthority,vpsAuthority,vpsExamAuthority,
+    transactionAuthority:new PostgresCodexAcademyTransactionAuthority(authority,vpsAuthority)};
 }

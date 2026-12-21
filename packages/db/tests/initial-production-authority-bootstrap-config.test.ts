@@ -142,7 +142,7 @@ async function invokeBootstrapLedger(rows:readonly LedgerRow[]):Promise<unknown>
 test("bootstrap recognizes the exact published ledger with LF and CRLF checksums",async()=>{
  for(const newline of ["LF","CRLF"] as const){
   const rows=await readMigrationLedger(newline);
-  assert.equal(rows.length,67);assert.equal(rows.at(-1)?.name,"0075_academy_official_exam_admission");
+  assert.equal(rows.length,68);assert.equal(rows.at(-1)?.name,"0076_academy_vps_attestation_provider");
   assert.equal(await invokeBootstrapLedger(rows),ledgerAccepted,newline);
  }
 });
