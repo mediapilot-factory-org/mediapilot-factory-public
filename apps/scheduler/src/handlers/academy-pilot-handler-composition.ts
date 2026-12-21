@@ -5,7 +5,8 @@ import {
   type SpecialistExecutor,
   type SpecialistStepAuthority,
 } from "@mediapilot/application";
-import { PostgresSpecialistStepAuthority, PostgresCodexCloudAcademyAuthority, PostgresCodexCloudSpecialistExecutor } from "@mediapilot/db";
+import { PostgresSpecialistStepAuthority, PostgresCodexCloudAcademyAuthority, PostgresCodexCloudSpecialistExecutor,
+  PostgresAcademyExamRepository } from "@mediapilot/db";
 import {
   StepJobHandlerRegistry,
   type StepJobHandlerRegistration,
@@ -18,6 +19,7 @@ export interface CandidateAcademyPilotRuntimeInput {
    * prompt, caller assertion, or model's own claim of authority. */
   readonly authority: SpecialistStepAuthority;
   readonly executor: SpecialistExecutor;
+  readonly examAuthority?: SpecialistStepAuthority;
 }
 
 /** Compose exact M0 registrations into the existing worker registry.
@@ -32,14 +34,17 @@ export function createCandidateAcademyPilotStepRegistry(
   // Retain the full strict production allowlist; never replace or relax it.
   assertCompletePreS11StepHandlerRegistry(production);
   const academy: readonly StepJobHandlerRegistration[] =
-    academyPilotWorkflowV1.graph.steps.map(step => Object.freeze({
-      jobType: step.key,
-      stepKey: step.key,
-      handler: new AttestedSpecialistStepHandler(
+    academyPilotWorkflowV1.graph.steps.map(step => {
+      const pilot = new AttestedSpecialistStepHandler(
         new PostgresSpecialistStepAuthority(input.pool,input.authority,step.key),
         input.executor,
-      ),
-    }));
+      );
+      const exam = input.examAuthority && new AttestedSpecialistStepHandler(input.examAuthority,input.executor);
+      return Object.freeze({jobType:step.key,stepKey:step.key,handler:exam ? {
+        execute: (job: Parameters<typeof pilot.execute>[0]) =>
+          job.stepRun.inputRef?.schemaVersion === "academy-exam-step-input.v1" ? exam.execute(job) : pilot.execute(job),
+      } : pilot});
+    });
   return new StepJobHandlerRegistry([...production,...academy]);
 }
 
@@ -57,5 +62,6 @@ export function createCodexCloudAcademyPilotStepRegistry(
   const verifier = new CodexCloudAttestationVerifier(input.publicKey,input.repositorySha);
   const authority = new PostgresCodexCloudAcademyAuthority(input.pool,verifier);
   const executor = new PostgresCodexCloudSpecialistExecutor(input.pool,verifier,input.repositorySha);
-  return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor}),authority};
+  const examAuthority = new PostgresAcademyExamRepository(input.pool,verifier);
+  return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,examAuthority}),authority,examAuthority};
 }

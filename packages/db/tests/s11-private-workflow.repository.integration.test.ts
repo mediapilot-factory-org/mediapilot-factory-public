@@ -795,6 +795,7 @@ test("G05 0050 empty rollback/re-upgrade preserves historical data and exact pri
  await seedPilotProfile({connectionString:requiredDatabaseUrl});
  const before=(await pool.query("SELECT to_jsonb(w) AS row FROM workspaces w ORDER BY id")).rows;
  const ledger=(await pool.query("SELECT name,checksum FROM schema_migrations WHERE name<'0050' ORDER BY name")).rows;
+ assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
@@ -812,7 +813,7 @@ test("G05 0050 empty rollback/re-upgrade preserves historical data and exact pri
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0052_editorial_dossiers");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0051_google_readiness_budget");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0050_youtube_approved_upload_v2");
- assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+ assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
  assert.deepEqual((await pool.query("SELECT to_jsonb(w) AS row FROM workspaces w ORDER BY id")).rows,before);
  assert.deepEqual((await pool.query("SELECT name,checksum FROM schema_migrations WHERE name<'0050' ORDER BY name")).rows,ledger);
 });
@@ -849,6 +850,7 @@ for(const privacyStatus of ["private","unlisted","public"] as const)test("G05 ex
  assert.equal((await pool.query("SELECT confirmed_privacy_status FROM publication_attempts WHERE step_run_id=$1",[target.stepRunId])).rows[0]?.confirmed_privacy_status,privacyStatus);
  await assert.rejects(pool.query("UPDATE publications SET metadata_approval_id=$2 WHERE production_run_id=$1",[f.runtime.productionRunId,randomUUID()]));
  await assert.rejects(pool.query("UPDATE youtube_resumable_upload_sessions SET upload_metadata_hash=$2,version=version+1 WHERE step_run_id=$1",[target.stepRunId,"0".repeat(64)]));
+ assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
@@ -961,6 +963,7 @@ test("G03 expires exact historical OAuth traces without revocation or replaying 
   const beforeIdentity = await identity();
 
   // Reproduce the original policy with unchanged, already-admitted S11 data.
+  assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0075_academy_official_exam_admission");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0068_supertonic_f1_voice_receipts");
@@ -972,7 +975,7 @@ test("G03 expires exact historical OAuth traces without revocation or replaying 
   const upload = engine(objectKey, { http: true, authorizedData: true });
   await assert.rejects(upload.reconciliation.execute(command), { code: "YOUTUBE_UPLOAD_RESULT_UNKNOWN" });
   assert.deepEqual(upload.counts(), { initializes: 0, chunks: 0, probes: 0 });
-  assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, [migration, "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+  assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, [migration, "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
   await assert.rejects(access.withAccess(target, async () => true), { code: "YOUTUBE_DATA_ACCESS_BLOCKED" });
 
   const state = async () => (await pool.query(`
@@ -1034,6 +1037,7 @@ test("G03 expires exact historical OAuth traces without revocation or replaying 
   assert.deepEqual(upload.counts(), { initializes: 0, chunks: 0, probes: 0 });
   assert.equal((await state()).transport.id, sealed.transport.id);
   assert.equal((await state()).attempt.id, sealed.attempt.id);
+  assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0075_academy_official_exam_admission");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0068_supertonic_f1_voice_receipts");
@@ -1042,7 +1046,7 @@ test("G03 expires exact historical OAuth traces without revocation or replaying 
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0061_channel_provisioning_drafts");
   assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0060_cockpit_browser_auth");
   await assert.rejects(runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" }), /G03 OAuth audit expiry receipts prevent rollback/);
-  assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, ["0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+  assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, ["0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
 });
 
 test("explicit recovery consumes a proven pre-dispatch refusal once under concurrent delivery", async () => {

@@ -5,6 +5,10 @@ import {
   type AcademyPilotAdmissionAuthority, type AcademyPilotAdmissionRequest,
 } from "./academy-pilot-admission.js";
 import type { SpecialistExecutionReceipt, SpecialistStepBinding } from "./attested-specialist-step-handler.js";
+import {
+  academyExamFingerprint, prepareAcademyExam,
+  type AcademyExamAuthority, type AcademyExamRequest,
+} from "../academy/academy-exam.js";
 
 export interface SignedCodexCloudEvidence {
   readonly payload: string;
@@ -38,6 +42,14 @@ export interface CodexCloudExecutionEvidence {
   readonly receipt: SpecialistExecutionReceipt;
   readonly proof: CodexCloudCommandProof;
   readonly artifact: string;
+  readonly quotaObservedAt: string;
+  readonly expiresAt: string;
+}
+
+export interface CodexCloudExamAdmissionEvidence {
+  readonly schemaVersion: "codex-cloud.academy-exam-admission.v1";
+  readonly authority: AcademyExamAuthority;
+  readonly proofs: readonly CodexCloudCommandProof[];
   readonly quotaObservedAt: string;
   readonly expiresAt: string;
 }
@@ -82,6 +94,12 @@ export function codexCloudExecutorId(threadId: string): string {
 export function codexCloudAdmissionChallenge(request: AcademyPilotAdmissionRequest,
   roleId: string, executorId: string, repositorySha: string): string {
   return digest(JSON.stringify(["academy-admission.v1", academyPilotRequestFingerprint(request),
+    roleId, executorId, repositorySha]));
+}
+
+export function codexCloudExamAdmissionChallenge(request: AcademyExamRequest,
+  roleId: string, executorId: string, repositorySha: string): string {
+  return digest(JSON.stringify(["academy-exam-admission.v1", academyExamFingerprint(request),
     roleId, executorId, repositorySha]));
 }
 
@@ -150,6 +168,27 @@ export class CodexCloudAttestationVerifier {
         const challenge = codexCloudAdmissionChallenge(request, executor.roleId, executor.executorId, this.repositorySha);
         if (!evidence.proofs.some(proof => validProof(proof, executor.executorId, challenge, this.repositorySha, now, maximumEnrollmentAgeMs))) return null;
         if (executor.authorizationRef !== "codex-cloud:" + challenge) return null;
+      }
+      return plan.fingerprint === evidence.authority.requestFingerprint ? evidence.authority : null;
+    } catch { return null; }
+  }
+
+  examAdmission(envelope: SignedCodexCloudEvidence, request: AcademyExamRequest,
+    now: Date): AcademyExamAuthority | null {
+    const evidence = this.read<CodexCloudExamAdmissionEvidence>(envelope, "codex-cloud.academy-exam-admission.v1");
+    if (!evidence || !freshQuota(evidence.quotaObservedAt, now) || timestamp(evidence.expiresAt) <= now.getTime() ||
+        evidence.expiresAt !== evidence.authority?.expiresAt || !Array.isArray(evidence.proofs)) return null;
+    try {
+      const plan = prepareAcademyExam(request, evidence.authority, now);
+      const executors = evidence.authority.executors;
+      if (evidence.proofs.length !== executors.length ||
+          new Set(evidence.proofs.map(p => p.threadId)).size !== executors.length ||
+          new Set(evidence.proofs.map(p => p.commandId)).size !== executors.length ||
+          new Set(evidence.proofs.map(p => p.turnId)).size !== executors.length) return null;
+      for (const executor of executors) {
+        const challenge = codexCloudExamAdmissionChallenge(request, executor.roleId, executor.executorId, this.repositorySha);
+        if (executor.authorizationRef !== "codex-cloud:" + challenge ||
+            !evidence.proofs.some(proof => validProof(proof, executor.executorId, challenge, this.repositorySha, now, maximumEnrollmentAgeMs))) return null;
       }
       return plan.fingerprint === evidence.authority.requestFingerprint ? evidence.authority : null;
     } catch { return null; }

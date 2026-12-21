@@ -176,7 +176,7 @@ test("initial production authority bootstrap is atomic, serialized, exact and se
       "0063z_piper_internal_voice_receipts",
       "0068_supertonic_f1_voice_receipts",
       "0069_specialist_workflow_scope",
-      "0074_academy_codex_verified_admission",
+      "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission",
     ]);
     assert.ok(detailsMigration?.checksum);
     await pool.query("UPDATE schema_migrations SET checksum=repeat('0',64) WHERE name=$1", [detailsMigration.name]);

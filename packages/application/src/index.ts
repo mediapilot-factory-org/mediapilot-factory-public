@@ -1404,6 +1404,7 @@ export * from "./channel-provisioning/channel-private-test.js";
 export * from "./channel-provisioning/channel-private-test-fixture.js";
 
 export * from "./workflow/academy-pilot-admission.js";
+export * from "./academy/academy-exam.js";
 export * from "./workflow/academy-pilot-progression.js";
 
 export { RecoverAcademyPilotProgression, type AcademyPilotProgressionRecoveryRepository } from "./workflow/recover-academy-pilot-progression.js";
