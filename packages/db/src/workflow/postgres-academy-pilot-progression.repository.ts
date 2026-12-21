@@ -108,6 +108,17 @@ export async function progressAcademyPilotWithinTransaction(
   });
   const checkExpiry=async()=>{if((await now(client)).getTime()>=Date.parse(plan.expiresAt)) return denied("AUTHORITY_EXPIRED");};
   await checkExpiry();
+  // Existing audit log binds the exact draft and rejected review to the next
+  // step. Do not overwrite the original immutable step input. Consumption and
+  // verification of this evidence by the executor fence remain separate work.
+  const audit=await client.query(
+    `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
+      VALUES(gen_random_uuid(),$1,'SYSTEM','scheduler','ACADEMY_M0_PROGRESSED','WORKFLOW_RUN',$2,$3,$4::jsonb)
+      RETURNING id`,[run.workspace_id,run.id,request.correlationId,{
+        schemaVersion:"academy-m0-progression.v1",requestFingerprint:plan.fingerprint,
+        fromStage:run.current_stage,decision,
+      }]);
+  if(audit.rowCount!==1) return denied("AUDIT_CONFLICT");
   if(decision.outcome==="QUEUE_NEXT"){
     const job=decision.job;
     const transitioned=await client.query(
@@ -138,17 +149,6 @@ export async function progressAcademyPilotWithinTransaction(
       [run.id,run.current_stage,decision.workflowStatus]);
     if(finished.rowCount!==1) return denied("FINAL_STATE_CONFLICT");
   }
-  // Existing audit log binds the exact draft and rejected review to the next
-  // step. Do not overwrite the original immutable step input. Consumption and
-  // verification of this evidence by the executor fence remain separate work.
-  const audit=await client.query(
-    `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
-      VALUES(gen_random_uuid(),$1,'SYSTEM','scheduler','ACADEMY_M0_PROGRESSED','WORKFLOW_RUN',$2,$3,$4::jsonb)
-      RETURNING id`,[run.workspace_id,run.id,request.correlationId,{
-        schemaVersion:"academy-m0-progression.v1",requestFingerprint:plan.fingerprint,
-        fromStage:run.current_stage,decision,
-      }]);
-  if(audit.rowCount!==1) return denied("AUDIT_CONFLICT");
   await checkExpiry();
   return decision;
 }

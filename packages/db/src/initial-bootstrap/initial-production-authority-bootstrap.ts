@@ -98,6 +98,7 @@ const requiredMigrationChecksums: Readonly<Record<string, string>> = Object.free
   "0063z_piper_internal_voice_receipts": "6699846dfffb38b7b661a9f660c064eff0b963eec17627efc343090d233acc42",
   "0068_supertonic_f1_voice_receipts": "ef6dcc291e3e842b9e1832232a7a6098f4484f5fd1e5ffd864f867021a874c3e",
   "0069_specialist_workflow_scope": "1d1804ce81406654737394c8904d423deb49119707843e693f8bbe56f29ad65d",
+  "0074_academy_codex_verified_admission": "59355ebb845a1e007aae59b909e0f96d6eed2bae3ca307674d9bcf7783819838",
 });
 
 // The migration runner hashes the checked-out bytes. Both exact Git/LF and
@@ -168,6 +169,7 @@ const canonicalLfMigrationChecksums: Readonly<Record<string, string>> = Object.f
   "0063z_piper_internal_voice_receipts": "323ef53789fb929d91e74c15b810aa2d882c9bae6617f1df97ecbedafaeb627e",
   "0068_supertonic_f1_voice_receipts": "535cf10d1ac99aefeefd9eda6828a643e73172616039f8699d287239290557b8",
   "0069_specialist_workflow_scope": "f3d3e2ddfb6889b5be98771b6776bb3e59abd8676b00b6523e035f370956dd79",
+  "0074_academy_codex_verified_admission": "ce3d72f2cf849e49b12e8d1f89b22c8c49425cd0a3d51fd1a50c30d20c919a36",
 });
 
 const bootstrapTableCounts: Readonly<Record<string, number>> = Object.freeze({

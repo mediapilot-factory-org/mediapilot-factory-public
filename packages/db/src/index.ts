@@ -313,4 +313,9 @@ export { PostgresChannelProvisioningRepository } from "./channel-provisioning/po
 export { PostgresChannelPrivateTestRepository } from "./channel-provisioning/postgres-channel-private-test.repository.js";
 
 export { PostgresAcademyPilotProgressionRepository } from "./workflow/postgres-academy-pilot-progression.repository.js";
+export { PostgresAcademyPilotAdmissionRepository } from "./workflow/postgres-academy-pilot-admission.repository.js";
 export type { AcademyPilotTransactionAuthority } from "./workflow/postgres-academy-pilot-admission.repository.js";
+
+export * from "./workflow/postgres-codex-cloud-academy-authority.js";
+
+export * from "./workflow/postgres-codex-cloud-specialist-executor.js";

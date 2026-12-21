@@ -27,7 +27,7 @@ async function dbNow(client:Pick<PoolClient,"query">):Promise<Date> {
   if (!(now instanceof Date) || !Number.isFinite(now.getTime())) return denied("DATABASE_TIME_UNAVAILABLE");
   return now;
 }
-function stepInput(plan:AcademyPilotAdmissionPlan,step:AcademyPilotAdmissionPlan["stepRuns"][number]) {
+export function academyPilotStepInput(plan:AcademyPilotAdmissionPlan,step:AcademyPilotAdmissionPlan["stepRuns"][number]) {
   return {
     schemaVersion:"academy-m0-step-input.v1",scope:plan.scope,
     missionId:step.id,workflowRunId:plan.workflowRunId,stepRunId:step.id,stepKey:step.stepKey,
@@ -108,7 +108,7 @@ export async function admitAcademyPilotWithinTransaction(
       const match=await client.query(
         `SELECT id FROM step_runs WHERE id=$1 AND workflow_run_id=$2 AND step_key=$3
           AND max_attempts=$4 AND input_ref=$5::jsonb`,
-        [step.id,plan.workflowRunId,step.stepKey,step.maxAttempts,stepInput(plan,step)]);
+        [step.id,plan.workflowRunId,step.stepKey,step.maxAttempts,academyPilotStepInput(plan,step)]);
       if(match.rowCount!==1) return denied("REQUEST_CONFLICT");
     }
     const job=await client.query(
@@ -128,19 +128,19 @@ export async function admitAcademyPilotWithinTransaction(
     await client.query(
       `INSERT INTO step_runs(id,workflow_run_id,step_key,status,max_attempts,max_manual_retries,input_ref)
         VALUES($1,$2,$3,$4,$5,0,$6::jsonb)`,
-      [step.id,plan.workflowRunId,step.stepKey,step.status,step.maxAttempts,stepInput(plan,step)]);
+      [step.id,plan.workflowRunId,step.stepKey,step.status,step.maxAttempts,academyPilotStepInput(plan,step)]);
   }
   await client.query(
     `INSERT INTO job_attempts(id,step_run_id,job_id,queue_name,attempt_number,status,recovery_policy,job_payload)
       VALUES(gen_random_uuid(),$1,$2,$3,1,'QUEUED','RECONCILE_BEFORE_REPLAY',$4::jsonb)`,
     [plan.initialJob.stepRunId,plan.initialJob.jobId,academyPilotStepQueue,plan.initialJob]);
   await client.query(
-    "UPDATE workflow_runs SET status='RUNNING',current_stage=$2,started_at=now(),version=version+1 WHERE id=$1",
-    [plan.workflowRunId,plan.initialJob.stepKey]);
-  await client.query(
     `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
       VALUES(gen_random_uuid(),$1,'USER',$2,'ACADEMY_M0_ADMITTED','WORKFLOW_RUN',$3,$4,$5::jsonb)`,
     [request.workspaceId,request.requestedBy,plan.workflowRunId,request.correlationId,summary(plan)]);
+  await client.query(
+    "UPDATE workflow_runs SET status='RUNNING',current_stage=$2,started_at=now(),version=version+1 WHERE id=$1",
+    [plan.workflowRunId,plan.initialJob.stepKey]);
   if((await dbNow(client)).getTime()>=Date.parse(plan.expiresAt)) return denied("AUTHORITY_EXPIRED");
   return {workflowRunId:plan.workflowRunId,created:true};
 }
