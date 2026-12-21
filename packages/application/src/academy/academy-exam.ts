@@ -25,7 +25,7 @@ const examReviewers = {
   ATHENA: ["GOVERNANCE_EVALUATOR", "OPERATIONS_EVALUATOR"],
 } as const;
 export type AcademyExamCandidate = keyof typeof examReviewers;
-export type AcademyExamId = `${AcademyExamCandidate}-${"A" | "B"}`;
+export type AcademyExamId = `${AcademyExamCandidate}-${"A" | "B" | "DEMO"}`;
 export type AcademyExamRole = AcademyExamCandidate | (typeof examReviewers)[AcademyExamCandidate][number];
 export interface AcademyExamRequest {
   readonly requestId: string;
@@ -60,7 +60,7 @@ export interface AcademyExamAuthority {
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/u;
 const sha = /^[a-f0-9]{64}$/u;
 const id = /^[A-Za-z0-9._:-]{1,128}$/u;
-const examIds = (Object.keys(examReviewers) as AcademyExamCandidate[]).flatMap(role => [ `${role}-A`, `${role}-B` ] as const);
+const examIds = (Object.keys(examReviewers) as AcademyExamCandidate[]).flatMap(role => [ `${role}-A`, `${role}-B`, `${role}-DEMO` ] as const);
 const stepKeys = ["specialist.execute", "specialist.review", "specialist.recheck"] as const;
 
 function deny(reason: string): never {
@@ -73,7 +73,7 @@ function digest(value: unknown): string {
 
 export function academyExamRoles(examId: AcademyExamId): readonly AcademyExamRole[] {
   if (!examIds.includes(examId)) return deny("EXAM_ID");
-  const candidate = examId.slice(0, -2) as AcademyExamCandidate;
+  const candidate = examId.slice(0, examId.lastIndexOf("-")) as AcademyExamCandidate;
   return [candidate, ...examReviewers[candidate]];
 }
 

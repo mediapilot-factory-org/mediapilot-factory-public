@@ -267,11 +267,12 @@ export class PostgresAcademyExamRepository implements SpecialistStepAuthority {
       const decision = decideAcademyExam(candidate.receipt.artifactSha256, plan, assessments);
       await client.query(
         `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
-         VALUES(gen_random_uuid(),$1,'SYSTEM','scheduler','ACADEMY_EXAM_GRADED','WORKFLOW_RUN',$2,$3,$4::jsonb)`,
+         VALUES(gen_random_uuid(),$1,'SYSTEM','scheduler',$5,'WORKFLOW_RUN',$2,$3,$4::jsonb)`,
         [request.workspaceId, request.requestId, request.correlationId, {examId: request.examId,
           fingerprint: plan.fingerprint, candidateArtifactSha256: candidate.receipt.artifactSha256, decision,
           assessments: evidence.slice(1).map(item => ({roleId: item.binding.roleId, artifactSha256: item.receipt.artifactSha256,
-            attemptId: item.binding.attemptId, executionId: item.receipt.executionId}))}]);
+            attemptId: item.binding.attemptId, executionId: item.receipt.executionId}))},
+          request.examId.endsWith("-DEMO") ? "ACADEMY_DEMO_GRADED" : "ACADEMY_EXAM_GRADED"]);
       await client.query("UPDATE workflow_runs SET status=$2,finished_at=now(),version=version+1 WHERE id=$1",
         [request.requestId, decision.status === "PASSED" ? "SUCCEEDED" : "FAILED"]);
       return {status: "GRADED" as const, decision};

@@ -169,6 +169,7 @@ test("exact blocked render.video continuation persists authority and queues atte
     assert.equal((await pool.query("SELECT count(*)::int n FROM job_attempts WHERE step_run_id=$1",[ids.step])).rows[0].n,4);
     assert.equal((await pool.query("SELECT count(*)::int n FROM audit_logs WHERE resource_id=$1 AND action='RENDER_VIDEO_CONTINUATION_AUTHORIZED'",[ids.step])).rows[0].n,1);
     await assert.rejects(repository.continueAfterFix({...request,reason:"Contradictory continuation authority"}));
+    assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0079_academy_isolated_business_demo");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0078_academy_collective_exam_admission");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0077_academy_audiovisual_exam_admission");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0076_academy_vps_attestation_provider");
@@ -257,6 +258,7 @@ test("exact subtitle continuation converges under concurrency and queues only at
     await assert.rejects(pool.query("UPDATE render_video_subtitle_continuations SET use_count=0 WHERE step_run_id=$1",[ids.step]),/immutable/i);
     await assert.rejects(pool.query("DELETE FROM render_video_subtitle_continuations WHERE step_run_id=$1",[ids.step]),/immutable/i);
     await assert.rejects(pool.query("TRUNCATE render_video_subtitle_continuations"),/immutable/i);
+    assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0079_academy_isolated_business_demo");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0078_academy_collective_exam_admission");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0077_academy_audiovisual_exam_admission");
     assert.equal((await runMigrations({connectionString,direction:"down"})).rolledBack, "0076_academy_vps_attestation_provider");
@@ -464,6 +466,8 @@ test("0035 grants exactly one final generic manual retry after Attempt 5 AudioMi
       recovery_policy: "AUTOMATIC",
     });
 
+    assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0079_academy_isolated_business_demo");
+
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0078_academy_collective_exam_admission");
 
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0077_academy_audiovisual_exam_admission");
@@ -580,6 +584,7 @@ test("0036 grants exactly one final generic retry after Attempt 6 warning-accept
     assert.equal(before0036.max_manual_retries, 2);
     assert.equal(before0036.reconciled_replay_count, 3);
     assert.equal(before0036.error_code, "AUDIO_MIX_OUTPUT_INVALID");
+    assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0079_academy_isolated_business_demo");
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0078_academy_collective_exam_admission");
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0077_academy_audiovisual_exam_admission");
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0076_academy_vps_attestation_provider");
@@ -644,7 +649,7 @@ assert.equal(
     );
     assert.deepEqual(
       (await runMigrations({ connectionString, direction: "up" })).applied,
-      ["0036_s10bis019_warning_acceptance_retry_budget", "0037_s10bis019_subtitle_timeout_retry_budget", "0038_s10bis019_subtitle_stderr_retry_budget", "0039_s10bis019_subtitle_fontselect_retry_budget", "0040_template_only_rights_evidence", "0041_s10bis019_quality_retry_after_rights_schema", "0042_platform_connections_oauth_tokens", "0043_youtube_channel_verification", "0044_youtube_resumable_upload_sessions", "0045_publication_attempts", "0046_youtube_video_details", "0047_youtube_analytics", "0048_youtube_quota", "0049_youtube_authorized_data_erasure", "0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission", "0076_academy_vps_attestation_provider", "0077_academy_audiovisual_exam_admission", "0078_academy_collective_exam_admission"],
+      ["0036_s10bis019_warning_acceptance_retry_budget", "0037_s10bis019_subtitle_timeout_retry_budget", "0038_s10bis019_subtitle_stderr_retry_budget", "0039_s10bis019_subtitle_fontselect_retry_budget", "0040_template_only_rights_evidence", "0041_s10bis019_quality_retry_after_rights_schema", "0042_platform_connections_oauth_tokens", "0043_youtube_channel_verification", "0044_youtube_resumable_upload_sessions", "0045_publication_attempts", "0046_youtube_video_details", "0047_youtube_analytics", "0048_youtube_quota", "0049_youtube_authorized_data_erasure", "0050_youtube_approved_upload_v2", "0051_google_readiness_budget", "0052_editorial_dossiers", "0053_editorial_review_decisions", "0054_editorial_browser_auth", "0055_explicit_production_start", "0056_thumbnail_profile_versions", "0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission", "0076_academy_vps_attestation_provider", "0077_academy_audiovisual_exam_admission", "0078_academy_collective_exam_admission", "0079_academy_isolated_business_demo"],
     );
     const budget7 = (await pool.query(
       "SELECT manual_retry_count,max_manual_retries,version FROM step_runs WHERE id=$1",
@@ -666,6 +671,8 @@ assert.equal(
       [ids.step],
     )).rows[0];
     assert.deepEqual(attempt7, { attempt_number: 7, status: "QUEUED", recovery_policy: "AUTOMATIC" });
+
+    assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0079_academy_isolated_business_demo");
 
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0078_academy_collective_exam_admission");
 
@@ -862,6 +869,8 @@ test("0037 grants exactly one final generic retry after Attempt 7 subtitle burn 
       [ids.step],
     )).rows[0];
     assert.deepEqual(attempt8, { attempt_number: 8, status: "QUEUED", recovery_policy: "AUTOMATIC" });
+
+    assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0079_academy_isolated_business_demo");
 
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0078_academy_collective_exam_admission");
 
@@ -1161,6 +1170,7 @@ test("0038 and 0039 each grant only their exact S10BIS-019 subtitle retry budget
       "UPDATE workflow_runs SET status='SUCCEEDED', finished_at=now() WHERE id=$1",
       [ids.workflow],
     );
+    assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0079_academy_isolated_business_demo");
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0078_academy_collective_exam_admission");
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0077_academy_audiovisual_exam_admission");
     assert.equal((await runMigrations({ connectionString, direction: "down" })).rolledBack, "0076_academy_vps_attestation_provider");
