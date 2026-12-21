@@ -101,6 +101,7 @@ const requiredMigrationChecksums: Readonly<Record<string, string>> = Object.free
   "0074_academy_codex_verified_admission": "59355ebb845a1e007aae59b909e0f96d6eed2bae3ca307674d9bcf7783819838",
   "0075_academy_official_exam_admission": "589770603808cda568c0b2028af1010e1e917f3480cda6c9ca73f7e2d5d63ba6",
   "0076_academy_vps_attestation_provider": "8b4d13f77ffde11d525e6958b91c0eac10faacd53e2910ea7a5b1988f9379d89",
+  "0077_academy_audiovisual_exam_admission": "c99bdfa6b72e5596c5447549bc0e1eb158674c240ac780f4cee1ae842efc6103",
 });
 
 // The migration runner hashes the checked-out bytes. Both exact Git/LF and
@@ -174,6 +175,7 @@ const canonicalLfMigrationChecksums: Readonly<Record<string, string>> = Object.f
   "0074_academy_codex_verified_admission": "ce3d72f2cf849e49b12e8d1f89b22c8c49425cd0a3d51fd1a50c30d20c919a36",
   "0075_academy_official_exam_admission": "589770603808cda568c0b2028af1010e1e917f3480cda6c9ca73f7e2d5d63ba6",
   "0076_academy_vps_attestation_provider": "8b4d13f77ffde11d525e6958b91c0eac10faacd53e2910ea7a5b1988f9379d89",
+  "0077_academy_audiovisual_exam_admission": "c99bdfa6b72e5596c5447549bc0e1eb158674c240ac780f4cee1ae842efc6103",
 });
 
 const bootstrapTableCounts: Readonly<Record<string, number>> = Object.freeze({

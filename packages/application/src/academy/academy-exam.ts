@@ -7,8 +7,8 @@ import { academyPilotMandateVersion, academyPilotStepQueue } from "../workflow/a
 export const academyExamVersion = "academy-v1.0.0";
 export const academyExamInputVersion = "academy-exam-v1";
 export const academyExamPassingHundredths = 9500;
-export type AcademyExamId = "PENELOPE-A" | "PENELOPE-B" | "OSCAR-A" | "OSCAR-B";
-export type AcademyExamRole = "PENELOPE" | "OSCAR" | "ATHENA" | "EDITORIAL_EVALUATOR";
+export type AcademyExamId = "PENELOPE-A" | "PENELOPE-B" | "OSCAR-A" | "OSCAR-B" | "ORPHEE-A" | "ORPHEE-B" | "JUSTICE-A" | "JUSTICE-B";
+export type AcademyExamRole = "PENELOPE" | "OSCAR" | "ATHENA" | "EDITORIAL_EVALUATOR" | "ORPHEE" | "JUSTICE" | "AUDIOVISUAL_EVALUATOR";
 
 export interface AcademyExamRequest {
   readonly requestId: string;
@@ -43,7 +43,7 @@ export interface AcademyExamAuthority {
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/u;
 const sha = /^[a-f0-9]{64}$/u;
 const id = /^[A-Za-z0-9._:-]{1,128}$/u;
-const examIds = ["PENELOPE-A", "PENELOPE-B", "OSCAR-A", "OSCAR-B"] as const;
+const examIds = ["PENELOPE-A", "PENELOPE-B", "OSCAR-A", "OSCAR-B", "ORPHEE-A", "ORPHEE-B", "JUSTICE-A", "JUSTICE-B"] as const;
 const stepKeys = ["specialist.execute", "specialist.review", "specialist.recheck"] as const;
 
 function deny(reason: string): never {
@@ -56,9 +56,10 @@ function digest(value: unknown): string {
 
 export function academyExamRoles(examId: AcademyExamId): readonly AcademyExamRole[] {
   if (!examIds.includes(examId)) return deny("EXAM_ID");
-  return examId.startsWith("PENELOPE")
-    ? ["PENELOPE", "OSCAR"]
-    : ["OSCAR", "ATHENA", "EDITORIAL_EVALUATOR"];
+  if (examId.startsWith("PENELOPE")) return ["PENELOPE", "OSCAR"];
+  if (examId.startsWith("OSCAR")) return ["OSCAR", "ATHENA", "EDITORIAL_EVALUATOR"];
+  if (examId.startsWith("ORPHEE")) return ["ORPHEE", "JUSTICE"];
+  return ["JUSTICE", "ATHENA", "AUDIOVISUAL_EVALUATOR"];
 }
 
 export function academyExamFingerprint(request: AcademyExamRequest): string {

@@ -76,3 +76,11 @@ test("independent signed authorizations bind all exam roles, sessions, packet an
   assert.equal(verifier.examAdmission(envelope({...data,proofs:[proof[0],proof[0],proof[2]]}),request,now),null);
   assert.equal(verifier.admission(envelope(data),request as never,now),null);
 });
+
+test("audiovisual examinations preserve separate mandate and independent reviewer bindings", () => {
+  const orphee=fixture("ORPHEE-A"), justice=fixture("JUSTICE-B");
+  assert.deepEqual(prepareAcademyExam(orphee.request,orphee.authority,now).steps.map(step=>step.inputRef.roleId),["ORPHEE","JUSTICE"]);
+  assert.deepEqual(prepareAcademyExam(justice.request,justice.authority,now).steps.map(step=>step.inputRef.roleId),["JUSTICE","ATHENA","AUDIOVISUAL_EVALUATOR"]);
+  assert.throws(()=>prepareAcademyExam(justice.request,{...justice.authority,executors:justice.authority.executors.slice(0,2)},now),/AUTHORITY/);
+  assert.throws(()=>prepareAcademyExam(orphee.request,{...orphee.authority,executors:orphee.authority.executors.map((executor,index)=>index===1?{...executor,roleId:"OSCAR"}:executor)},now),/EXECUTOR/);
+});
