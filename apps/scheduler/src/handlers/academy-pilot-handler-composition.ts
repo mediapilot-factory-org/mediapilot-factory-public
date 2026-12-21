@@ -1,10 +1,11 @@
 import {
   academyPilotWorkflowV1,
   AttestedSpecialistStepHandler,
+  CodexCloudAttestationVerifier,
   type SpecialistExecutor,
   type SpecialistStepAuthority,
 } from "@mediapilot/application";
-import { PostgresSpecialistStepAuthority } from "@mediapilot/db";
+import { PostgresSpecialistStepAuthority, PostgresCodexCloudAcademyAuthority, PostgresCodexCloudSpecialistExecutor } from "@mediapilot/db";
 import {
   StepJobHandlerRegistry,
   type StepJobHandlerRegistration,
@@ -40,4 +41,21 @@ export function createCandidateAcademyPilotStepRegistry(
       ),
     }));
   return new StepJobHandlerRegistry([...production,...academy]);
+}
+
+/** Explicit qualification composition using the common worker and signed
+ * Codex Cloud authority. The trust key and reference SHA must come from the
+ * private operator configuration. Construction does not activate LIVE. */
+export function createCodexCloudAcademyPilotStepRegistry(
+  production: readonly StepJobHandlerRegistration[],
+  input: {
+    readonly pool: ConstructorParameters<typeof PostgresCodexCloudSpecialistExecutor>[0];
+    readonly publicKey: string;
+    readonly repositorySha: string;
+  },
+) {
+  const verifier = new CodexCloudAttestationVerifier(input.publicKey,input.repositorySha);
+  const authority = new PostgresCodexCloudAcademyAuthority(input.pool,verifier);
+  const executor = new PostgresCodexCloudSpecialistExecutor(input.pool,verifier,input.repositorySha);
+  return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor}),authority};
 }
