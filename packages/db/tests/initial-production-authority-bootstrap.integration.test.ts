@@ -164,9 +164,9 @@ test("initial production authority bootstrap is atomic, serialized, exact and se
     pool = createDatabasePool({ connectionString: url, maxConnections: 4 });
 
     const migrationLedger = await pool.query<{ name: string; checksum: string }>("SELECT name,checksum FROM schema_migrations ORDER BY name");
-    assert.equal(migrationLedger.rowCount, 66);
+    assert.equal(migrationLedger.rowCount, 67);
     const detailsMigration = migrationLedger.rows.at(-1);
-    assert.deepEqual(migrationLedger.rows.slice(-10).map((row) => row.name), [
+    assert.deepEqual(migrationLedger.rows.slice(-11).map((row) => row.name), [
       "0057_production_start_successors",
       "0058_editorial_dossier_revisions",
       "0059_youtube_oauth_audit_expiry",
@@ -176,7 +176,7 @@ test("initial production authority bootstrap is atomic, serialized, exact and se
       "0063z_piper_internal_voice_receipts",
       "0068_supertonic_f1_voice_receipts",
       "0069_specialist_workflow_scope",
-      "0074_academy_codex_verified_admission",
+      "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission",
     ]);
     assert.ok(detailsMigration?.checksum);
     await pool.query("UPDATE schema_migrations SET checksum=repeat('0',64) WHERE name=$1", [detailsMigration.name]);

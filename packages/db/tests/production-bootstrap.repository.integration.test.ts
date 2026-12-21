@@ -863,7 +863,7 @@ test("approval and kickoff receipt alone cannot bootstrap or enqueue; explicit a
  };
  const evidenceCheck=await readEvidenceCheck();
  assert.match(evidenceCheck,/1048576/u);
- const migrations=["0055_explicit_production_start","0056_thumbnail_profile_versions","0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"];
+ const migrations=["0055_explicit_production_start","0056_thumbnail_profile_versions","0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"];
  for(const name of migrations.toReversed()) {
   assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,name);
   if(name==="0057_production_start_successors")assert.equal(await readEvidenceCheck(),evidenceCheck.replace("1048576","262144"));
@@ -872,6 +872,7 @@ test("approval and kickoff receipt alone cannot bootstrap or enqueue; explicit a
  assert.equal(await readEvidenceCheck(),evidenceCheck);
  assert.deepEqual((await pool.query("SELECT to_jsonb(r) snapshot FROM story_approved_kickoff_receipts r WHERE id=$1",[receiptId])).rows[0].snapshot,before);
  const command=await authorizeProductionStartFixture(pool,receiptId);
+ assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
@@ -959,6 +960,7 @@ async function proveApprovedStorySuccessor(revision: boolean): Promise<void> {
  }
  const command=await authorizeProductionStartFixture(pool,receiptId,true,prompt.version.id,undefined,storyboardJson);
  assert.equal((await pool.query("SELECT count(*)::int n FROM story_approved_kickoff_receipts WHERE previous_kickoff_receipt_id IS NOT NULL")).rows[0].n,0);
+ assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
@@ -969,7 +971,7 @@ async function proveApprovedStorySuccessor(revision: boolean): Promise<void> {
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0059_youtube_oauth_audit_expiry");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0058_editorial_dossier_revisions");
  await assert.rejects(runMigrations({connectionString:requiredDatabaseUrl,direction:"down"}),/Cannot remove durable explicit storyboard start evidence/u);
- assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+ assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
  assert.equal((await pool.query("SELECT evidence#>>'{command,storyboardJson}' storyboard FROM production_start_authorizations WHERE kickoff_receipt_id=$1",[receiptId])).rows[0].storyboard,storyboardJson);
  const {BootstrapS11PrivateProduction,S11_UPLOAD_WORKFLOW_AUTHORITY_V2}=await import("@mediapilot/application");
  const {PostgresEditorialDossierRepository,PostgresProductionStartRepository,publishYoutubeLongformS11PrivateWorkflowV1}=await import("../src/index.js");
@@ -1095,6 +1097,7 @@ async function proveApprovedStorySuccessor(revision: boolean): Promise<void> {
  assert.equal((await pool.query("SELECT count(*)::int n FROM audit_logs WHERE action='PRODUCTION_START_AUTHORIZED' AND after_summary->>'previousKickoffReceiptId'=$1",[receiptId])).rows[0].n,1);
  await assert.rejects(start.authorize({...repeat,commandId:randomUUID()},actor),(error:unknown)=>error instanceof DomainError&&error.code==="PRODUCTION_START_CONFLICT");
  await assert.rejects(preS11.execute({kickoffReceiptId:authorized.kickoffReceiptId}),/S11 v2/);
+ assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
@@ -1105,7 +1108,7 @@ async function proveApprovedStorySuccessor(revision: boolean): Promise<void> {
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0059_youtube_oauth_audit_expiry");
  if(revision) {
   await assert.rejects(runMigrations({connectionString:requiredDatabaseUrl,direction:"down"}),/durable editorial revision successor evidence/);
-  assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+  assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
  } else {
   assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0058_editorial_dossier_revisions");
   await assert.rejects(runMigrations({connectionString:requiredDatabaseUrl,direction:"down"}),/successor kickoff evidence/);
@@ -1488,19 +1491,21 @@ for (const provider of ["PIPER", "SUPERTONIC"] as const) test(provider + " quali
       });
       assert.equal(replay?.reconciledSupertonicReceiptId, dispatch.value);
       assert.equal((await reconciliation.reconcile(afterGenerationLeaseExpiry)).outcome, "AUTHORIZED");
+      assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0075_academy_official_exam_admission");
       assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
       assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
       await assert.rejects(runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" }), /refuses to remove frozen Supertonic authority or consumption receipts/);
-      assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, ["0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+      assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, ["0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
       return;
     }
+    assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0075_academy_official_exam_admission");
     assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0074_academy_codex_verified_admission");
     assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0069_specialist_workflow_scope");
     try {
       assert.equal((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" })).rolledBack, "0068_supertonic_f1_voice_receipts");
       await assert.rejects(runMigrations({ connectionString: requiredDatabaseUrl, direction: "down" }), /refuses to remove frozen Piper authority or consumption receipts/);
     } finally {
-      assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, ["0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+      assert.deepEqual((await runMigrations({ connectionString: requiredDatabaseUrl, direction: "up" })).applied, ["0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
     }
 
     await setVoice("piper-siwis-fr-v1");
@@ -1559,6 +1564,7 @@ test("legacy start authorization without a thumbnail reference remains byte-for-
  const before=(await pool.query("SELECT to_jsonb(a) AS value FROM production_start_authorizations a WHERE kickoff_receipt_id=$1",[receiptId])).rows[0].value;
  assert.equal((await new PostgresProductionStartRepository(pool).authorize(command,actor)).status,"EXISTING");
  assert.deepEqual((await pool.query("SELECT to_jsonb(a) AS value FROM production_start_authorizations a WHERE kickoff_receipt_id=$1",[receiptId])).rows[0].value,before);
+ assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0075_academy_official_exam_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0074_academy_codex_verified_admission");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0069_specialist_workflow_scope");
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0068_supertonic_f1_voice_receipts");
@@ -1572,5 +1578,5 @@ test("legacy start authorization without a thumbnail reference remains byte-for-
  assert.equal((await runMigrations({connectionString:requiredDatabaseUrl,direction:"down"})).rolledBack,"0056_thumbnail_profile_versions");
  await assert.rejects(runMigrations({connectionString:requiredDatabaseUrl,direction:"down"}),/production start evidence/);
  assert.deepEqual((await pool.query("SELECT to_jsonb(a) AS value FROM production_start_authorizations a WHERE kickoff_receipt_id=$1",[receiptId])).rows[0].value,before);
- assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0056_thumbnail_profile_versions","0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission"]);
+ assert.deepEqual((await runMigrations({connectionString:requiredDatabaseUrl,direction:"up"})).applied,["0056_thumbnail_profile_versions","0057_production_start_successors", "0058_editorial_dossier_revisions", "0059_youtube_oauth_audit_expiry", "0060_cockpit_browser_auth", "0061_channel_provisioning_drafts", "0063_channel_private_test_receipts", "0063z_piper_internal_voice_receipts", "0068_supertonic_f1_voice_receipts", "0069_specialist_workflow_scope", "0074_academy_codex_verified_admission", "0075_academy_official_exam_admission"]);
 });
