@@ -24,6 +24,11 @@ export interface PreS11DagProgressionRecoveryRunnerOptions {
     readonly onResult: (result: RecoverPreS11DagProgressionResult) => void;
     readonly onError: (error: unknown) => void;
   };
+  readonly academyDispatch?: {
+    readonly timeoutMs?: number;
+    readonly execute: (signal: AbortSignal) => Promise<void>;
+    readonly onError: (error: unknown) => void;
+  };
   readonly sleep?: (
     durationMs: number,
     signal: AbortSignal,
@@ -68,6 +73,7 @@ export class PreS11DagProgressionRecoveryRunner {
   }
 
   public async run(signal: AbortSignal): Promise<void> {
+    let dispatchPending: Promise<void> | undefined;
     while (!signal.aborted) {
       try {
         const result = await this.executor.execute({
@@ -86,6 +92,23 @@ export class PreS11DagProgressionRecoveryRunner {
         } catch (error) {
           academy.onError(error);
         }
+      }
+
+      const dispatch = this.options.academyDispatch;
+      if (!signal.aborted && dispatch !== undefined && dispatchPending === undefined) {
+        const timeoutMs = dispatch.timeoutMs ?? 5_000;
+        const deadline = AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]);
+        const completed = new AbortController();
+        dispatchPending = Promise.resolve().then(() => dispatch.execute(deadline)).catch(error => {
+          if (!deadline.aborted) dispatch.onError(error);
+        }).finally(() => {
+          dispatchPending = undefined;
+          completed.abort();
+        });
+        // A stalled controller cannot keep the shared production poll waiting.
+        // Keep its call in flight so the next iteration cannot overlap it.
+        await sleepWithSignal(timeoutMs, AbortSignal.any([deadline, completed.signal]));
+        if (deadline.aborted && !signal.aborted) dispatch.onError(deadline.reason);
       }
 
       if (!signal.aborted) {

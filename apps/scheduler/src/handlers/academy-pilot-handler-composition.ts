@@ -63,6 +63,8 @@ export function createCodexCloudAcademyPilotStepRegistry(
     readonly publicKey: string;
     readonly repositorySha: string;
     readonly vpsPublicKey?: string;
+    readonly includeExamHandlers?: boolean;
+    readonly requireObservedVpsTurn?: boolean;
     readonly privateUpload?: StepJobHandlerRegistration;
   },
 ) {
@@ -71,7 +73,7 @@ export function createCodexCloudAcademyPilotStepRegistry(
   const executor = new PostgresCodexCloudSpecialistExecutor(input.pool,verifier,input.repositorySha);
   const examAuthority = new PostgresAcademyExamRepository(input.pool,verifier);
   if (!input.vpsPublicKey) {
-    return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,examAuthority,
+    return {registry:createCandidateAcademyPilotStepRegistry(production,{pool:input.pool,authority,executor,...(input.includeExamHandlers===false?{}:{examAuthority}),
       ...(input.privateUpload?{privateUpload:input.privateUpload}:{})}),authority,examAuthority};
   }
   if (createPublicKey(input.publicKey).export({format:"der",type:"spki"}).equals(
@@ -80,7 +82,8 @@ export function createCodexCloudAcademyPilotStepRegistry(
   }
   const vpsVerifier=new CodexCloudAttestationVerifier(input.vpsPublicKey,input.repositorySha,"codex-vps");
   const vpsAuthority=new PostgresCodexCloudAcademyAuthority(input.pool,vpsVerifier);
-  const vpsExecutor=new PostgresCodexCloudSpecialistExecutor(input.pool,vpsVerifier,input.repositorySha);
+  const vpsExecutor=new PostgresCodexCloudSpecialistExecutor(input.pool,vpsVerifier,input.repositorySha,undefined,
+    {requireObservedVpsTurn:input.requireObservedVpsTurn===true});
   const vpsExamAuthority=new PostgresAcademyExamRepository(input.pool,vpsVerifier);
   const routeAuthority=(cloud:SpecialistStepAuthority,vps:SpecialistStepAuthority):SpecialistStepAuthority=>({
     resolve: input => typeof input.stepRun.inputRef?.executorId==="string" &&
@@ -94,7 +97,7 @@ export function createCodexCloudAcademyPilotStepRegistry(
   };
   const registry=createCandidateAcademyPilotStepRegistry(production,{
     pool:input.pool,authority:routeAuthority(authority,vpsAuthority),executor:routedExecutor,
-    examAuthority:routeAuthority(examAuthority,vpsExamAuthority),
+    ...(input.includeExamHandlers===false?{}:{examAuthority:routeAuthority(examAuthority,vpsExamAuthority)}),
     ...(input.privateUpload?{privateUpload:input.privateUpload}:{}),
   });
   return {registry,authority,examAuthority,vpsAuthority,vpsExamAuthority,

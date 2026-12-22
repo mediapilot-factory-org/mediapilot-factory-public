@@ -1,3 +1,4 @@
+import { loadAcademyDispatchModule } from "./recovery/academy-codex-dispatch-module.js";
 import { RecoverS11PrivateProductionBootstraps, RecoverS11PrivateDagProgression, S11_PRIVATE_WORKFLOW_AUTHORITY, S11_UPLOAD_WORKFLOW_AUTHORITY_V2, resolveS11UploadWorkflowAuthority } from "@mediapilot/application";
 import { PostgresS11PrivateDagProgressionRepository } from "@mediapilot/db";
 import { createS11PrivateUploadRegistration } from "./youtube/s11-private-workflow-composition.js";
@@ -28,6 +29,7 @@ import {
   PostgresDurableDagProgressionRepository,
   PostgresAcademyPilotProgressionRepository,
   academyRuntimeMigrationNames,
+  PostgresCodexCloudDispatchRepository,
   assertAcademyRuntimeMigrationLedger,
   PostgresOutboxRepository,
   PostgresProductionBootstrapRepository,
@@ -87,6 +89,7 @@ import {
 import {
   PreS11DagProgressionRecoveryRunner,
 } from "./recovery/pre-s11-dag-progression-recovery-runner.js";
+import { createAcademyCodexDispatchIteration, type AuthenticatedAcademyDispatchController } from "./recovery/academy-codex-dispatch.js";
 import { createCollectiveAcademyRecoveryExecutor } from "./recovery/academy-pilot-recovery-composition.js";
 import { createCodexCloudAcademyPilotStepRegistry } from "./handlers/academy-pilot-handler-composition.js";
 import {
@@ -136,9 +139,18 @@ async function commandReady(command: string, args: readonly string[]): Promise<v
   });
 }
 
-async function main(): Promise<void> {
-  const config =
-    loadSchedulerConfig();
+export async function runScheduler(options: {
+  readonly academyDispatchController?: AuthenticatedAcademyDispatchController;
+} = {}): Promise<void> {
+  const dispatchEnabled = parseSchedulerBooleanEnvironmentFlag(
+    "MEDIAPILOT_ACADEMY_AUTONOMOUS_DISPATCH_ENABLED", process.env.MEDIAPILOT_ACADEMY_AUTONOMOUS_DISPATCH_ENABLED,
+  );
+  const controller = dispatchEnabled ? options.academyDispatchController : undefined;
+  const modulePath = dispatchEnabled ? process.env.MEDIAPILOT_ACADEMY_DISPATCH_MODULE_PATH : undefined;
+  if (dispatchEnabled && !controller && !modulePath) throw new Error("ACADEMY_DISPATCH_AUTHENTICATED_CONTROLLER_REQUIRED");
+  if (controller && modulePath) throw new Error("ACADEMY_DISPATCH_CONTROLLER_CONFLICT");
+  const config = loadSchedulerConfig();
+  if (dispatchEnabled && !config.academyRuntime) throw new Error("ACADEMY_DISPATCH_RUNTIME_REQUIRED");
 
   const pool =
     createDatabasePool({
@@ -150,6 +162,18 @@ async function main(): Promise<void> {
     const ledger=await pool.query<{name:string;checksum:string}>(
       "SELECT name,checksum FROM schema_migrations WHERE name=ANY($1::text[])",[academyRuntimeMigrationNames]);
     assertAcademyRuntimeMigrationLedger(ledger.rows);
+  }
+
+  let productionAcademyDispatch: ((signal: AbortSignal) => Promise<void>) | undefined;
+  if (modulePath && config.academyRuntime) {
+    try {
+      const module = await loadAcademyDispatchModule(modulePath);
+      productionAcademyDispatch = await module.createAcademyDispatchIteration({pool, ...config.academyRuntime});
+      if (typeof productionAcademyDispatch !== "function") throw new Error("ACADEMY_DISPATCH_MODULE_INVALID");
+    } catch (error) {
+      await pool.end();
+      throw error;
+    }
   }
 
   const privateTestExecutor = parseSchedulerBooleanEnvironmentFlag(
@@ -187,12 +211,14 @@ async function main(): Promise<void> {
   const preS11ProductionStepHandlers: readonly StepJobHandlerRegistration[] = privateUploadRegistration
     ? Object.freeze([...productionRuntime.handlers,privateUploadRegistration]) : productionRuntime.handlers;
   const academyRuntime=config.academyRuntime?createCodexCloudAcademyPilotStepRegistry(productionRuntime.handlers,{
-    pool,...config.academyRuntime,...(privateUploadRegistration?{privateUpload:privateUploadRegistration}:{}),
+    pool,...config.academyRuntime,includeExamHandlers:!modulePath,requireObservedVpsTurn:!!modulePath,
+    ...(privateUploadRegistration?{privateUpload:privateUploadRegistration}:{}),
   }):undefined;
   if(academyRuntime && (!academyRuntime.transactionAuthority||!academyRuntime.vpsExamAuthority)) {
     throw new Error("ACADEMY_RUNTIME_SHARED_AUTHORITY_REQUIRED");
   }
-  const academyRecovery=academyRuntime?.transactionAuthority && academyRuntime.vpsExamAuthority
+  // This initial-dispatch rollout must not resume older Academy batches or exam queues.
+  const academyRecovery=!modulePath && academyRuntime?.transactionAuthority && academyRuntime.vpsExamAuthority
     ? createCollectiveAcademyRecoveryExecutor({
         pilot:new RecoverAcademyPilotProgression(new PostgresAcademyPilotProgressionRepository(pool,academyRuntime.transactionAuthority)),
         cloudExams:academyRuntime.examAuthority,vpsExams:academyRuntime.vpsExamAuthority,
@@ -464,6 +490,18 @@ async function main(): Promise<void> {
           },
           onError:()=>console.error(JSON.stringify({level:"error",message:"Academy progression recovery iteration failed"})),
         }}:{}),
+        ...(productionAcademyDispatch ? {academyDispatch: {
+          execute: productionAcademyDispatch,
+          timeoutMs: 25_000,
+          onError: () => console.error(JSON.stringify({level:"error",message:"Academy dispatch iteration blocked"})),
+        }} : controller && config.academyRuntime ? {academyDispatch: {
+          execute: createAcademyCodexDispatchIteration({
+            repository: new PostgresCodexCloudDispatchRepository(pool, "codex-vps"),
+            controller,
+            repositorySha: config.academyRuntime.repositorySha,
+          }),
+          onError: () => console.error(JSON.stringify({level:"error",message:"Academy dispatch iteration blocked"})),
+        }} : {}),
         onResult: (result) => {
           if (
             result.progressedCount > 0 ||
@@ -885,7 +923,7 @@ async function main(): Promise<void> {
   }
 }
 
-void main().catch(
+if (import.meta.main) void runScheduler().catch(
   (error: unknown) => {
     console.error(
       JSON.stringify({
