@@ -1,4 +1,5 @@
 import { resolveS11UploadWorkflowAuthority } from "@mediapilot/application";
+import { createPublicKey } from "node:crypto";
 import {
   hostname,
 } from "node:os";
@@ -11,6 +12,7 @@ import {
 } from "./bullmq/bullmq-step-job-recovery.publisher.js";
 
 export interface SchedulerConfig {
+  academyRuntime?: AcademyRuntimeConfig;
   s11PrivateWorkflowEnabled: boolean;
   s11UploadWorkflowVersion?: 1 | 2;
   databaseUrl: string;
@@ -41,6 +43,28 @@ export interface SchedulerConfig {
   clamAvHost: string | undefined;
   clamAvPort: number;
   productionRuntime: ProductionRuntimeConfig;
+}
+
+export interface AcademyRuntimeConfig {
+  readonly publicKey: string;
+  readonly vpsPublicKey: string;
+  readonly repositorySha: string;
+}
+
+/** Activation is explicit and requires two independent public trust roots. */
+export function loadAcademyRuntimeConfig(env: NodeJS.ProcessEnv): AcademyRuntimeConfig | undefined {
+  if (!parseSchedulerBooleanEnvironmentFlag("MEDIAPILOT_ACADEMY_RUNTIME_ENABLED",env.MEDIAPILOT_ACADEMY_RUNTIME_ENABLED)) return undefined;
+  const publicKey=env.MEDIAPILOT_ACADEMY_CODEX_CLOUD_PUBLIC_KEY;
+  const vpsPublicKey=env.MEDIAPILOT_ACADEMY_CODEX_VPS_PUBLIC_KEY;
+  const repositorySha=env.MEDIAPILOT_ACADEMY_REPOSITORY_SHA;
+  if(!publicKey?.startsWith("-----BEGIN PUBLIC KEY-----") || !vpsPublicKey?.startsWith("-----BEGIN PUBLIC KEY-----") ||
+     !repositorySha || !/^[a-f0-9]{40}$/u.test(repositorySha)) throw new Error("ACADEMY_RUNTIME_TRUST_CONFIGURATION_INVALID");
+  const cloud=createPublicKey(publicKey),vps=createPublicKey(vpsPublicKey);
+  if(cloud.asymmetricKeyType!=="ed25519"||vps.asymmetricKeyType!=="ed25519"||
+     cloud.export({format:"der",type:"spki"}).equals(vps.export({format:"der",type:"spki"}))) {
+    throw new Error("ACADEMY_RUNTIME_TRUST_CONFIGURATION_INVALID");
+  }
+  return {publicKey,vpsPublicKey,repositorySha};
 }
 
 function readRequiredEnvironment(
@@ -121,6 +145,7 @@ export function parseSchedulerBooleanEnvironmentFlag(
 }
 
 export function loadSchedulerConfig(): SchedulerConfig {
+  const academyRuntime=loadAcademyRuntimeConfig(process.env);
   const selectedS11 = resolveS11UploadWorkflowAuthority(process.env.MEDIAPILOT_S11_UPLOAD_WORKFLOW_VERSION);
   const preS11StepWorkerEnabled = true;
   const directImageInspectionEnabled = parseSchedulerBooleanEnvironmentFlag(
@@ -139,6 +164,7 @@ export function loadSchedulerConfig(): SchedulerConfig {
   ) ?? `${hostname()}:${process.pid}:pre-s11`;
 
   return {
+    ...(academyRuntime?{academyRuntime}:{}),
     s11UploadWorkflowVersion: selectedS11.version === 2 ? 2 : 1,
     s11PrivateWorkflowEnabled: parseSchedulerBooleanEnvironmentFlag("MEDIAPILOT_S11_PRIVATE_WORKFLOW_ENABLED", process.env.MEDIAPILOT_S11_PRIVATE_WORKFLOW_ENABLED),
     databaseUrl:

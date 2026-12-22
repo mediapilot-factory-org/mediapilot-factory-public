@@ -7,9 +7,26 @@ import { academyPilotMandateVersion, academyPilotStepQueue } from "../workflow/a
 export const academyExamVersion = "academy-v1.0.0";
 export const academyExamInputVersion = "academy-exam-v1";
 export const academyExamPassingHundredths = 9500;
-export type AcademyExamId = "PENELOPE-A" | "PENELOPE-B" | "OSCAR-A" | "OSCAR-B";
-export type AcademyExamRole = "PENELOPE" | "OSCAR" | "ATHENA" | "EDITORIAL_EVALUATOR";
-
+const examReviewers = {
+  PENELOPE: ["OSCAR"],
+  OSCAR: ["ATHENA", "EDITORIAL_EVALUATOR"],
+  ORPHEE: ["JUSTICE"],
+  JUSTICE: ["ATHENA", "AUDIOVISUAL_EVALUATOR"],
+  CLIO: ["OSCAR"],
+  HERODOTE: ["OSCAR"],
+  STELLA: ["JUSTICE"],
+  HERMES: ["JUSTICE"],
+  HEPHAISTOS: ["JUSTICE"],
+  IRIS: ["OSCAR", "EDITORIAL_EVALUATOR"],
+  MARCUS: ["ATHENA", "OPERATIONS_EVALUATOR"],
+  APOLLO: ["ATHENA"],
+  // The owner's production authority remains human. These are distinct
+  // pedagogical assessors for the supervisor's official examination.
+  ATHENA: ["GOVERNANCE_EVALUATOR", "OPERATIONS_EVALUATOR"],
+} as const;
+export type AcademyExamCandidate = keyof typeof examReviewers;
+export type AcademyExamId = `${AcademyExamCandidate}-${"A" | "B"}`;
+export type AcademyExamRole = AcademyExamCandidate | (typeof examReviewers)[AcademyExamCandidate][number];
 export interface AcademyExamRequest {
   readonly requestId: string;
   readonly workspaceId: string;
@@ -43,7 +60,7 @@ export interface AcademyExamAuthority {
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/u;
 const sha = /^[a-f0-9]{64}$/u;
 const id = /^[A-Za-z0-9._:-]{1,128}$/u;
-const examIds = ["PENELOPE-A", "PENELOPE-B", "OSCAR-A", "OSCAR-B"] as const;
+const examIds = (Object.keys(examReviewers) as AcademyExamCandidate[]).flatMap(role => [ `${role}-A`, `${role}-B` ] as const);
 const stepKeys = ["specialist.execute", "specialist.review", "specialist.recheck"] as const;
 
 function deny(reason: string): never {
@@ -56,9 +73,8 @@ function digest(value: unknown): string {
 
 export function academyExamRoles(examId: AcademyExamId): readonly AcademyExamRole[] {
   if (!examIds.includes(examId)) return deny("EXAM_ID");
-  return examId.startsWith("PENELOPE")
-    ? ["PENELOPE", "OSCAR"]
-    : ["OSCAR", "ATHENA", "EDITORIAL_EVALUATOR"];
+  const candidate = examId.slice(0, -2) as AcademyExamCandidate;
+  return [candidate, ...examReviewers[candidate]];
 }
 
 export function academyExamFingerprint(request: AcademyExamRequest): string {

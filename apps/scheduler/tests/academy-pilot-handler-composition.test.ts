@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { randomUUID, generateKeyPairSync } from "node:crypto";
 import test from "node:test";
 import {
   academyPilotWorkflowV1,
@@ -8,10 +8,12 @@ import {
 } from "@mediapilot/application";
 import {
   createCandidateAcademyPilotStepRegistry,
+  createCodexCloudAcademyPilotStepRegistry,
   type CandidateAcademyPilotRuntimeInput,
 } from "../src/handlers/academy-pilot-handler-composition.js";
 import { requiredPreS11ProductionStepJobs } from "../src/bullmq/pre-s11-production-step-handler-registry.js";
 import { UnsupportedStepJobHandlerError } from "../src/bullmq/bullmq-pre-s11-step-worker.js";
+import { loadAcademyRuntimeConfig } from "../src/config.js";
 
 const production = requiredPreS11ProductionStepJobs.map(step => ({
   ...step, handler: {async execute(){throw new Error("not executed in route fixture");}},
@@ -79,4 +81,24 @@ test("M0 route rejects a mismatched step key before authority and never falls ba
   assert.match(f.queries[0]!.sql,/workflow\.workflow_scope='SPECIALIST_MISSION'/);
   assert.equal(f.queries[0]!.params[12],"specialist.execute");
   assert.equal(f.executorCalls(),0);
+});
+
+test("permanent runtime is opt-in and requires two separately trusted public keys",()=>{
+  const key=()=>generateKeyPairSync("ed25519").publicKey.export({format:"pem",type:"spki"}).toString();
+  const cloud=key(),vps=key(),sha="a".repeat(40);
+  assert.equal(loadAcademyRuntimeConfig({}),undefined);
+  assert.equal(loadAcademyRuntimeConfig({MEDIAPILOT_ACADEMY_RUNTIME_ENABLED:"false"}),undefined);
+  const env={MEDIAPILOT_ACADEMY_RUNTIME_ENABLED:"true",MEDIAPILOT_ACADEMY_CODEX_CLOUD_PUBLIC_KEY:cloud,
+    MEDIAPILOT_ACADEMY_CODEX_VPS_PUBLIC_KEY:vps,MEDIAPILOT_ACADEMY_REPOSITORY_SHA:sha};
+  assert.deepEqual(loadAcademyRuntimeConfig(env),{publicKey:cloud,vpsPublicKey:vps,repositorySha:sha});
+  assert.throws(()=>loadAcademyRuntimeConfig({MEDIAPILOT_ACADEMY_RUNTIME_ENABLED:"true"}),/TRUST_CONFIGURATION_INVALID/);
+  assert.throws(()=>loadAcademyRuntimeConfig({...env,MEDIAPILOT_ACADEMY_CODEX_VPS_PUBLIC_KEY:cloud}),/TRUST_CONFIGURATION_INVALID/);
+  assert.throws(()=>loadAcademyRuntimeConfig({...env,MEDIAPILOT_ACADEMY_REPOSITORY_SHA:"main"}),/TRUST_CONFIGURATION_INVALID/);
+  const privateUpload={jobType:"platform.upload",stepKey:"platform.upload",handler:production[0]!.handler};
+  const pool={...fixture().input.pool,async connect(){throw new Error("composition must not acquire a connection");}};
+  const runtime=createCodexCloudAcademyPilotStepRegistry(production,{pool,publicKey:cloud,vpsPublicKey:vps,repositorySha:sha,privateUpload});
+  assert.equal(runtime.registry.resolve("platform.upload","platform.upload"),privateUpload.handler);
+  assert.ok(runtime.transactionAuthority&&runtime.vpsExamAuthority);
+  assert.throws(()=>createCodexCloudAcademyPilotStepRegistry(production,{pool,publicKey:cloud,vpsPublicKey:vps,repositorySha:sha,
+    privateUpload:{...privateUpload,stepKey:"wrong"}}),/PRIVATE_UPLOAD_REGISTRATION_INVALID/);
 });

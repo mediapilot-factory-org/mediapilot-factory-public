@@ -28,8 +28,10 @@ export interface CodexCloudCommandProof {
   readonly completedAt: string;
 }
 
+export type CodexExecutionProvider = "codex-cloud" | "codex-vps";
+
 export interface CodexCloudAdmissionEvidence {
-  readonly schemaVersion: "codex-cloud.academy-admission.v1";
+  readonly schemaVersion: `${CodexExecutionProvider}.academy-admission.v1`;
   readonly authority: AcademyPilotAdmissionAuthority;
   readonly proofs: readonly CodexCloudCommandProof[];
   readonly quotaObservedAt: string;
@@ -37,7 +39,7 @@ export interface CodexCloudAdmissionEvidence {
 }
 
 export interface CodexCloudExecutionEvidence {
-  readonly schemaVersion: "codex-cloud.academy-execution.v1";
+  readonly schemaVersion: `${CodexExecutionProvider}.academy-execution.v1`;
   readonly binding: SpecialistStepBinding;
   readonly receipt: SpecialistExecutionReceipt;
   readonly proof: CodexCloudCommandProof;
@@ -47,7 +49,7 @@ export interface CodexCloudExecutionEvidence {
 }
 
 export interface CodexCloudExamAdmissionEvidence {
-  readonly schemaVersion: "codex-cloud.academy-exam-admission.v1";
+  readonly schemaVersion: `${CodexExecutionProvider}.academy-exam-admission.v1`;
   readonly authority: AcademyExamAuthority;
   readonly proofs: readonly CodexCloudCommandProof[];
   readonly quotaObservedAt: string;
@@ -87,8 +89,13 @@ function strictBase64(value: unknown, maximum: number): Buffer | null {
 }
 
 export function codexCloudExecutorId(threadId: string): string {
+  return codexExecutorId("codex-cloud", threadId);
+}
+
+export function codexExecutorId(provider: CodexExecutionProvider, threadId: string): string {
   if (!validId(threadId)) throw new Error("CODEX_CLOUD_THREAD_INVALID");
-  return "codex-cloud:" + threadId;
+  if (provider !== "codex-cloud" && provider !== "codex-vps") throw new Error("CODEX_PROVIDER_INVALID");
+  return provider + ":" + threadId;
 }
 
 export function codexCloudAdmissionChallenge(request: AcademyPilotAdmissionRequest,
@@ -121,10 +128,10 @@ export function codexCloudExecutionChallenge(binding: SpecialistStepBinding, rep
 }
 
 function validProof(proof: CodexCloudCommandProof, executorId: string, challenge: string,
-  repositorySha: string, currentTime: Date, maximumAgeMs: number): boolean {
+  repositorySha: string, currentTime: Date, maximumAgeMs: number, provider: CodexExecutionProvider): boolean {
   if (!proof || !validId(proof.threadId) || !validId(proof.turnId) || !validId(proof.commandId)) return false;
   const completed = timestamp(proof.completedAt);
-  return codexCloudExecutorId(proof.threadId) === executorId && proof.repositorySha === repositorySha &&
+  return codexExecutorId(provider, proof.threadId) === executorId && proof.repositorySha === repositorySha &&
     proof.challengeSha256 === challenge && sha256.test(proof.commandOutputSha256) &&
     completed <= currentTime.getTime() && completed >= currentTime.getTime() - maximumAgeMs;
 }
@@ -134,11 +141,22 @@ function validProof(proof: CodexCloudCommandProof, executorId: string, challenge
  * The issuer must independently verify provider records and included quota. */
 export class CodexCloudAttestationVerifier {
   private readonly key: KeyObject;
-  constructor(publicKey: string | KeyObject, private readonly repositorySha: string) {
+  constructor(publicKey: string | KeyObject, private readonly repositorySha: string,
+    readonly provider: CodexExecutionProvider = "codex-cloud") {
     this.key = typeof publicKey === "string" ? createPublicKey(publicKey) : publicKey;
-    if (this.key.type !== "public" || this.key.asymmetricKeyType !== "ed25519" || !gitSha.test(repositorySha)) {
+    if (this.key.type !== "public" || this.key.asymmetricKeyType !== "ed25519" || !gitSha.test(repositorySha) ||
+        (provider !== "codex-cloud" && provider !== "codex-vps")) {
       throw new Error("CODEX_CLOUD_TRUST_CONFIGURATION_INVALID");
     }
+  }
+
+  get issuer(): string {
+    return this.provider + "-attestor";
+  }
+
+  acceptsExecutor(executorId: string): boolean {
+    return typeof executorId === "string" && executorId.startsWith(this.provider + ":") &&
+      validId(executorId.slice(this.provider.length + 1));
   }
 
   private read<T>(envelope: SignedCodexCloudEvidence, schema: string): T | null {
@@ -154,7 +172,7 @@ export class CodexCloudAttestationVerifier {
 
   admission(envelope: SignedCodexCloudEvidence, request: AcademyPilotAdmissionRequest,
     now: Date): AcademyPilotAdmissionAuthority | null {
-    const evidence = this.read<CodexCloudAdmissionEvidence>(envelope, "codex-cloud.academy-admission.v1");
+    const evidence = this.read<CodexCloudAdmissionEvidence>(envelope, this.provider + ".academy-admission.v1");
     if (!evidence || !freshQuota(evidence.quotaObservedAt, now) || timestamp(evidence.expiresAt) <= now.getTime() ||
         evidence.expiresAt !== evidence.authority?.expiresAt ||
         !Array.isArray(evidence.proofs) || evidence.proofs.length !== 2) return null;
@@ -166,8 +184,8 @@ export class CodexCloudAttestationVerifier {
           new Set(evidence.proofs.map(p => p.turnId)).size !== 2) return null;
       for (const executor of executors) {
         const challenge = codexCloudAdmissionChallenge(request, executor.roleId, executor.executorId, this.repositorySha);
-        if (!evidence.proofs.some(proof => validProof(proof, executor.executorId, challenge, this.repositorySha, now, maximumEnrollmentAgeMs))) return null;
-        if (executor.authorizationRef !== "codex-cloud:" + challenge) return null;
+        if (!evidence.proofs.some(proof => validProof(proof, executor.executorId, challenge, this.repositorySha, now, maximumEnrollmentAgeMs, this.provider))) return null;
+        if (executor.authorizationRef !== this.provider + ":" + challenge) return null;
       }
       return plan.fingerprint === evidence.authority.requestFingerprint ? evidence.authority : null;
     } catch { return null; }
@@ -175,7 +193,7 @@ export class CodexCloudAttestationVerifier {
 
   examAdmission(envelope: SignedCodexCloudEvidence, request: AcademyExamRequest,
     now: Date): AcademyExamAuthority | null {
-    const evidence = this.read<CodexCloudExamAdmissionEvidence>(envelope, "codex-cloud.academy-exam-admission.v1");
+    const evidence = this.read<CodexCloudExamAdmissionEvidence>(envelope, this.provider + ".academy-exam-admission.v1");
     if (!evidence || !freshQuota(evidence.quotaObservedAt, now) || timestamp(evidence.expiresAt) <= now.getTime() ||
         evidence.expiresAt !== evidence.authority?.expiresAt || !Array.isArray(evidence.proofs)) return null;
     try {
@@ -187,8 +205,8 @@ export class CodexCloudAttestationVerifier {
           new Set(evidence.proofs.map(p => p.turnId)).size !== executors.length) return null;
       for (const executor of executors) {
         const challenge = codexCloudExamAdmissionChallenge(request, executor.roleId, executor.executorId, this.repositorySha);
-        if (executor.authorizationRef !== "codex-cloud:" + challenge ||
-            !evidence.proofs.some(proof => validProof(proof, executor.executorId, challenge, this.repositorySha, now, maximumEnrollmentAgeMs))) return null;
+        if (executor.authorizationRef !== this.provider + ":" + challenge ||
+            !evidence.proofs.some(proof => validProof(proof, executor.executorId, challenge, this.repositorySha, now, maximumEnrollmentAgeMs, this.provider))) return null;
       }
       return plan.fingerprint === evidence.authority.requestFingerprint ? evidence.authority : null;
     } catch { return null; }
@@ -196,14 +214,14 @@ export class CodexCloudAttestationVerifier {
 
   execution(envelope: SignedCodexCloudEvidence, binding: SpecialistStepBinding,
     receipt: SpecialistExecutionReceipt, now: Date): boolean {
-    const evidence = this.read<CodexCloudExecutionEvidence>(envelope, "codex-cloud.academy-execution.v1");
+    const evidence = this.read<CodexCloudExecutionEvidence>(envelope, this.provider + ".academy-execution.v1");
     if (!evidence || !freshQuota(evidence.quotaObservedAt, now) || !(timestamp(evidence.expiresAt) > now.getTime()) ||
         !isDeepStrictEqual(evidence.binding, binding) || !isDeepStrictEqual(evidence.receipt, receipt)) return false;
     const artifact = strictBase64(evidence.artifact, maxEvidenceBytes);
     if (!artifact || artifact.length === 0 || !validProof(evidence.proof, binding.executorId,
-        codexCloudExecutionChallenge(binding, this.repositorySha), this.repositorySha, now, maximumQuotaAgeMs)) return false;
-    return receipt.executionId === "codex-cloud:" + evidence.proof.turnId &&
-      receipt.artifactRef === "codex-cloud:" + evidence.proof.threadId + ":" + evidence.proof.turnId &&
+        codexCloudExecutionChallenge(binding, this.repositorySha), this.repositorySha, now, maximumQuotaAgeMs, this.provider)) return false;
+    return receipt.executionId === this.provider + ":" + evidence.proof.turnId &&
+      receipt.artifactRef === this.provider + ":" + evidence.proof.threadId + ":" + evidence.proof.turnId &&
       digest(artifact) === receipt.artifactSha256;
   }
 }

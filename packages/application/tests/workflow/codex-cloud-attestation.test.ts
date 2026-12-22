@@ -87,3 +87,24 @@ test("signed execution binds the exact attempt, lease, session and artifact byte
   assert.equal(verifier.execution(signed({...evidence, proof: {...proof, threadId: threads[1]}}), binding, receipt, now), false);
   assert.equal(verifier.execution(signed(evidence), binding, {...receipt, artifactSha256: hash("altered")}, now), false);
 });
+
+test("the explicitly configured VPS verifier rejects Cloud evidence and provider/key substitution",()=>{
+  const keys=generateKeyPairSync("ed25519");
+  const local=new CodexCloudAttestationVerifier(keys.publicKey,sha,"codex-vps");
+  const localExecutors=executors.map((executor,i)=>{
+    const executorId="codex-vps:"+threads[i];
+    return {...executor,executorId,authorizationRef:"codex-vps:"+codexCloudAdmissionChallenge(request,executor.roleId,executorId,sha)};
+  });
+  const localAuthority={...authority,executors:localExecutors};
+  const localProofs=proofs.map((proof,i)=>({...proof,challengeSha256:codexCloudAdmissionChallenge(
+    request,localExecutors[i]!.roleId,localExecutors[i]!.executorId,sha)}));
+  const payload={...admission,schemaVersion:"codex-vps.academy-admission.v1",authority:localAuthority,proofs:localProofs};
+  const seal=(value:unknown)=>{const bytes=Buffer.from(JSON.stringify(value));
+    return {payload:bytes.toString("base64"),signature:sign(null,bytes,keys.privateKey).toString("base64")};};
+  assert.deepEqual(local.admission(seal(payload),request,now),localAuthority);
+  assert.equal(verifier.admission(seal(payload),request,now),null);
+  assert.equal(local.admission(signed(admission),request,now),null);
+  assert.equal(local.admission(seal({...payload,authority}),request,now),null);
+  assert.equal(local.acceptsExecutor(executors[0]!.executorId),false);
+  assert.equal(local.acceptsExecutor(localExecutors[0]!.executorId),true);
+});

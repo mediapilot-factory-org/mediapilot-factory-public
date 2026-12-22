@@ -20,7 +20,8 @@ if (!base || process.env.MEDIAPILOT_DB_TESTS !== "1" || !new URL(base).pathname.
 }
 const sha = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 
-test("official exam Core admission, real job claims, independent assessments and recovery on disposable PostgreSQL", async () => {
+for (const examId of ["OSCAR-A", "ORPHEE-A", "JUSTICE-A", "CLIO-A", "ATHENA-A", "HEPHAISTOS-A"] as const) test(`${examId}: official exam Core admission, real job claims, independent assessments and recovery on disposable PostgreSQL`, async () => {
+  const provider=examId==="OSCAR-A"?"codex-cloud":"codex-vps";
   const database = "academy_exam_" + randomUUID().replaceAll("-","") + "_test";
   const admin = createDatabasePool({connectionString:base,maxConnections:1});
   await admin.query(`CREATE DATABASE "${database}"`);
@@ -30,11 +31,17 @@ test("official exam Core admission, real job claims, independent assessments and
   try {
     await runMigrations({connectionString:url.toString(),direction:"up"});
     assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0078_academy_collective_exam_admission");
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0077_academy_audiovisual_exam_admission");
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0076_academy_vps_attestation_provider");
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
       "0075_academy_official_exam_admission");
     assert.deepEqual((await runMigrations({connectionString:url.toString(),direction:"up"})).applied,
-      ["0075_academy_official_exam_admission"]);
+      ["0075_academy_official_exam_admission","0076_academy_vps_attestation_provider","0077_academy_audiovisual_exam_admission","0078_academy_collective_exam_admission"]);
     const request: AcademyExamRequest={requestId:randomUUID(),workspaceId:randomUUID(),channelProfileId:randomUUID(),
-      requestedBy:randomUUID(),correlationId:randomUUID(),examId:"OSCAR-A",packetSha256:sha("synthetic exam packet")};
+      requestedBy:randomUUID(),correlationId:randomUUID(),examId,packetSha256:sha("synthetic exam packet")};
     await pool.query("INSERT INTO workspaces(id,name,slug,status,default_timezone) VALUES($1,'Exam fixture',$2,'ACTIVE','Europe/Paris')",
       [request.workspaceId,"exam-"+request.workspaceId]);
     await pool.query("INSERT INTO users(id,email,display_name,status) VALUES($1,$2,'Exam fixture','ACTIVE')",
@@ -48,8 +55,8 @@ test("official exam Core admission, real job claims, independent assessments and
     const authority:AcademyExamAuthority={requestFingerprint:academyExamFingerprint(request),ownerAuthorized:true,
       isolatedPedagogicalContext:true,academyVersion:academyExamVersion,expiresAt:expiry,authorityRef:"fixture:exam",
       executors:academyExamRoles(request.examId).map(roleId=>{
-        const executorId="codex-cloud:"+randomUUID();
-        return {roleId,executorId,authorizationRef:"codex-cloud:"+codexCloudExamAdmissionChallenge(request,roleId,executorId,repoSha),
+        const executorId=provider+":"+randomUUID();
+        return {roleId,executorId,authorizationRef:provider+":"+codexCloudExamAdmissionChallenge(request,roleId,executorId,repoSha),
           billingMode:"INCLUDED_QUOTA",additionalBudgetMicros:0,quotaAvailable:true,paidFallbackAllowed:false};
       })};
     const plan=prepareAcademyExam(request,authority,now);
@@ -60,21 +67,21 @@ test("official exam Core admission, real job claims, independent assessments and
       payload:bytes.toString("base64"),signature:sign(null,bytes,keys.privateKey).toString("base64")};};
     const audit=(action:string,resourceType:string,resourceId:string,summary:unknown)=>pool.query(
       `INSERT INTO audit_logs(id,workspace_id,actor_type,actor_id,action,resource_type,resource_id,correlation_id,after_summary)
-        VALUES(gen_random_uuid(),$1,'SYSTEM','codex-cloud-attestor',$2,$3,$4,$5,$6::jsonb)`,
-      [request.workspaceId,action,resourceType,resourceId,request.correlationId,summary]);
-    const verifier=new CodexCloudAttestationVerifier(keys.publicKey,repoSha);
+        VALUES(gen_random_uuid(),$1,'SYSTEM',$7,$2,$3,$4,$5,$6::jsonb)`,
+      [request.workspaceId,action,resourceType,resourceId,request.correlationId,summary,`${provider}-attestor`]);
+    const verifier=new CodexCloudAttestationVerifier(keys.publicKey,repoSha,provider);
     const repository=new PostgresAcademyExamRepository(pool,verifier);
     await assert.rejects(repository.admit(request),/AUTHORITY_MISSING/);
     await audit("ACADEMY_EXAM_CODEX_AUTHORIZED","WORKFLOW_RUN",request.requestId,{evidence:wrap({
-      schemaVersion:"codex-cloud.academy-exam-admission.v1",authority,expiresAt:expiry,quotaObservedAt:now.toISOString(),
-      proofs:authority.executors.map(executor=>({threadId:executor.executorId.slice("codex-cloud:".length),
+      schemaVersion:`${provider}.academy-exam-admission.v1`,authority,expiresAt:expiry,quotaObservedAt:now.toISOString(),
+      proofs:authority.executors.map(executor=>({threadId:executor.executorId.slice((provider+":").length),
         turnId:randomUUID(),commandId:randomUUID(),repositorySha:repoSha,
-        challengeSha256:executor.authorizationRef.slice("codex-cloud:".length),commandOutputSha256:sha("synthetic enrollment"),
+        challengeSha256:executor.authorizationRef.slice((provider+":").length),commandOutputSha256:sha("synthetic enrollment"),
         completedAt:now.toISOString()})),
     })});
     assert.equal((await repository.admit(request)).created,true);
     assert.equal((await repository.admit(request)).created,false);
-    const dispatcher=new PostgresCodexCloudDispatchRepository(pool);
+    const dispatcher=new PostgresCodexCloudDispatchRepository(pool,provider);
     const executor=new PostgresCodexCloudSpecialistExecutor(pool,verifier,repoSha,20);
     let candidate:CodexCloudExecutionEvidence|undefined;
     for (const step of plan.steps) {
@@ -95,13 +102,13 @@ test("official exam Core admission, real job claims, independent assessments and
             evidenceRefs:["artifact:"+candidate!.receipt.artifactSha256,"packet:"+request.packetSha256]})),
           costEvidence:{kind:"MEASURED",reference:"quota:"+candidate.quotaObservedAt}},
       })) : Buffer.from("Synthetic examination delivery, not a real grade.");
-      const threadId=binding.executorId.slice("codex-cloud:".length),turnId=randomUUID();
+      const threadId=binding.executorId.slice((provider+":").length),turnId=randomUUID();
       const {reviewTarget,...baseBinding}=binding;
-      const receipt:SpecialistExecutionReceipt={...baseBinding,executionId:"codex-cloud:"+turnId,
-        artifactRef:"codex-cloud:"+threadId+":"+turnId,artifactSha256:sha(artifact),
+      const receipt:SpecialistExecutionReceipt={...baseBinding,executionId:provider+":"+turnId,
+        artifactRef:provider+":"+threadId+":"+turnId,artifactSha256:sha(artifact),
         ...(reviewTarget?{review:{targetMissionId:reviewTarget.missionId,targetSha256:reviewTarget.artifactSha256,
           verdict:"APPROVE" as const,rationale:"Synthetic fixture only"}}:{})};
-      const evidence:CodexCloudExecutionEvidence={schemaVersion:"codex-cloud.academy-execution.v1",binding,receipt,
+      const evidence:CodexCloudExecutionEvidence={schemaVersion:`${provider}.academy-execution.v1`,binding,receipt,
         proof:{threadId,turnId,commandId:randomUUID(),repositorySha:repoSha,challengeSha256:claimed.challengeSha256,
           commandOutputSha256:sha("synthetic proof"),completedAt:executionTime},
         artifact:artifact.toString("base64"),quotaObservedAt:executionTime,expiresAt:expiry};
@@ -119,7 +126,20 @@ test("official exam Core admission, real job claims, independent assessments and
       assert.deepEqual(await restarted.listProgressable(1),[]);
     }
     assert.equal((await pool.query("SELECT status FROM workflow_runs WHERE id=$1",[request.requestId])).rows[0]?.status,"SUCCEEDED");
-    assert.equal((await pool.query("SELECT count(*)::int AS n FROM job_attempts WHERE step_run_id=ANY($1::uuid[])",[plan.steps.map(s=>s.id)])).rows[0]?.n,3);
+    assert.equal((await pool.query("SELECT count(*)::int AS n FROM job_attempts WHERE step_run_id=ANY($1::uuid[])",[plan.steps.map(s=>s.id)])).rows[0]?.n,plan.steps.length);
+    if(provider==="codex-vps") {
+      if(examId==="ORPHEE-A"||examId==="JUSTICE-A") {
+        assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,"0078_academy_collective_exam_admission");
+        await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove audiovisual exam authority/);
+      } else await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove collective exam authority/);
+    } else {
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0078_academy_collective_exam_admission");
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0077_academy_audiovisual_exam_admission");
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
+      "0076_academy_vps_attestation_provider");
     await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove official examination authority/);
+    }
   } finally {await pool.end();await admin.query(`DROP DATABASE "${database}"`);await admin.end();}
 });

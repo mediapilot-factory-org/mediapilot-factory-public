@@ -226,6 +226,8 @@ export type {
 export {
   bootstrapInitialProductionAuthority,
   InitialProductionAuthorityBootstrapError,
+  academyRuntimeMigrationNames,
+  assertAcademyRuntimeMigrationLedger,
 } from "./initial-bootstrap/initial-production-authority-bootstrap.js";
 
 export type {

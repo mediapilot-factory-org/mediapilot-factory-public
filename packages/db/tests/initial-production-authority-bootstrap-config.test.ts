@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import type { Pool } from "pg";
-import { bootstrapInitialProductionAuthority, InitialProductionAuthorityBootstrapError } from "../src/initial-bootstrap/initial-production-authority-bootstrap.js";
+import { academyRuntimeMigrationNames, assertAcademyRuntimeMigrationLedger, bootstrapInitialProductionAuthority, InitialProductionAuthorityBootstrapError } from "../src/initial-bootstrap/initial-production-authority-bootstrap.js";
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import test from "node:test";
@@ -142,8 +142,17 @@ async function invokeBootstrapLedger(rows:readonly LedgerRow[]):Promise<unknown>
 test("bootstrap recognizes the exact published ledger with LF and CRLF checksums",async()=>{
  for(const newline of ["LF","CRLF"] as const){
   const rows=await readMigrationLedger(newline);
-  assert.equal(rows.length,67);assert.equal(rows.at(-1)?.name,"0075_academy_official_exam_admission");
+  assert.equal(rows.length,70);assert.equal(rows.at(-1)?.name,"0078_academy_collective_exam_admission");
   assert.equal(await invokeBootstrapLedger(rows),ledgerAccepted,newline);
+ }
+});
+test("the opt-in Academy runtime validates its exact authority migrations and accepts earlier private lineage",async()=>{
+ for(const newline of ["LF","CRLF"] as const){
+  const rows=await readMigrationLedger(newline);
+  assert.doesNotThrow(()=>assertAcademyRuntimeMigrationLedger(rows));
+  assert.doesNotThrow(()=>assertAcademyRuntimeMigrationLedger(rows.filter(row=>academyRuntimeMigrationNames.some(name=>name===row.name))));
+  assert.throws(()=>assertAcademyRuntimeMigrationLedger(rows.filter(row=>row.name!=="0078_academy_collective_exam_admission")),/MIGRATION_LEDGER_INVALID/);
+  assert.throws(()=>assertAcademyRuntimeMigrationLedger(rows.map(row=>row.name==="0076_academy_vps_attestation_provider"?{...row,checksum:"0".repeat(64)}:row)),/MIGRATION_LEDGER_INVALID/);
  }
 });
 test("bootstrap rejects absent, altered or unknown migration authority while preserving older digest checks",async()=>{

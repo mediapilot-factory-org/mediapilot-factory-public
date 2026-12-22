@@ -6,6 +6,7 @@ import { createChannelPrivateTestRunner, runChannelPrivateTests } from "./youtub
 import {
   ReceiveStoryApprovedKickoff,
   RecoverPreS11DagProgression,
+  RecoverAcademyPilotProgression,
   RecoverProductionBootstraps,
   RecoverStoryApprovedKickoffs,
   ReconstructStepJobs,
@@ -25,6 +26,9 @@ import {
 } from "@mediapilot/contracts";
 import {
   PostgresDurableDagProgressionRepository,
+  PostgresAcademyPilotProgressionRepository,
+  academyRuntimeMigrationNames,
+  assertAcademyRuntimeMigrationLedger,
   PostgresOutboxRepository,
   PostgresProductionBootstrapRepository,
   PostgresStoryApprovedKickoffRepository,
@@ -83,6 +87,8 @@ import {
 import {
   PreS11DagProgressionRecoveryRunner,
 } from "./recovery/pre-s11-dag-progression-recovery-runner.js";
+import { createCollectiveAcademyRecoveryExecutor } from "./recovery/academy-pilot-recovery-composition.js";
+import { createCodexCloudAcademyPilotStepRegistry } from "./handlers/academy-pilot-handler-composition.js";
 import {
   ProductionBootstrapRecoveryRunner,
 } from "./recovery/production-bootstrap-recovery-runner.js";
@@ -140,6 +146,11 @@ async function main(): Promise<void> {
         config.databaseUrl,
       maxConnections: 5,
     });
+  if(config.academyRuntime) {
+    const ledger=await pool.query<{name:string;checksum:string}>(
+      "SELECT name,checksum FROM schema_migrations WHERE name=ANY($1::text[])",[academyRuntimeMigrationNames]);
+    assertAcademyRuntimeMigrationLedger(ledger.rows);
+  }
 
   const privateTestExecutor = parseSchedulerBooleanEnvironmentFlag(
     "MEDIAPILOT_S12_PRIVATE_TEST_ENABLED", process.env.MEDIAPILOT_S12_PRIVATE_TEST_ENABLED,
@@ -167,14 +178,26 @@ async function main(): Promise<void> {
         new InspectDirectImageQuarantineBatch(new PostgresDirectImageQuarantineRepository(pool), productionRuntime.storage, directImageInspector),
         { batchSize: config.directImageInspectionBatchSize, pollIntervalMs: config.directImageInspectionPollIntervalMs },
       );
-  const preS11ProductionStepHandlers: readonly StepJobHandlerRegistration[] =
-    config.s11PrivateWorkflowEnabled ? Object.freeze([...productionRuntime.handlers,
-      createS11PrivateUploadRegistration({
+  const privateUploadRegistration=config.s11PrivateWorkflowEnabled
+    ? createS11PrivateUploadRegistration({
         pool, storage: productionRuntime.storage,
         tokenKeyRing: loadYoutubePrivateUploadCommandConfig(process.env).tokenKeyRing,
         temporaryRoot: config.productionRuntime.temporaryRoot,
-      }),
-    ]) : productionRuntime.handlers;
+      }) : undefined;
+  const preS11ProductionStepHandlers: readonly StepJobHandlerRegistration[] = privateUploadRegistration
+    ? Object.freeze([...productionRuntime.handlers,privateUploadRegistration]) : productionRuntime.handlers;
+  const academyRuntime=config.academyRuntime?createCodexCloudAcademyPilotStepRegistry(productionRuntime.handlers,{
+    pool,...config.academyRuntime,...(privateUploadRegistration?{privateUpload:privateUploadRegistration}:{}),
+  }):undefined;
+  if(academyRuntime && (!academyRuntime.transactionAuthority||!academyRuntime.vpsExamAuthority)) {
+    throw new Error("ACADEMY_RUNTIME_SHARED_AUTHORITY_REQUIRED");
+  }
+  const academyRecovery=academyRuntime?.transactionAuthority && academyRuntime.vpsExamAuthority
+    ? createCollectiveAcademyRecoveryExecutor({
+        pilot:new RecoverAcademyPilotProgression(new PostgresAcademyPilotProgressionRepository(pool,academyRuntime.transactionAuthority)),
+        cloudExams:academyRuntime.examAuthority,vpsExams:academyRuntime.vpsExamAuthority,
+        onSourceError:source=>console.error(JSON.stringify({level:"error",message:"Academy recovery stream unavailable",source})),
+      }) : undefined;
   const redisConnection =
     parseRedisConnection(
       config.redisUrl,
@@ -183,7 +206,7 @@ async function main(): Promise<void> {
   const preS11StepWorker =
     config.preS11StepWorkerEnabled
       ? new BullMqPreS11StepWorker(
-          new StepJobHandlerRegistry(
+          academyRuntime?.registry ?? new StepJobHandlerRegistry(
             preS11ProductionStepHandlers,
           ),
           new ExecuteStepJobFactory(
@@ -429,6 +452,18 @@ async function main(): Promise<void> {
         batchSize: config.dagProgressionBatchSize,
         pollIntervalMs:
           config.dagProgressionPollIntervalMs,
+        ...(academyRecovery ? {academy:{
+          executor:academyRecovery,batchSize:Math.min(config.dagProgressionBatchSize,100),
+          onResult:(result: Awaited<ReturnType<typeof academyRecovery.execute>>)=>{
+            if(result.progressedCount>0||result.failures.length>0)console.info(JSON.stringify({
+              level:result.failures.length?"error":"info",message:"Academy progression recovered from PostgreSQL",
+              selectedCount:result.selectedCount,progressedCount:result.progressedCount,
+              queuedJobCount:result.queuedJobCount,terminalizedCount:result.terminalizedCount,
+              failures:result.failures.map(failure=>({workflowRunId:failure.workflowRunId})),
+            }));
+          },
+          onError:()=>console.error(JSON.stringify({level:"error",message:"Academy progression recovery iteration failed"})),
+        }}:{}),
         onResult: (result) => {
           if (
             result.progressedCount > 0 ||
