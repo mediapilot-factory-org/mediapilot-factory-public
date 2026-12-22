@@ -139,8 +139,15 @@ test("receipt verification uses the database time of the receipt read, not the e
   const client={async query(sql:string){
     if(sql==="BEGIN" || sql==="COMMIT" || sql.includes("pg_advisory_xact_lock"))return {rowCount:null,rows:[]};
     if(sql.includes("SELECT workflow.correlation_id"))return claim;
-    if(sql.includes("SELECT after_summary FROM audit_logs"))return {rowCount:0,rows:[]};
-    if(sql.includes("INSERT INTO audit_logs"))return {rowCount:1,rows:[]};
+    if(sql.includes("SELECT id,after_summary FROM audit_logs")){
+      assert.match(sql,/ACADEMY_M0_CODEX_DISPATCH_REQUESTED/);
+      assert.match(sql,/attemptId/);
+      return {rowCount:0,rows:[]};
+    }
+    if(sql.includes("INSERT INTO audit_logs")){
+      assert.match(sql,/RETURNING id/);
+      return {rowCount:1,rows:[{id:randomUUID()}]};
+    }
     throw new Error("Unexpected SQL");
   },release(){}};
   const pool={connect:async()=>client,async query(sql:string){
