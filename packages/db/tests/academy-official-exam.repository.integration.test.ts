@@ -20,7 +20,7 @@ if (!base || process.env.MEDIAPILOT_DB_TESTS !== "1" || !new URL(base).pathname.
 }
 const sha = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 
-for (const examId of ["OSCAR-A", "ORPHEE-A", "JUSTICE-A", "CLIO-A", "ATHENA-A", "HEPHAISTOS-A"] as const) test(`${examId}: official exam Core admission, real job claims, independent assessments and recovery on disposable PostgreSQL`, async () => {
+for (const examId of ["OSCAR-A", "ORPHEE-A", "JUSTICE-A", "CLIO-A", "ATHENA-A", "HEPHAISTOS-A", "PENELOPE-DEMO", "HEPHAISTOS-DEMO"] as const) test(`${examId}: official exam Core admission, real job claims, independent assessments and recovery on disposable PostgreSQL`, async () => {
   const provider=examId==="OSCAR-A"?"codex-cloud":"codex-vps";
   const database = "academy_exam_" + randomUUID().replaceAll("-","") + "_test";
   const admin = createDatabasePool({connectionString:base,maxConnections:1});
@@ -30,6 +30,7 @@ for (const examId of ["OSCAR-A", "ORPHEE-A", "JUSTICE-A", "CLIO-A", "ATHENA-A", 
   const pool = createDatabasePool({connectionString:url.toString(),maxConnections:8});
   try {
     await runMigrations({connectionString:url.toString(),direction:"up"});
+    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,"0079_academy_isolated_business_demo");
     assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
       "0078_academy_collective_exam_admission");
     assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
@@ -39,7 +40,7 @@ for (const examId of ["OSCAR-A", "ORPHEE-A", "JUSTICE-A", "CLIO-A", "ATHENA-A", 
     assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
       "0075_academy_official_exam_admission");
     assert.deepEqual((await runMigrations({connectionString:url.toString(),direction:"up"})).applied,
-      ["0075_academy_official_exam_admission","0076_academy_vps_attestation_provider","0077_academy_audiovisual_exam_admission","0078_academy_collective_exam_admission"]);
+      ["0075_academy_official_exam_admission","0076_academy_vps_attestation_provider","0077_academy_audiovisual_exam_admission","0078_academy_collective_exam_admission","0079_academy_isolated_business_demo"]);
     const request: AcademyExamRequest={requestId:randomUUID(),workspaceId:randomUUID(),channelProfileId:randomUUID(),
       requestedBy:randomUUID(),correlationId:randomUUID(),examId,packetSha256:sha("synthetic exam packet")};
     await pool.query("INSERT INTO workspaces(id,name,slug,status,default_timezone) VALUES($1,'Exam fixture',$2,'ACTIVE','Europe/Paris')",
@@ -127,19 +128,24 @@ for (const examId of ["OSCAR-A", "ORPHEE-A", "JUSTICE-A", "CLIO-A", "ATHENA-A", 
     }
     assert.equal((await pool.query("SELECT status FROM workflow_runs WHERE id=$1",[request.requestId])).rows[0]?.status,"SUCCEEDED");
     assert.equal((await pool.query("SELECT count(*)::int AS n FROM job_attempts WHERE step_run_id=ANY($1::uuid[])",[plan.steps.map(s=>s.id)])).rows[0]?.n,plan.steps.length);
-    if(provider==="codex-vps") {
-      if(examId==="ORPHEE-A"||examId==="JUSTICE-A") {
-        assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,"0078_academy_collective_exam_admission");
-        await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove audiovisual exam authority/);
-      } else await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove collective exam authority/);
+    const demo=examId.endsWith("-DEMO");
+    const grade=(await pool.query("SELECT action FROM audit_logs WHERE resource_id=$1 AND action IN ('ACADEMY_DEMO_GRADED','ACADEMY_EXAM_GRADED')",[request.requestId])).rows;
+    assert.deepEqual(grade,[{action:demo?"ACADEMY_DEMO_GRADED":"ACADEMY_EXAM_GRADED"}]);
+    if(demo) {
+      await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove isolated business demonstration authority/);
     } else {
-    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
-      "0078_academy_collective_exam_admission");
-    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
-      "0077_academy_audiovisual_exam_admission");
-    assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,
-      "0076_academy_vps_attestation_provider");
-    await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove official examination authority/);
+      assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,"0079_academy_isolated_business_demo");
+      if(provider==="codex-vps") {
+        if(examId==="ORPHEE-A"||examId==="JUSTICE-A") {
+          assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,"0078_academy_collective_exam_admission");
+          await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove audiovisual exam authority/);
+        } else await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove collective exam authority/);
+      } else {
+        for (const migration of ["0078_academy_collective_exam_admission","0077_academy_audiovisual_exam_admission","0076_academy_vps_attestation_provider"]) {
+          assert.equal((await runMigrations({connectionString:url.toString(),direction:"down"})).rolledBack,migration);
+        }
+        await assert.rejects(runMigrations({connectionString:url.toString(),direction:"down"}),/Cannot remove official examination authority/);
+      }
     }
   } finally {await pool.end();await admin.query(`DROP DATABASE "${database}"`);await admin.end();}
 });

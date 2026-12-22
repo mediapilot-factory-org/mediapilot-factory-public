@@ -99,3 +99,9 @@ test("collective examinations admit only the exact mandate-specific pedagogical 
   }
   assert.throws(()=>academyExamRoles("OWNER-A" as AcademyExamId),/EXAM_ID/);
 });
+test("isolated demonstration identity is distinct from official certification A/B", () => {
+  const {request,authority}=fixture("PENELOPE-DEMO");
+  assert.deepEqual(prepareAcademyExam(request,authority,now).steps.map(step=>step.inputRef.roleId),["PENELOPE","OSCAR"]);
+  assert.throws(()=>prepareAcademyExam({...request,examId:"PENELOPE-A"},authority,now),/AUTHORITY/);
+  assert.deepEqual(academyExamRoles("ATHENA-DEMO"),["ATHENA","GOVERNANCE_EVALUATOR","OPERATIONS_EVALUATOR"]);
+});
