@@ -59,11 +59,14 @@ export class RuntimeActivationGate {
       await this.attempt();
       if (this.state.isActive()) return;
       await new Promise<void>((resolve) => {
-        const timeout = setTimeout(resolve, retryIntervalMs);
-        signal.addEventListener("abort", () => {
+        const finish = () => {
           clearTimeout(timeout);
+          signal.removeEventListener("abort", finish);
           resolve();
-        }, { once: true });
+        };
+        const timeout = setTimeout(finish, retryIntervalMs);
+        signal.addEventListener("abort", finish, { once: true });
+        if (signal.aborted) finish();
       });
     }
   }

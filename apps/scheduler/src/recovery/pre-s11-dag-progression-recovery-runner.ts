@@ -65,7 +65,7 @@ export class PreS11DagProgressionRecoveryRunner {
 
   public constructor(
     private readonly executor:
-      PreS11DagProgressionRecoveryExecutor,
+      PreS11DagProgressionRecoveryExecutor | undefined,
     private readonly options:
       PreS11DagProgressionRecoveryRunnerOptions,
   ) {
@@ -75,13 +75,15 @@ export class PreS11DagProgressionRecoveryRunner {
   public async run(signal: AbortSignal): Promise<void> {
     let dispatchPending: Promise<void> | undefined;
     while (!signal.aborted) {
-      try {
-        const result = await this.executor.execute({
-          batchSize: this.options.batchSize,
-        });
-        this.options.onResult?.(result);
-      } catch (error) {
-        this.options.onError?.(error);
+      if (this.executor !== undefined) {
+        try {
+          const result = await this.executor.execute({
+            batchSize: this.options.batchSize,
+          });
+          this.options.onResult?.(result);
+        } catch (error) {
+          this.options.onError?.(error);
+        }
       }
 
       const academy = this.options.academy;
