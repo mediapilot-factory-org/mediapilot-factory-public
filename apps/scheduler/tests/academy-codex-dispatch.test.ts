@@ -103,7 +103,6 @@ test("the latest authenticated weekly and shorter windows must leave included qu
   for (const override of [
     {authMode: "apiKey"}, {paidFallbackAllowed: true}, {quotaObservedAt: Date.now() - 31_000},
     {rateLimits: {...limits, secondary: null}},
-    {rateLimits: {...limits, secondary: {...limits.secondary, usedPercent: 85}}},
     {rateLimits: {...limits, secondary: {...limits.secondary, usedPercent: 100}}},
     {rateLimits: {...limits, primary: {...limits.primary, usedPercent: 100}}},
     {rateLimits: {...limits, credits: {hasCredits: true, unlimited: false}}},
@@ -114,13 +113,25 @@ test("the latest authenticated weekly and shorter windows must leave included qu
   assert.deepEqual(f.actions, []);
 });
 
+test("owner-authorized included usage above 85 percent is allowed before provider exhaustion", async () => {
+  for (const usedPercent of [85, 94, 99]) {
+    const f = fixture();
+    const limits = f.approval.rateLimits!;
+    f.state.approval = {...f.approval, rateLimits: {...limits,
+      primary: {...limits.primary!, usedPercent},
+      secondary: {...limits.secondary!, usedPercent}}};
+    await createAcademyCodexDispatchIteration(f)(f.signal);
+    assert.deepEqual(f.actions, ["claim", "start"]);
+  }
+});
+
 test("healthy Academy TEST readiness still requires the existing authenticated dispatch fence", async () => {
   for (const unauthorized of ["LIVE", "quota", "no-approval", "approved"] as const) {
     const f = fixture();
     if (unauthorized === "LIVE") f.state.approval = {...f.approval, environment: "LIVE"} as unknown as AcademyDispatchApproval;
     if (unauthorized === "quota") {
       f.state.approval = {...f.approval, rateLimits: {...f.approval.rateLimits!,
-        secondary: {...f.approval.rateLimits!.secondary!, usedPercent: 85}}};
+        secondary: {...f.approval.rateLimits!.secondary!, usedPercent: 100}}};
     }
     if (unauthorized === "no-approval") f.state.approval = null;
     const abort = new AbortController();
