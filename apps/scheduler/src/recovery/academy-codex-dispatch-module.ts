@@ -10,9 +10,14 @@ export interface AcademyDispatchModuleContext {
   readonly vpsPublicKey: string;
 }
 
-export async function loadAcademyDispatchModule(modulePath: string): Promise<{
+export interface AcademyDispatchModule {
   createAcademyDispatchIteration(context: AcademyDispatchModuleContext): Promise<(signal: AbortSignal) => Promise<void>>;
-}> {
+  /** Read the identity of the provisioned ChatGPT account over the qualified Unix transport.
+   * Never submit a turn, claim a dispatch, or modify account state during the probe. */
+  checkCodexReadiness?(signal: AbortSignal): Promise<void>;
+}
+
+export async function loadAcademyDispatchModule(modulePath: string): Promise<AcademyDispatchModule> {
   if (!isAbsolute(modulePath)) throw new Error("ACADEMY_DISPATCH_MODULE_ABSOLUTE_PATH_REQUIRED");
   const path = await realpath(modulePath);
   const info = await stat(path);

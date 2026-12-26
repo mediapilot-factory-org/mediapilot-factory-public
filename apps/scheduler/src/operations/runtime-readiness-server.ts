@@ -70,6 +70,7 @@ export class RuntimeReadinessServer {
     readiness: RuntimeReadiness,
     metrics: RuntimeMetrics,
     port: number,
+    scope?: "ACADEMY_TEST",
   ) {
     this.server = createServer(async (request, response) => {
       if (request.method === "GET" && request.url === "/health") {
@@ -85,7 +86,13 @@ export class RuntimeReadinessServer {
         response.end(metrics.render());
         return;
       }
-      if (request.method === "GET" && request.url === "/ready") {
+      if (request.method === "GET" && scope === "ACADEMY_TEST" && request.url === "/ready/production") {
+        response.writeHead(503, { "content-type": "application/json" });
+        response.end(JSON.stringify({ ready: false, scope: "PRODUCTION", ...serviceInformation() }));
+        return;
+      }
+      if (request.method === "GET" && (request.url === "/ready" ||
+          (scope === "ACADEMY_TEST" && request.url === "/ready/academy"))) {
         const snapshot = await readiness.inspect();
         if (!snapshot.ready) metrics.recordReadinessFailure();
         response.writeHead(snapshot.ready ? 200 : 503, {
@@ -93,6 +100,7 @@ export class RuntimeReadinessServer {
         });
         response.end(JSON.stringify({
           ...snapshot,
+          ...(scope === undefined ? {} : { scope }),
           ...serviceInformation(),
         }));
         return;

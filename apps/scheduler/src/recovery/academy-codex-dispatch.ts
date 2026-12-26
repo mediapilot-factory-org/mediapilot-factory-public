@@ -42,8 +42,9 @@ export interface AuthenticatedAcademyDispatchController {
   reconcileClaimedDispatch(claim: CodexCloudDispatchClaim, approval: AcademyDispatchApproval, signal: AbortSignal): Promise<void>;
 }
 
-// Do not open a new turn once any reported included window reaches 85% used.
-const maximumIncludedQuotaUsedPercent = 85;
+// Do not create a new turn after the provider reports an exhausted included quota window.
+// No additional OWNER-imposed 85% usage fence: provider availability remains authoritative.
+const maximumIncludedQuotaUsedPercent = 100;
 const maximumQuotaAgeMs = 30_000;
 const weeklyWindowMins = 7 * 24 * 60;
 const fenceIdentifier = /^[a-zA-Z0-9._:-]{1,128}$/u;

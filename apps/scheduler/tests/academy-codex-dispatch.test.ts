@@ -6,6 +6,8 @@ import type { CodexCloudDispatchClaim, CodexCloudDispatchScope } from "@mediapil
 import { createAcademyCodexDispatchIteration, type AcademyDispatchApproval, type AuthenticatedAcademyDispatchController } from "../src/recovery/academy-codex-dispatch.js";
 import { PreS11DagProgressionRecoveryRunner } from "../src/recovery/pre-s11-dag-progression-recovery-runner.js";
 import { runScheduler } from "../src/server.js";
+import { createAcademyTestDispatchRunner } from "../src/operations/academy-test-scheduler.js";
+import { RuntimeReadiness } from "../src/operations/runtime-readiness-server.js";
 
 function fixture() {
   const repositorySha = "a".repeat(40);
@@ -109,6 +111,53 @@ test("the latest authenticated weekly and shorter windows must leave included qu
     await assert.rejects(tick(f.signal), /ACADEMY_DISPATCH_INCLUDED_QUOTA_UNAVAILABLE/u);
   }
   assert.deepEqual(f.actions, []);
+});
+
+test("included usage remains available until provider exhaustion", async () => {
+  for (const usedPercent of [84.9, 85, 90, 94, 95, 99, 99.9]) {
+    const f = fixture();
+    const limits = f.approval.rateLimits!;
+    f.state.approval = {...f.approval, rateLimits: {...limits,
+      primary: {...limits.primary!, usedPercent},
+      secondary: {...limits.secondary!, usedPercent}}};
+    await createAcademyCodexDispatchIteration(f)(f.signal);
+    assert.deepEqual(f.actions, ["claim", "start"]);
+  }
+});
+
+test("an authorized request can start after fresh included quota renews", async () => {
+  const f = fixture();
+  const limits = f.approval.rateLimits!;
+  f.state.approval = {...f.approval, rateLimits: {...limits,
+    secondary: {...limits.secondary!, usedPercent: 100}}};
+  const tick = createAcademyCodexDispatchIteration(f);
+  await assert.rejects(tick(f.signal), /ACADEMY_DISPATCH_INCLUDED_QUOTA_UNAVAILABLE/u);
+  assert.deepEqual(f.actions, []);
+  f.state.approval = {...f.approval, quotaObservedAt: Date.now(), rateLimits: {...limits,
+    secondary: {...limits.secondary!, usedPercent: 0}}};
+  await tick(f.signal);
+  assert.deepEqual(f.actions, ["claim", "start"]);
+});
+
+test("healthy Academy TEST readiness still requires the existing authenticated dispatch fence", async () => {
+  for (const unauthorized of ["LIVE", "quota", "no-approval", "approved"] as const) {
+    const f = fixture();
+    if (unauthorized === "LIVE") f.state.approval = {...f.approval, environment: "LIVE"} as unknown as AcademyDispatchApproval;
+    if (unauthorized === "quota") {
+      f.state.approval = {...f.approval, rateLimits: {...f.approval.rateLimits!,
+        secondary: {...f.approval.rateLimits!.secondary!, usedPercent: 100}}};
+    }
+    if (unauthorized === "no-approval") f.state.approval = null;
+    const abort = new AbortController();
+    const tick = createAcademyCodexDispatchIteration(f);
+    const readiness = new RuntimeReadiness([{name: "academy", async check() {}}]);
+    const runner = createAcademyTestDispatchRunner(readiness, async signal => {
+      await tick(signal);
+      abort.abort();
+    }, () => abort.abort(), 1);
+    await runner.run(abort.signal);
+    assert.deepEqual(f.actions, unauthorized === "approved" ? ["claim", "start"] : []);
+  }
 });
 
 test("a PostgreSQL claim with a different recorded fence cannot be started", async () => {

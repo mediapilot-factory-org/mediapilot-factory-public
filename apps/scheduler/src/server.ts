@@ -1,4 +1,5 @@
 import { loadAcademyDispatchModule } from "./recovery/academy-codex-dispatch-module.js";
+import { readSchedulerScope, runAcademyTestScheduler } from "./operations/academy-test-scheduler.js";
 import { RecoverS11PrivateProductionBootstraps, RecoverS11PrivateDagProgression, S11_PRIVATE_WORKFLOW_AUTHORITY, S11_UPLOAD_WORKFLOW_AUTHORITY_V2, resolveS11UploadWorkflowAuthority } from "@mediapilot/application";
 import { PostgresS11PrivateDagProgressionRepository } from "@mediapilot/db";
 import { createS11PrivateUploadRegistration } from "./youtube/s11-private-workflow-composition.js";
@@ -142,6 +143,10 @@ async function commandReady(command: string, args: readonly string[]): Promise<v
 export async function runScheduler(options: {
   readonly academyDispatchController?: AuthenticatedAcademyDispatchController;
 } = {}): Promise<void> {
+  if (readSchedulerScope(process.env) === "ACADEMY_TEST") {
+    if (options.academyDispatchController) throw new Error("ACADEMY_DISPATCH_CONTROLLER_CONFLICT");
+    return runAcademyTestScheduler();
+  }
   const dispatchEnabled = parseSchedulerBooleanEnvironmentFlag(
     "MEDIAPILOT_ACADEMY_AUTONOMOUS_DISPATCH_ENABLED", process.env.MEDIAPILOT_ACADEMY_AUTONOMOUS_DISPATCH_ENABLED,
   );
