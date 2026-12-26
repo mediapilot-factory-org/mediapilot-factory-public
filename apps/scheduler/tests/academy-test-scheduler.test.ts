@@ -1,16 +1,15 @@
 import assert from "node:assert/strict";
-import { createHash, generateKeyPairSync, sign } from "node:crypto";
+import { createHash, generateKeyPairSync } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import test from "node:test";
 import { academyRuntimeMigrationNames } from "@mediapilot/db";
 import {
-  assertAcademyTestDatabase, createAcademyTestDispatchRunner, createAcademyTestModuleChecks, loadAcademyTestSchedulerConfig, readSchedulerScope,
+  assertAcademyTestDatabase, createAcademyTestDispatchRunner, createAcademyTestCodexCheck, loadAcademyTestSchedulerConfig, readSchedulerScope,
 } from "../src/operations/academy-test-scheduler.js";
 import { RuntimeReadiness, RuntimeReadinessServer } from "../src/operations/runtime-readiness-server.js";
 import { RuntimeMetrics } from "../src/operations/runtime-metrics.js";
-import type { AcademyAttestorReadinessChallenge } from "../src/recovery/academy-codex-dispatch-module.js";
 
 const publicKey = () => generateKeyPairSync("ed25519").publicKey.export({ format: "pem", type: "spki" }).toString();
 const config = {
@@ -79,54 +78,31 @@ test("Academy TEST accepts only the existing exact migration ledger", async () =
   await assert.rejects(assertAcademyTestDatabase(pool, "mediapilot_test"), /ACADEMY_RUNTIME_MIGRATION_LEDGER_INVALID/);
 });
 
-test("readiness requires both the authenticated Unix engine and a fresh independent signature", async () => {
-  const attestor = generateKeyPairSync("ed25519");
-  const other = generateKeyPairSync("ed25519");
-  const pem = attestor.publicKey.export({ format: "pem", type: "spki" }).toString();
+test("dispatch readiness checks authenticated Codex without a result attester", async () => {
   let codexReady = true;
-  let signatureMode: "fresh" | "wrong-key" | "replay" = "fresh";
-  let previousSignature = "";
   const module = {
     async createAcademyDispatchIteration() { assert.fail("readiness must never construct or dispatch a turn"); },
     async checkCodexReadiness() { if (!codexReady) throw new Error("unavailable"); },
-    async signAttestorReadiness(challenge: AcademyAttestorReadinessChallenge) {
-      assert.equal(challenge.schemaVersion, "academy-attestor-readiness.v1");
-      assert.equal(challenge.environment, "TEST");
-      assert.equal(challenge.repositorySha, "a".repeat(40));
-      if (signatureMode === "replay") return previousSignature;
-      const signature = sign(null, Buffer.from(JSON.stringify(challenge)),
-        signatureMode === "fresh" ? attestor.privateKey : other.privateKey).toString("base64");
-      if (signatureMode === "fresh") previousSignature = signature;
-      return signature;
-    },
+    async signAttestorReadiness() { assert.fail("dispatch readiness must not call the result attester"); },
   };
-  const readiness = new RuntimeReadiness(createAcademyTestModuleChecks(module, "a".repeat(40), pem));
+  const readiness = new RuntimeReadiness([createAcademyTestCodexCheck(module)]);
   assert.equal((await readiness.inspect()).ready, true);
-  for (const mode of ["replay", "wrong-key"] as const) {
-    signatureMode = mode;
-    const snapshot = await readiness.inspect();
-    assert.equal(snapshot.ready, false);
-    assert.equal(snapshot.dependencies[0]?.ready, true);
-    assert.equal(snapshot.dependencies[1]?.incident, "ACADEMY_TEST_ATTESTOR_UNAVAILABLE");
-  }
-  signatureMode = "fresh";
   codexReady = false;
   const snapshot = await readiness.inspect();
   assert.equal(snapshot.ready, false);
   assert.equal(snapshot.dependencies[0]?.incident, "ACADEMY_TEST_CODEX_UNAVAILABLE");
-  assert.equal(snapshot.dependencies[1]?.ready, true);
-  const legacy = new RuntimeReadiness(createAcademyTestModuleChecks({
+  const legacy = new RuntimeReadiness([createAcademyTestCodexCheck({
     async createAcademyDispatchIteration() { return async () => {}; },
-  }, "a".repeat(40), pem));
+  })]);
   assert.equal((await legacy.inspect()).ready, false);
 });
 
 test("only Academy TEST dependencies gate the shared dispatch poll and outages prevent any invocation", async () => {
-  for (const unavailable of ["postgresql", "redis", "codex-unix-independent-attestor"]) {
+  for (const unavailable of ["postgresql", "redis", "codex-unix"]) {
     const abort = new AbortController();
     let invocations = 0;
     let inspections = 0;
-    const mandatory = new RuntimeReadiness(["postgresql", "redis", "codex-unix-independent-attestor"].map(name => ({
+    const mandatory = new RuntimeReadiness(["postgresql", "redis", "codex-unix"].map(name => ({
       name, async check() {
         if (name === unavailable && inspections < 1) throw new Error("unavailable");
       },
@@ -149,7 +125,7 @@ test("loss of Academy readiness after a healthy iteration prevents the next disp
   const abort = new AbortController();
   let healthy = true;
   let invocations = 0;
-  const mandatory = new RuntimeReadiness([{ name: "attestor", async check() {
+  const mandatory = new RuntimeReadiness([{ name: "codex-unix", async check() {
     if (!healthy) throw new Error("unavailable");
   }}]);
   const runner = createAcademyTestDispatchRunner(mandatory, async () => {
@@ -171,7 +147,7 @@ test("Academy TEST HTTP readiness is scoped and production readiness stays unava
   assert(address && typeof address !== "string");
   await new Promise<void>((resolve, reject) => socket.close(error => error ? reject(error) : resolve()));
   let healthy = true;
-  const server = new RuntimeReadinessServer(new RuntimeReadiness([{ name: "attestor", async check() {
+  const server = new RuntimeReadinessServer(new RuntimeReadiness([{ name: "codex-unix", async check() {
     if (!healthy) throw new Error("unavailable");
   }}]), new RuntimeMetrics(), address.port, "ACADEMY_TEST");
   try {

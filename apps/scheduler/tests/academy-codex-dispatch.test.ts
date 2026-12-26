@@ -113,8 +113,8 @@ test("the latest authenticated weekly and shorter windows must leave included qu
   assert.deepEqual(f.actions, []);
 });
 
-test("owner-authorized included usage above 85 percent is allowed before provider exhaustion", async () => {
-  for (const usedPercent of [85, 94, 99]) {
+test("included usage remains available until provider exhaustion", async () => {
+  for (const usedPercent of [84.9, 85, 90, 94, 95, 99, 99.9]) {
     const f = fixture();
     const limits = f.approval.rateLimits!;
     f.state.approval = {...f.approval, rateLimits: {...limits,
@@ -123,6 +123,20 @@ test("owner-authorized included usage above 85 percent is allowed before provide
     await createAcademyCodexDispatchIteration(f)(f.signal);
     assert.deepEqual(f.actions, ["claim", "start"]);
   }
+});
+
+test("an authorized request can start after fresh included quota renews", async () => {
+  const f = fixture();
+  const limits = f.approval.rateLimits!;
+  f.state.approval = {...f.approval, rateLimits: {...limits,
+    secondary: {...limits.secondary!, usedPercent: 100}}};
+  const tick = createAcademyCodexDispatchIteration(f);
+  await assert.rejects(tick(f.signal), /ACADEMY_DISPATCH_INCLUDED_QUOTA_UNAVAILABLE/u);
+  assert.deepEqual(f.actions, []);
+  f.state.approval = {...f.approval, quotaObservedAt: Date.now(), rateLimits: {...limits,
+    secondary: {...limits.secondary!, usedPercent: 0}}};
+  await tick(f.signal);
+  assert.deepEqual(f.actions, ["claim", "start"]);
 });
 
 test("healthy Academy TEST readiness still requires the existing authenticated dispatch fence", async () => {

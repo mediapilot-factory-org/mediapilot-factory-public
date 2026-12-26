@@ -1,5 +1,4 @@
 import { RedisConnection } from "bullmq";
-import { randomBytes, verify } from "node:crypto";
 import {
   academyRuntimeMigrationNames,
   assertAcademyRuntimeMigrationLedger,
@@ -8,7 +7,7 @@ import {
 import { loadAcademyRuntimeConfig, parseSchedulerBooleanEnvironmentFlag } from "../config.js";
 import { createTelemetryRedisConnection, parseRedisConnection } from "../bullmq/redis-connection.js";
 import {
-  loadAcademyDispatchModule, type AcademyAttestorReadinessChallenge, type AcademyDispatchModule,
+  loadAcademyDispatchModule, type AcademyDispatchModule,
 } from "../recovery/academy-codex-dispatch-module.js";
 import { PreS11DagProgressionRecoveryRunner } from "../recovery/pre-s11-dag-progression-recovery-runner.js";
 import { RuntimeActivationGate, RuntimeActivationState } from "./runtime-activation-gate.js";
@@ -91,27 +90,11 @@ function academyDependencyCheck(name: string, errorCode: string,
   } };
 }
 
-export function createAcademyTestModuleChecks(module: AcademyDispatchModule, repositorySha: string,
-  vpsPublicKey: string): readonly RuntimeDependencyCheck[] {
-  return [
-    academyDependencyCheck("codex-unix", "ACADEMY_TEST_CODEX_UNAVAILABLE", async signal => {
-      if (typeof module.checkCodexReadiness !== "function") throw new Error();
-      await module.checkCodexReadiness(signal);
-    }),
-    academyDependencyCheck("independent-attestor", "ACADEMY_TEST_ATTESTOR_UNAVAILABLE", async signal => {
-      if (typeof module.signAttestorReadiness !== "function") throw new Error();
-      const challenge: AcademyAttestorReadinessChallenge = {
-        schemaVersion: "academy-attestor-readiness.v1",
-        environment: "TEST",
-        repositorySha,
-        nonce: randomBytes(32).toString("hex"),
-      };
-      const bytes = Buffer.from(JSON.stringify(challenge), "utf8");
-      const signature = await module.signAttestorReadiness(Object.freeze(challenge), signal);
-      if (typeof signature !== "string" || !/^[A-Za-z0-9+/]{86}==$/u.test(signature) ||
-          !verify(null, bytes, vpsPublicKey, Buffer.from(signature, "base64"))) throw new Error();
-    }),
-  ];
+export function createAcademyTestCodexCheck(module: AcademyDispatchModule): RuntimeDependencyCheck {
+  return academyDependencyCheck("codex-unix", "ACADEMY_TEST_CODEX_UNAVAILABLE", async signal => {
+    if (typeof module.checkCodexReadiness !== "function") throw new Error();
+    await module.checkCodexReadiness(signal);
+  });
 }
 
 /** Use the existing dispatch poll, with no production or historical Academy recovery executor. */
@@ -154,15 +137,14 @@ export async function runAcademyTestScheduler(env: NodeJS.ProcessEnv = process.e
       academyDependencyCheck("academy-test-postgresql-authorities", "ACADEMY_TEST_POSTGRESQL_AUTHORITIES_UNAVAILABLE",
         async () => { await assertAcademyTestDatabase(pool, config.database); }),
       academyDependencyCheck("redis", "ACADEMY_TEST_REDIS_UNAVAILABLE", async () => { await (await redisProbe.client).info(); }),
-      ...createAcademyTestModuleChecks(module, context.repositorySha, context.vpsPublicKey),
+      createAcademyTestCodexCheck(module),
     ];
     const state = new RuntimeActivationState();
     const mandatory = new RuntimeReadiness(checks);
     let dispatch: ((signal: AbortSignal) => Promise<void>) | undefined;
     const gate = new RuntimeActivationGate(mandatory, {
       async activate() {
-        // Only a healthy TEST database and independent attestor may activate
-        // the trusted dispatch module with the database pool.
+        // Activation uses only the TEST transport and authority checks.
         dispatch = await module.createAcademyDispatchIteration(context);
         if (typeof dispatch !== "function") throw new Error("ACADEMY_DISPATCH_MODULE_INVALID");
       },
